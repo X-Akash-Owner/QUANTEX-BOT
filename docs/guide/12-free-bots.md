@@ -48,7 +48,7 @@ Button: **OPEN DRAGON X QUANTEX**
 
 - Real-time live signals focused on **OTC markets**
 - Instant UP / DOWN signals with confidence level and **entry timer**
-- AI-assisted analysis with RSI, MACD and trend detection
+- AI-assisted market and trend analysis
 - Simple, easy-to-follow interface
 
 ### NUMBER 03 — BLACKOUT FUTURE AI *(Advanced Future Signal System)*

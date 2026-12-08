@@ -10,7 +10,7 @@
 
 **Why must I join channels?** The bot needs you in [@bdtraderpro](https://t.me/bdtraderpro) and [@quantexbot1](https://t.me/quantexbot1); updates are posted there. Premium users do not need to join.
 
-**What is ONE MARKET SIGNAL?** An Auto Signal mode for one market you pick (80%+ payout): primary trend first, then EMA 7 / 21 / 50 signals one after another, with CHANGE PAIR under every result. [Live Signal](guide/04-live-signal.md).
+**What is ONE MARKET SIGNAL?** An Auto Signal mode for one market you pick (80%+ payout): primary trend first, then trend-following signals one after another, with CHANGE PAIR under every result. [Live Signal](guide/04-live-signal.md).
 
 **OLD SYSTEM or NEW SYSTEM in Future Signals?** OLD = machine learning models trained on candle history, the list is ready at once. NEW = AI models; filter the list with AI FILTER and use the filtered list. [Future Signals](guide/06-future-signals.md).
 

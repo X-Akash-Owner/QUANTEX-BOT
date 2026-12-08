@@ -52,7 +52,7 @@ app, a Windows app, a no-code bot builder, a Developer API and an MCP server for
 > [!NOTE]
 > **New in v6.0** (8 December 2026):
 > - **Two new brokers:** OLYMP TRADE and POCKET OPTION — five brokers everywhere (signals, Live Chart, API, auto trading).
-> - **Auto Signal → ONE MARKET SIGNAL:** pick one market (80%+ payout), primary trend first, EMA 7 / 21 / 50 signals, **CHANGE PAIR** under every result. The other mode is now called **REGULAR SIGNAL SYSTEM**.
+> - **Auto Signal → ONE MARKET SIGNAL:** pick one market (80%+ payout), primary trend first, then trend-following signals, **CHANGE PAIR** under every result. The other mode is now called **REGULAR SIGNAL SYSTEM**.
 > - **Future Signals:** choose the **OLD SYSTEM** (machine learning) or the **NEW SYSTEM** (AI models + AI FILTER).
 > - **New strategies:** QUANTEX SUPERIOR, WT POWER V2, 3 CANDLE PATTERN (pattern based).
 > - **QUANTEX BOT for Windows**, Android app **1.1.18**, **Indicator Marketplace**, **Pine Script → Telegram**, **MCP server**.

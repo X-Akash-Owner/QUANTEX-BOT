@@ -12,11 +12,11 @@ All notable QUANTEX releases, newest first. Dates are in 2026 (UTC+6).
 - **OLYMP TRADE** (19 November) and **POCKET OPTION** (1 December): market data, signals, Live Chart, the API and auto trading. Five brokers in total.
 
 ### 📡 Telegram bot
-- **Auto Signal → ONE MARKET SIGNAL**: open markets with 80%+ payout, primary trend first, then **EMA 7 / 21 / 50** signals with the trend, the next one right after each result, **CHANGE PAIR** under every result. The scanner mode is now **REGULAR SIGNAL SYSTEM**.
+- **Auto Signal → ONE MARKET SIGNAL**: open markets with 80%+ payout, primary trend first, then **trend-following** signals, the next one right after each result, **CHANGE PAIR** under every result. The scanner mode is now **REGULAR SIGNAL SYSTEM**.
 - **Auto Signal settings**: martingale **1, 2 or 3 steps**, entry timing, SAVE / SKIP, **QUICK START**, START / STOP ANALYSIS.
 - **Strategy type step**: INDICATOR BASED / PATTERN BASED; every strategy shows the market it is made for.
 - New strategies: **QUANTEX SUPERIOR**, **WT POWER V2**, **3 CANDLE PATTERN**.
-- **Future Signals**: **OLD SYSTEM** (machine learning: XGBoost, LightGBM, CatBoost) or **NEW SYSTEM** (AI models, then **AI FILTER**); USE AI FILTER now answers in a new message and keeps your list.
+- **Future Signals**: **OLD SYSTEM** (machine learning) or **NEW SYSTEM** (AI models, then **AI FILTER**); USE AI FILTER now answers in a new message and keeps your list.
 - **Live Session**: several sessions / channels at once (1 / 2 / 3 / 5 by package).
 - **News Signal**: own news database with AI analysis.
 - **Required channels**: @bdtraderpro and @quantexbot1 (premium users exempt).
@@ -37,7 +37,7 @@ All notable QUANTEX releases, newest first. Dates are in 2026 (UTC+6).
 ### 🌐 Website
 - **Indicator Marketplace** with Seller Mode, wallet and withdrawals.
 - **Pine Script** on the Live Chart and **Pine Script → Telegram**; Live Chart loads the whole archive when you scroll back.
-- Website / app Live Signal strategies EMA RIDE, ST BREAK, PSAR 200 and QUANTEX SUPERIOR.
+- New trend-following strategies and QUANTEX SUPERIOR in the website / app Live Signal.
 - Binance off-chain transfer payments; Website Signal package.
 
 ### 🔌 Developer API

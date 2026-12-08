@@ -75,20 +75,20 @@ If Auto Signal is already running you see **🤖 Auto Signal Already Running** w
 
 ### Step 2 — Strategy type and strategy
 
-**SELECT STRATEGY TYPE**: **INDICATOR BASED** or **PATTERN BASED** (a bot with only one kind skips this step). Then **SELECT ANALYZER MODE** lists the strategies, each with its short description and the market it is made for:
+**SELECT STRATEGY TYPE**: **INDICATOR BASED** or **PATTERN BASED** (a bot with only one kind skips this step). Then **SELECT ANALYZER MODE** lists the strategies, each with the market it is made for:
 
-| Strategy | Kind | Made for | In short |
-|---|---|---|---|
-| **QUANTUM SCAN** | Indicator | Trend following | Dynamic MTF • structure • practical signals |
-| **SMART FOCUS** | Indicator | Trend following + reversal | Smart market analyzer • best quality |
-| **HYBRID ENGINE** | Indicator | Trend following | MTF • structure • trap • score 75+ |
-| **Hybrid Engine V2 Astra** | Indicator | Reversal • ranging | RSI strategy • RSI level flow • auto |
-| **QUANTEX TURBO** | Indicator | Trend following | MACD cross • EMA 50 trend • closed candles |
-| **HYBRID ENGINE V3** | Indicator | All markets (auto) | Best of 12 strategies, chosen per market |
-| **WT POWER** | Indicator | Ranging | AI DNA with 34+ strategies |
-| **WT POWER V2** | Indicator | Reversal + trend following | AI DNA with 34+ strategies |
-| **QUANTEX SUPERIOR** | Indicator | Trend following + reversal | 13 strategies • ADX zones • best score |
-| **3 CANDLE PATTERN** | Pattern | Trend following (momentum) | Pure candlestick pattern • no indicator • 1 step MTG |
+| Strategy | Kind | Made for |
+|---|---|---|
+| **QUANTUM SCAN** | Indicator based | Trend following |
+| **SMART FOCUS** | Indicator based | Trend following + reversal |
+| **HYBRID ENGINE** | Indicator based | Trend following |
+| **Hybrid Engine V2 Astra** | Indicator based | Reversal • ranging |
+| **QUANTEX TURBO** | Indicator based | Trend following |
+| **HYBRID ENGINE V3** | Indicator based | All markets (picks per market automatically) |
+| **WT POWER** | Indicator based | Ranging |
+| **WT POWER V2** | Indicator based | Reversal + trend following |
+| **QUANTEX SUPERIOR** | Indicator based | Trend following + reversal |
+| **3 CANDLE PATTERN** | Pattern based | Trend following (momentum) |
 
 The admin can switch any strategy off; switched-off strategies are hidden. **PATTERN BASED** strategies are for premium users (the admin can put them in maintenance).
 
@@ -122,8 +122,8 @@ After every result you get:
 ### One Market Signal
 
 1. **ONE MARKET SIGNAL** lists only the markets that are **open now with 80% payout or more**, highest payout first, e.g. `EURUSD_OTC (92%)`.
-2. Tap a market. The bot first finds the market's **PRIMARY TREND** (UPTREND / DOWNTREND / SIDEWAYS, STRONG when EMA 7 › 21 › 50 are in order) and shows it in the pinned **ONE MARKET SIGNAL · ONLINE** message.
-3. Signals follow the primary trend and use **EMA 7 / 21 / 50 only**: an EMA 7 / 21 cross with the trend, a pullback to EMA 21 that closes back with the trend, or the trend itself while EMA 7 stays on the trend side. The next signal comes right after each result. Nothing extra is written under the signal.
+2. Tap a market. The bot first finds the market's **PRIMARY TREND** (UPTREND / DOWNTREND / SIDEWAYS) and shows it in the pinned **ONE MARKET SIGNAL · ONLINE** message.
+3. Signals are **trend following**: they go with the primary trend of that market. The next signal comes right after each result. Nothing extra is written under the signal.
 4. Every result has **CHANGE PAIR**: pick another market and the running analysis switches to it at once (**PAIR CHANGED**, with the new market's primary trend). **STOP ANALYSIS** ends it.
 
 > Auto Signal stops by itself when your daily allowance is used up, and shows **Upgrade** / **BACK HOME**.

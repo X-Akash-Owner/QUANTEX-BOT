@@ -10,7 +10,7 @@
 > **Live prices = ONE WebSocket:** `wss://live.quantexbot.pro/v1/ticks?api_key=YOUR_KEY&broker=quotex&pairs=EURUSD_otc`.
 > The old Server-Sent Events tick stream (`/v1/stream/ticks`) and the ticket socket answer **410 Gone from 14 December 2026**.
 
-Base URL: `https://api.quantexbot.pro/v1` · OpenAPI: https://api.quantexbot.pro/v1/openapi.json · Generated 2026-12-08 08:33 UTC from the live API catalog.
+Base URL: `https://api.quantexbot.pro/v1` · OpenAPI: https://api.quantexbot.pro/v1/openapi.json · Generated 2026-12-08 10:04 UTC from the live API catalog.
 
 ## Introduction
 
@@ -3583,7 +3583,7 @@ Example `data`:
 
 ### `POST /v1/future`
 
-Make a future signal list with the QUANTEX future engine, the same as the bot's Future Signal. Pick the system: system=new (default) with a strategy, timeframe and AI model = the NEW SYSTEM (AI models; filter the list with AI FILTER in the bot for the final list); system=ml with a strategy and timeframe = the OLD SYSTEM (machine learning models XGBoost, LightGBM and CatBoost, a list ready to use). Without a strategy and system the older engine runs as before (every minute of the window back-tested on the last five days, with filter / direction / level). Answers 202 with a job at once; the list is usually ready in a few seconds (longer for many markets): GET /v1/jobs/{id}. Times are in the timezone you send; only times from now + 2 minutes are listed.
+Make a future signal list with the QUANTEX future engine, the same as the bot's Future Signal. Pick the system: system=new (default) with a strategy, timeframe and AI model = the NEW SYSTEM (AI models; filter the list with AI FILTER in the bot for the final list); system=ml with a strategy and timeframe = the OLD SYSTEM (machine learning, a list ready to use). Without a strategy and system the older engine runs as before (every minute of the window back-tested on the last five days, with filter / direction / level). Answers 202 with a job at once; the list is usually ready in a few seconds (longer for many markets): GET /v1/jobs/{id}. Times are in the timezone you send; only times from now + 2 minutes are listed.
 
 - Key permission (scope): `future:generate` · endpoint group: `future` · plans: Starter, Pro, Business
 - Success status: 202

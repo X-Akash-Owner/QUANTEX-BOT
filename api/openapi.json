@@ -1948,7 +1948,7 @@
         "/v1/future": {
             "post": {
                 "operationId": "future",
-                "summary": "Make a future signal list with the QUANTEX future engine, the same as the bot's Future Signal. Pick the system: system=new (default) with a strategy, timeframe and AI model = the NEW SYSTEM (AI models; filter the list with AI FILTER in the bot for the final list); system=ml with a strategy and timeframe = the OLD SYSTEM (machine learning models XGBoost, LightGBM and CatBoost, a list ready to use). Without a strategy and system the older engine runs as before (every minute of the window back-tested on the last five days, with filter / direction / level). Answers 202 with a job at once; the list is usually ready in a few seconds (longer for many markets): GET /v1/jobs/{id}. Times are in the timezone you send; only times from now + 2 minutes are listed.",
+                "summary": "Make a future signal list with the QUANTEX future engine, the same as the bot's Future Signal. Pick the system: system=new (default) with a strategy, timeframe and AI model = the NEW SYSTEM (AI models; filter the list with AI FILTER in the bot for the final list); system=ml with a strategy and timeframe = the OLD SYSTEM (machine learning, a list ready to use). Without a strategy and system the older engine runs as before (every minute of the window back-tested on the last five days, with filter / direction / level). Answers 202 with a job at once; the list is usually ready in a few seconds (longer for many markets): GET /v1/jobs/{id}. Times are in the timezone you send; only times from now + 2 minutes are listed.",
                 "tags": [
                     "Future signals"
                 ],

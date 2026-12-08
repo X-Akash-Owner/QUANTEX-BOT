@@ -132,8 +132,8 @@ A signal always gives the **start time of the entry candle**. If no strong setup
 
 | | Strategies (REGULAR SIGNAL SYSTEM, sessions) | ONE MARKET SIGNAL |
 |---|---|---|
-| **Engine** | One of 10 strategies, many markets | EMA 7 / 21 / 50 on the one market you picked |
-| **Setups** | Depends on the strategy: trend following, reversal, ranging, candle pattern | With the market's primary trend: EMA cross, pullback to EMA 21, trend |
+| **Works on** | Many markets, with the strategy you choose | The one market you picked |
+| **Setups** | Trend following, reversal, ranging or candle pattern (depends on the strategy) | Trend following, with the market's primary trend |
 | **Extra** | Chart, payout, support / resistance | CHANGE PAIR under every result |
 
 ---

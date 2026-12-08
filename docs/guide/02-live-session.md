@@ -132,20 +132,20 @@ What can happen:
 
 ### Strategy
 
-First **SELECT STRATEGY TYPE** (**INDICATOR BASED** / **PATTERN BASED**; a bot with only one kind skips it), then tap a strategy. Each line shows its short description and the market it is made for.
+First **SELECT STRATEGY TYPE** (**INDICATOR BASED** / **PATTERN BASED**; a bot with only one kind skips it), then tap a strategy. Each line shows the market it is made for.
 
-| Strategy | Kind | Made for | In short |
-|---|---|---|---|
-| **QUANTUM SCAN** | Indicator | Trend following | Dynamic MTF • structure • practical signals |
-| **SMART FOCUS** | Indicator | Trend following + reversal | Smart market analyzer • best quality |
-| **HYBRID ENGINE** | Indicator | Trend following | MTF • structure • trap • score 75+ |
-| **Hybrid Engine V2 Astra** | Indicator | Reversal • ranging | RSI strategy • RSI level flow • auto |
-| **QUANTEX TURBO** | Indicator | Trend following | MACD cross • EMA 50 trend • closed candles |
-| **HYBRID ENGINE V3** | Indicator | All markets (auto) | Best of 12 strategies, chosen per market |
-| **WT POWER** | Indicator | Ranging | AI DNA with 34+ strategies |
-| **WT POWER V2** | Indicator | Reversal + trend following | AI DNA with 34+ strategies |
-| **QUANTEX SUPERIOR** | Indicator | Trend following + reversal | 13 strategies • ADX zones • best score |
-| **3 CANDLE PATTERN** | Pattern | Trend following (momentum) | Pure candlestick pattern • no indicator • 1 step MTG |
+| Strategy | Kind | Made for |
+|---|---|---|
+| **QUANTUM SCAN** | Indicator based | Trend following |
+| **SMART FOCUS** | Indicator based | Trend following + reversal |
+| **HYBRID ENGINE** | Indicator based | Trend following |
+| **Hybrid Engine V2 Astra** | Indicator based | Reversal • ranging |
+| **QUANTEX TURBO** | Indicator based | Trend following |
+| **HYBRID ENGINE V3** | Indicator based | All markets (picks per market automatically) |
+| **WT POWER** | Indicator based | Ranging |
+| **WT POWER V2** | Indicator based | Reversal + trend following |
+| **QUANTEX SUPERIOR** | Indicator based | Trend following + reversal |
+| **3 CANDLE PATTERN** | Pattern based | Trend following (momentum) |
 
 The admin can switch any strategy off; switched-off strategies are hidden. **PATTERN BASED** strategies are for premium users (the admin can put them in maintenance).
 

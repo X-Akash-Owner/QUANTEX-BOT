@@ -69,7 +69,7 @@ Tap **📡 LIVE SIGNAL**:
 - **Manual Signal**: pick a market and timeframe and get one AI-confirmed signal now.
 - **Auto Signal**: choose the mode:
   - **REGULAR SIGNAL SYSTEM**: pick a strategy (10 strategies, indicator or pattern based), the markets (**Avoid under 80%**, **All markets**, **Select manually** or **Live markets**), timeframe and martingale 1–3 steps.
-  - **ONE MARKET SIGNAL**: pick one open market with 80%+ payout; signals follow its primary trend (EMA 7 / 21 / 50), with **CHANGE PAIR** under every result.
+  - **ONE MARKET SIGNAL**: pick one open market with 80%+ payout; trend-following signals for that market, with **CHANGE PAIR** under every result.
 
 Each signal comes with entry time, direction, payout, support/resistance and a chart. The result is posted automatically after the candle closes.
 

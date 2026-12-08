@@ -12,7 +12,7 @@ Every feature in one list, each with its step-by-step guide.
 | [Schedule Session](guide/03-schedule-session.md) | Start and stop Live Sessions automatically at set times on chosen days. |
 | [Live Signal — Manual](guide/04-live-signal.md) | One signal now for the market and timeframe you pick, with chart and automatic result. |
 | [Live Signal — Auto: REGULAR SIGNAL SYSTEM](guide/04-live-signal.md) | The bot scans your markets with your strategy, martingale 1–3 steps, quick start. |
-| [Live Signal — Auto: ONE MARKET SIGNAL](guide/04-live-signal.md) | One market (80%+ payout), primary trend first, EMA 7 / 21 / 50 signals, CHANGE PAIR. |
+| [Live Signal — Auto: ONE MARKET SIGNAL](guide/04-live-signal.md) | One market (80%+ payout), primary trend first, trend-following signals, CHANGE PAIR. |
 | [Group Live Signal](guide/04-live-signal.md) | Live signals inside your Telegram group, controlled by the bot owner. |
 | [Strategies](guide/05-strategies.md) | 10 strategies: 9 indicator based + 3 CANDLE PATTERN. |
 | [Future Signals](guide/06-future-signals.md) | OTC, Live, Blackout, Whiteout lists; OLD SYSTEM (machine learning) or NEW SYSTEM (AI) with AI FILTER; AXTIRON FS; Future Live auto-posting. |

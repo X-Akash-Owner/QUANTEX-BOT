@@ -63,7 +63,7 @@ Confidence describes how clean the setup is. It is not a promise of a win.
 - Direction (CALL ↑ / PUT ↓), entry and expiry time, payout and martingale
 - A countdown: **Entry in**, **Trade running**, then each **MTG** step
 - A chart of the **last 35 candles** with price and time axes, **support / resistance** zones, **BOS** (break of structure) and **SWEEP** (liquidity sweep) marks and the direction arrow
-- Market condition: trend, trend strength, volatility, RSI, Bollinger position, setup type
+- Market condition: trend, trend strength, volatility, setup type
 - Analysis notes from the engine
 
 ## Results (with martingale)

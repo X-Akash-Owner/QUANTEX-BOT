@@ -37,7 +37,7 @@ Two systems make the list. The screen explains both; tap one.
 
 | Button | System | How you use it |
 |---|---|---|
-| **OLD SYSTEM** | Machine learning (XGBoost, LightGBM and CatBoost learn from the market's candle history) | The list is ready to use straight away |
+| **OLD SYSTEM** | Machine learning (the models learn from the market's candle history) | The list is ready to use straight away |
 | **NEW SYSTEM** | AI models | 1. Generate the list · 2. Filter it with **AI FILTER** · 3. Use the final filtered list |
 
 The steps below are the same for both. Only the differences are marked **(OLD SYSTEM)** / **(NEW SYSTEM)**. **Back** on the start time step returns here.
