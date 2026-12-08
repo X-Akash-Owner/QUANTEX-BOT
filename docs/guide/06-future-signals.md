@@ -4,6 +4,9 @@
 
 [⬅ Back to the User Guide](../user-guide.md)
 
+> Generate, filter and auto-post future signal lists: OTC, Live, Blackout and Whiteout FS, AXTIRON FS, AI Filter and Future Live.
+
+
 A **future signal list** is a list of trades for later today, e.g. `M1 EURUSD-OTC 14:35 CALL`. You copy the list and take each trade at its time. QUANTEX-BOT has several generators plus tools to filter and auto-post lists.
 
 | Feature | What it makes | Plan |
@@ -20,96 +23,90 @@ All times use the timezone set in **SETTINGS → CHANGE TIMEZONE** for that feat
 
 ---
 
-## 6.1 OTC / LIVE / BLACKOUT / WHITEOUT FS
+## OTC / LIVE / BLACKOUT / WHITEOUT FS
 
 These four buttons work the same way. Tap one (choose broker if asked).
 
-### Step 1 — Choose the logic
-**⚙️ SELECT YOUR FUTURE SIGNAL LOGIC**
-
-| Button | What it means |
-|---|---|
-| **NEW FS LOGIC** | Back-tests every chosen market's time slots on recent history and keeps the slots that won most consistently (recommended) |
-| **OLD FS LOGIC** | The classic generator with System / Strategy / Quantity choices |
-| **Back** | Main menu |
+Each list follows the market: a market in a strong trend gets signals with the trend first and then for the turn back, so one market does not get the same direction for the whole list. Signals come from every chosen market; a market can repeat a few minutes apart and several markets can share a minute. No list can guarantee a win, so use small amounts.
 
 > If the admin paused a mode you see *"THIS FUTURE SIGNAL MODE IS TEMPORARILY UNAVAILABLE."*
 
-### Step 2 — Start time
+### First — Choose the system
+
+Two systems make the list. The screen explains both; tap one.
+
+| Button | System | How you use it |
+|---|---|---|
+| **OLD SYSTEM** | Machine learning (XGBoost, LightGBM and CatBoost learn from the market's candle history) | The list is ready to use straight away |
+| **NEW SYSTEM** | AI models | 1. Generate the list · 2. Filter it with **AI FILTER** · 3. Use the final filtered list |
+
+The steps below are the same for both. Only the differences are marked **(OLD SYSTEM)** / **(NEW SYSTEM)**. **Back** on the start time step returns here.
+
+### Step 1 — Start time
 Send `HH:MM`, e.g. `09:00`.
 
-### Step 3 — End time
+### Step 2 — End time
 Send `HH:MM`, e.g. `23:59`. It must be after the start time.
 
 ---
 
-### NEW FS LOGIC — the next steps
+### Step 3 — Markets
 
-**MARKETS**: shows the time range and how many are selected. Each market button shows its payout.
+Shows the time range and how many markets are selected. Each market button shows its payout. Only markets that are open right now are listed.
 
 | Button | What it does |
 |---|---|
 | **(market)** | Tap to select / unselect |
 | **SELECT ALL** / **CLEAR ALL** | Select or clear every market |
-| **CONTINUE (N) →** | Next step (at least one market) |
+| **CONTINUE (N)** | Next step (at least one market) |
 | **Back** | Back |
 
-**FILTER**: choose your martingale filter:
-
-| Button | Meaning |
-|---|---|
-| **MTG 1 FILTER** | Slots that win directly or with 1 recovery step |
-| **MTG 2 FILTER** | Allows up to 2 recovery steps |
-| **NON MTG FILTER** | Only slots that win directly, without martingale |
-
-**DIRECTION** *(OTC and Live only; Blackout/Whiteout always use both)*:
-
-| Button | Meaning |
-|---|---|
-| **CALL** | Only CALL signals |
-| **PUT** | Only PUT signals |
-| **BOTH** | Both directions |
-
-**FILTER LEVEL**:
-
-| Button | Meaning |
-|---|---|
-| **HIGH** | Strictest: fewer, more consistent slots |
-| **MEDIUM** | More signals, slightly looser |
-
-**REVIEW**: shows time, timezone, markets, filter, direction and level.
-
-| Button | What it does |
-|---|---|
-| **GENERATE** | Back-tests the market slots and creates your list (progress is shown) |
-| **Back** | Back to the level step |
+> **LIVE MARKET FS shows no markets?** The real markets are closed at your broker at that moment (nights and weekends). **SELECT ALL** then has nothing to select. Use **OTC MARKET FS**, or come back when the real markets are open.
 
 ---
 
-### OLD FS LOGIC — the next steps
+### Step 4 — AI model (NEW SYSTEM)
 
-| Step | Buttons | Meaning |
+Select an AI model: **KIMI · DEEPSEEK · LUNA · QWEN · GLM**. Pick the one you like. The OLD SYSTEM has no AI model step: it goes straight to the timeframe.
+
+---
+
+### Step 5 — Timeframe
+
+**M1 · M2 · M3 · M5**: how long each trade runs.
+
+> **(OLD SYSTEM)** The machine learning models learn each timeframe again from time to time. If a timeframe is still learning you see a progress screen; it turns into **Continue** when it is ready, or tap **Change Timeframe**. No list is used up while you wait.
+
+---
+
+### Step 6 — Strategy
+
+Tap a strategy and the list is made at once. Both systems have the same four strategies. In the OLD SYSTEM the green one did best in the newest training.
+
+| Strategy | Type | What it does |
 |---|---|---|
-| **3 — Select System** | **Q-BOT LITE** (high accuracy) · **Q-BOT PRO** (ultra precision) · **Q-BOT ULTRA** (maximum signals) · **Q-BOT HYBRID** (best of all) | The generator engine |
-| **4 — Select Strategy** | **PRECISION** (high accuracy) · **COUNTER** (reversal) · **DYNAMIC** (mixed momentum) · **ADAPTIVE** (AI-based adaptive) | The signal style |
-| **5 — Signal Quantity** | **LOW** (max 15) · **MEDIUM** (max 30) · **HIGH** (based on time range) | How many signals |
-| **6 — System Mood** | **MANUAL** (you pick pairs: tap pairs, **SELECT ALL**, **CLEAR ALL**, **GENERATE (N pairs)**) · **AUTO** (all open pairs, then **GENERATE SIGNALS**) | Which pairs |
+| **TURBO EDGE** | Trend following | Signals in the direction of the current trend |
+| **SHADOW STRIKE** | Reversal | Signals where a stretched price turns back |
+| **PHANTOM EDGE** | Ranging | Signals back to the middle of a sideways market |
+| **MARKET HUNTER** | Breakout | Signals in the direction the price leaves a quiet range |
+
+> The strategy decides the direction (CALL or PUT) of every signal. **BLACKOUT** and **WHITEOUT** lists give times only.
 
 ---
 
-### The result (both logics)
+### The result
 
-You receive the formatted list with its strategy line. Buttons:
+You receive the formatted list with its strategy line. The NEW SYSTEM adds the tip *"Use AI filter for better result"*. Buttons:
 
 | Button | What it does |
 |---|---|
-| **USE AI FILTER** | Sends this list straight into the [AI Filter](#63-ai-filter) |
+| **USE AI FILTER** | Opens the AI model step of the **AI Filter** for this list (see below) |
 | **Generate Again** | Starts this FS again |
 | **BACK HOME** | Main menu |
 
 ---
 
-## 6.2 AXTIRON FS — "AXTIRON FUTURE SIGNAL V2 · MODE: LUNA"
+## AXTIRON FS — "AXTIRON FUTURE SIGNAL V2 · MODE: LUNA"
 
 A premium generator that studies **one open chart** in depth (about 30 days of local history) and keeps only time slots that pass a **multi-timeframe back-test**.
 
@@ -126,7 +123,7 @@ Shows mode **LUNA**, your timezone and the current choices:
 
 | Button | Choices |
 |---|---|
-| **SELECT TIMEFRAME • M1** | **M1 · M2 · M3 · M5 · M10 · M15** |
+| **SELECT TIMEFRAME • M1** | **M1 · M2 · M3 · M5** |
 | **SELECT HOURS • 2H** | **1 HOUR … 5 HOURS** (how far ahead the list goes) |
 | **CHANGE TIMEZONE • UTC+6** | Pick your UTC offset |
 | **BACK TO MARKETS** | Back to Step 1 |
@@ -147,23 +144,29 @@ Possible messages: *"NO STABLE FUTURE SLOT PASSED THE MULTI-TIMEFRAME BACKTEST"*
 
 ---
 
-## 6.3 AI FILTER
+## AI FILTER
 
-Paste **any** future list (from QUANTEX or elsewhere). The AI back-tests each line on 1–30 days of history and keeps only the strongest.
+The AI Filter checks every signal of a list on the **last 30 days** of history and on the market's current movement, and keeps only the strongest. A bigger list loses a bigger share.
+
+### From a Future Signal list
+
+Tap **USE AI FILTER** under the list, then select an AI model: **OPUS · CLAUDE · CHATGPT · GROK · GEMINI**. The filtered list comes as a new message; your list stays as it is.
+
+### Any list (main menu → AI FILTER)
+
+Paste **any** future list (from QUANTEX or elsewhere).
 
 | Step | What you do | Buttons |
 |---|---|---|
 | **1 — Type** | Choose the kind of list | **OTC FUTURE SIGNAL FILTER** · **LIVE FUTURE SIGNAL FILTER** · **BLACKOUT SIGNAL FILTER** · **WHITEOUT SIGNAL FILTER** · **BACK HOME** |
 | **2 — Paste** | Paste your list (any format) | **CHANGE UTC** (timezone of your list) · **Back** |
-| **3 — History** | Choose how much history to test | **1–7 DAYS** · **7–15 DAYS** · **15–30 DAYS** |
-| **4 — Confirm** | *"N SIGNALS READY · HISTORY: x–y DAYS"* | **CONFIRM FILTER** · **CHANGE DAYS** |
-| **5 — Result** | Progress (BACKTEST • HISTORY • STABILITY), then the filtered list | **FILTER ANOTHER** · **MAIN MENU** |
-
-> From an FS result, **USE AI FILTER** skips Steps 1–2.
+| **3 — Confirm** | *"N SIGNALS READY"* and the first lines of your list | **CONTINUE** · **UPLOAD AGAIN** · **Back** |
+| **4 — AI model** | Select an AI model | **OPUS** · **CLAUDE** · **CHATGPT** · **GROK** · **GEMINI** · **BACK** |
+| **5 — Result** | Progress, then the filtered list with the model's name | **FILTER ANOTHER** · **MAIN MENU** |
 
 ---
 
-## 6.4 FUTURE LIVE
+## FUTURE LIVE
 
 Paste your own list and the bot **posts every signal to your channel at its exact time**, then posts the result automatically.
 
@@ -191,8 +194,8 @@ Paste your own list and the bot **posts every signal to your channel at its exac
 - **Safety:** after **3 losses in a row** the session pauses automatically (*"⏸ Session Auto-Paused"*).
 - When the list is finished: *"✅ All signals processed! Session complete."*
 
-[⬅ Strategies](05-strategies.md) · [Next: Signal Checkers ➡](07-checkers.md)
+[⬅ Strategies](05-strategies.md) · [Next: Signal checkers ➡](07-checkers.md)
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

@@ -25,9 +25,10 @@ curl "$API/candles?broker=quotex&pair=EURUSD_otc&tf=M1&date=2026-10-20" -H "Auth
 # Historical candles of a range of days (Full Market Data API)
 curl "$API/history?broker=quotex&pair=EURUSD_otc&tf=M5&from=2026-10-01&to=2026-10-07" -H "Authorization: Bearer $KEY"
 
-# Live ticks (Full Market Data API; QUOTEX, TRADOWIX and BINOLLA)
+# Live ticks (Full Market Data API / Business; all 5 brokers)
 curl "$API/ticks?broker=quotex&pairs=EURUSD_otc,BTCUSD_otc" -H "Authorization: Bearer $KEY"
-curl -N "$API/stream/ticks?broker=quotex&pairs=EURUSD_otc" -H "Authorization: Bearer $KEY"
+# Every tick as it happens: ONE live WebSocket (e.g. with websocat, https://github.com/vi/websocat)
+websocat "wss://live.quantexbot.pro/v1/ticks?api_key=$KEY&broker=quotex&pairs=EURUSD_otc"
 
 # Signal checker: WIN / LOSS / NO_DATA with one martingale step (Starter and higher)
 curl -X POST "$API/checker" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \

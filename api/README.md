@@ -1,79 +1,24 @@
 <sub>[🏠 Home](../README.md) · [📚 Docs](../docs/README.md) · [📘 User Guide](../docs/user-guide.md) · [🤖 Auto Trading](../docs/guide/14-auto-trading.md) · [🧩 Studio](../docs/studio.md) · [🔌 API](README.md) · [💰 Pricing](../docs/pricing.md) · [📝 Changelog](../CHANGELOG.md)</sub>
 
-<div align="center">
-
 # 🔌 QUANTEX Developer API
 
-**Market data and QUANTEX signals for your own apps, charts and bots: brokers, pairs, payouts, OHLC candles (M1 → H4), historical candles, live ticks, live signals with their results, future signal lists, the signal checker and economic news.**
+> This page is the full API documentation, generated from the live API catalog. Always-current HTML version:
+> [quantexbot.pro/docs/api](https://quantexbot.pro/docs/api) · OpenAPI 3.1: [openapi.json](openapi.json) ·
+> AI apps: [MCP server](mcp-server.md) · Code: [examples](../examples/README.md)
 
-[![Website](https://img.shields.io/badge/Website-quantexbot.pro-2f6bff?style=flat-square)](https://quantexbot.pro)
-[![API Docs](https://img.shields.io/badge/API%20Docs-quantexbot.pro%2Fdocs%2Fapi-8b5cf6?style=flat-square)](https://quantexbot.pro/docs/api)
-[![Base URL](https://img.shields.io/badge/Base%20URL-api.quantexbot.pro%2Fv1-00b894?style=flat-square)](https://api.quantexbot.pro/v1/status)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white)](https://api.quantexbot.pro/v1/openapi.json)
-[![Status](https://img.shields.io/badge/Status-quantexbot.pro%2Fstatus-00ff88?style=flat-square)](https://quantexbot.pro/status)
+> [!IMPORTANT]
+> **Live prices = ONE WebSocket:** `wss://live.quantexbot.pro/v1/ticks?api_key=YOUR_KEY&broker=quotex&pairs=EURUSD_otc`.
+> The old Server-Sent Events tick stream (`/v1/stream/ticks`) and the ticket socket answer **410 Gone from 14 December 2026**.
 
-</div>
-
----
-
-## 🧭 At a glance
-
-| | |
-|---|---|
-| **Base URL** | `https://api.quantexbot.pro/v1` |
-| **Format** | JSON over HTTPS, always `{"ok", "data" \| "error", "meta"}` |
-| **Authentication** | `Authorization: Bearer qx_live_…` (keys are created in [Dashboard → API keys](https://quantexbot.pro/dashboard/api/keys)) |
-| **Get a key** | [Create an account](https://quantexbot.pro/register) → verify email → Dashboard → API keys (free Developer plan included) |
-| **Plans** | Signal API: Developer (free), Starter, Pro, Business · Market Data API: Candle Basic, Candle Data API, Full Market Data API — see [Plans](#plans) and [quantexbot.pro/pricing](https://quantexbot.pro/pricing) |
-| **Machine-readable** | [OpenAPI 3.1](https://api.quantexbot.pro/v1/openapi.json) · [llms.txt](https://quantexbot.pro/llms.txt) · [full Markdown](https://quantexbot.pro/docs/api.md) · copy in this repo: [`api/openapi.json`](openapi.json) |
-| **Live status** | [quantexbot.pro/status](https://quantexbot.pro/status) · JSON: [`GET /v1/status`](https://api.quantexbot.pro/v1/status) (no key) |
-| **Code examples** | [`examples/`](../examples/) — Telegram signal bot, live candle chart, result checker, CSV export and webhook receiver in Python, Node.js and PHP |
-
-### What you can build
-
-- 📈 **Live candle charts** on your own website that move with every tick, like the broker's.
-- 📊 **Dashboards and analytics** — the payout of every pair, OHLC candles M1 → H4, open markets.
-- 🧪 **Backtests** — download every closed candle of any date range as CSV.
-- 🤖 **Your own bots** — feed your strategy with the same market data QUANTEX uses.
-- 📡 **Signal channels** — post every live QUANTEX signal and its WIN / LOSS to your Telegram chat, by polling, webhooks or the SSE stream.
-- ✅ **Result checkers** — check any signal list (with martingale steps) against the real candles.
-- 🗓️ **Future lists and news** — build future signal lists and follow high-impact economic news with its expected direction.
-
-### Endpoints
-
-| Method | Path | What it does | Group |
-|---|---|---|---|
-| GET | `/v1/status` | API, data feed, bot and payment status + incidents (no key) | public |
-| GET | `/v1/account` | Your plan, limits, usage and the key in use | account |
-| GET | `/v1/usage` | Requests per day and per endpoint | account |
-| GET | `/v1/brokers` | QUOTEX, TRADOWIX, BINOLLA and whether their feed is live | markets |
-| GET | `/v1/pairs` | Pairs of a broker: OTC / Live, category, open now, payout | markets |
-| GET | `/v1/payouts` | Current payout % of every pair | payouts |
-| GET | `/v1/candles` | OHLC candles M1–H4 (closed candles only), activity volume, payout | candles |
-| GET | `/v1/history` | Historical candles of a range of UTC days | history |
-| GET | `/v1/ticks` | The latest tick of up to 20 pairs | ticks |
-| GET | `/v1/stream/ticks` | Server-Sent Events stream of live ticks | ticks |
-| POST | `/v1/checker` | Check a signal list: WIN / LOSS / NO_DATA with martingale steps | checker |
-| GET | `/v1/news` | Upcoming economic events with the expected direction and the pairs to trade | news |
-| GET | `/v1/signals/live` | Live signals the bot delivers, and their results (cursor polling) | signals |
-| GET | `/v1/signals/{id}` | One signal with its result | signals |
-| GET | `/v1/results` | Settled signals of a UTC day with the win rate | signals |
-| POST | `/v1/future` | Start a future signal list (job) | future |
-| GET | `/v1/jobs/{id}` | State and result of a future list job | future |
-| GET | `/v1/stream/signals` | Server-Sent Events stream of new signals and results | stream |
-| — | Webhooks | Signed POST of every new signal and result to your server (Dashboard → API → Webhooks) | webhooks |
-| GET | `/v1/openapi.json` | This API as OpenAPI 3.1 (no key) | public |
-
-> [!TIP]
-> Two families, one key: the **Market Data API** (candles, history, ticks) and the **Signal API** (live signals and results, future lists, checker, news, webhooks, signal stream). Your plan decides which endpoint groups a key can use; `GET /v1/account` lists them.
-
----
+Base URL: `https://api.quantexbot.pro/v1` · OpenAPI: https://api.quantexbot.pro/v1/openapi.json · Generated 2026-12-08 08:33 UTC from the live API catalog.
 
 ## Introduction
 
-The QUANTEX API gives your apps, charts and Telegram bots the same market data QUANTEX uses: the brokers and their OTC / Live pairs, current payouts, OHLC candles (M1 to H4), historical candles and live ticks. Every endpoint, parameter and example is listed in the **Endpoint reference** below.
+The QUANTEX API gives your apps, charts and Telegram bots the same market data QUANTEX uses: the brokers and their OTC / Live pairs, current payouts, OHLC candles in 17 timeframes (M1, M2, M3, M4, M5, M7, M9, M10, M15, M20, M22, M30, M35, M40, M50, H1, H4; up to 5,000 candles per request), historical candles and live ticks. Every endpoint, parameter and example is listed in the **Endpoint reference** below.
 
-It also gives the live signals the bot delivers with their results, future signal lists, the signal checker and the economic news calendar.
+
+It also makes live signals on request with the strategy, timeframe and market you choose (or the best market, automatically), checks their results, runs your own signal runners for webhooks, and gives future signal lists, the signal checker and the economic news calendar.
+
 
 > Binary options trading carries high risk. Data from the API is analysis, not a guarantee.
 
@@ -125,6 +70,16 @@ Authorization: Bearer qx_live_<prefix>_<secret>
 `GET /v1/status` and `GET /v1/openapi.json` need no key. Never put a key in front-end code, a public repository, a chat or a screenshot — anyone with the key can use your quota.
 
 ## API keys
+
+Step by step with pictures: [API keys and your first request](../docs/website/api-keys.md).
+
+![API key](https://quantexbot.pro/assets/img/docs/en/api/create-key.webp)
+
+> **In the picture:** **1** Name · **2** Permissions · **3** Allowed IP addresses · **4** Expires · **5** Create key
+
+![API key](https://quantexbot.pro/assets/img/docs/en/api/key-created.webp)
+
+> **In the picture:** **1** Your key — shown only once · **2** Copy
 
 - Create and manage keys in **Dashboard → API keys**. The number of keys depends on your plan.
 - **Permissions:** give each key only what it needs (for example `markets:read`, `payouts:read`, `candles:read`).
@@ -207,6 +162,7 @@ if (body.ok) for (const c of body.data.candles) console.log(c.time, c.open, c.hi
 else console.error(body.error.code, body.error.message);
 ```
 
+
 Node.js (18+):
 
 ```javascript
@@ -221,6 +177,8 @@ if (body.ok) console.log(body.data.summary);
 else console.error(body.error.code, body.error.message);
 ```
 
+
+
 PHP:
 
 ```php
@@ -232,6 +190,7 @@ foreach ($body['ok'] ? $body['data']['events'] : [] as $event) {
     echo $event['time'], ' ', $event['currency'], ' ', $event['title'], ' → ', $event['bias'] ?? 'no bias', PHP_EOL;
 }
 ```
+
 
 ## Telegram bot integration
 
@@ -265,62 +224,104 @@ while True:
     time.sleep(600)
 ```
 
+
 The same pattern works for the checker: collect your signals during the day, send them to `POST /v1/checker` in the evening and post the summary.
+
+
 
 ## Live signals and results
 
-The live signals are the signals the QUANTEX bot really delivers to its Telegram users (Live Session, Auto Signal, Live Signal), each setup **once**, with its result after expiry. The API never starts a new analysis for a request, so polling is fast.
-
-Poll every 2–5 seconds and pass the cursor of the last answer:
+Ask for a signal whenever you want one, with **your** settings:
 
 ```bash
-curl "https://api.quantexbot.pro/v1/signals/live?since=0&broker=quotex&tf=M1" \
-  -H "Authorization: Bearer qx_live_YOUR_KEY"
+curl -X POST "https://api.quantexbot.pro/v1/signals" \
+  -H "Authorization: Bearer qx_live_YOUR_KEY" -H "Content-Type: application/json" \
+  -d '{"broker": "quotex", "mode": "auto", "timeframe": "M1", "strategy": "hybrid", "mtg": 1}'
 ```
 
-- `active` — signals waiting for entry or running.
-- `events` — `signal.created` (a new signal) and `signal.result` (its result), oldest first. Remember `next_cursor` and send it as `since` next time.
-- Every signal has `entry_at` and `expiry_at` (UTC), `direction` (`CALL` / `PUT`), `payout`, `confidence` and `engine`. The result arrives later with the **same id**: `WIN` (`mtg_level` 0 = direct, 1 = after one martingale step), `LOSS` (also after one step) or `NO_DATA`.
-- `GET /v1/signals/{id}` returns one signal; `GET /v1/results?date=YYYY-MM-DD` returns a day's settled signals with wins, losses and the win rate (30 days back).
+| Field | Values |
+|---|---|
+| `broker` | `quotex` (default), `tradowix`, `binolla`, `olymptrade`, `pocketoption` |
+| `mode` | `auto` (default): the best market of the broker right now · `manual`: the market in `pair` |
+| `pair` | a symbol from `/v1/pairs`, e.g. `EURUSD_otc` (manual mode) |
+| `timeframe` | `M1` (default), `M2`, `M3`, `M5`, `M15` |
+| `strategy` | a key from `GET /v1/strategies` (default `hybrid`). The list can change; always read the keys from there |
+| `mtg` | martingale steps used for the result, `0`–`3` (default `0`) |
 
-A Python loop that posts each new signal to your Telegram channel:
+- **201** = a signal: `pair`, `direction` (`CALL` / `PUT`), `entry_at` (the next candle, at least 15 s ahead), `expiry_at`, `payout`, `confidence`, `strategy`, `status: pending`.
+- **200** with `status: no_signal` = no good setup right now; try again after `retry_after_seconds` (about 30 s) or at the next candle.
+- The **result is checked automatically** after the last candle (with your martingale steps) and comes with the **same id**: `WIN` (`mtg_level` 0 = direct, 1–3 = the martingale step that won), `LOSS`, `DRAW` or `NO_DATA`.
+
+Your signals and their results, in order:
+
+```bash
+curl "https://api.quantexbot.pro/v1/signals/live?since=0" -H "Authorization: Bearer qx_live_YOUR_KEY"
+```
+
+- `active` — your signals waiting for entry or running.
+- `events` — `signal.created` and `signal.result`, oldest first. Remember `next_cursor` and send it as `since` next time (every 2–5 seconds).
+- `GET /v1/signals/{id}` returns one signal; `GET /v1/results?date=YYYY-MM-DD` returns a day's results with wins, losses and the win rate (30 days back).
+- Every account sees only its own signals.
+
+A Python loop: one signal at a time, posted to your Telegram channel with its result:
 
 ```python
 import time, requests
 
+API = "https://api.quantexbot.pro/v1"
 QX = {"Authorization": "Bearer qx_live_YOUR_KEY"}       # permission: signals:read
 BOT, CHANNEL = "123456:ABC...", "@your_channel"
-cursor = None
+SETTINGS = {"broker": "quotex", "mode": "auto", "timeframe": "M1", "strategy": "hybrid", "mtg": 1}
+
+def tg(text):
+    requests.post(f"https://api.telegram.org/bot{BOT}/sendMessage", json={"chat_id": CHANNEL, "text": text}, timeout=15)
 
 while True:
-    params = {"broker": "quotex"} | ({"since": cursor} if cursor is not None else {})
-    body = requests.get("https://api.quantexbot.pro/v1/signals/live", params=params, headers=QX, timeout=15).json()
-    if body["ok"]:
-        if cursor is not None:                                   # skip the history on the first call
-            for ev in body["data"]["events"]:
-                s = ev["signal"]
-                text = (f"{s['pair']} {s['timeframe']} {s['direction']} at {s['entry_at'][11:16]} UTC"
-                        if ev["type"] == "signal.created" else f"{s['pair']}: {s['result']}")
-                requests.post(f"https://api.telegram.org/bot{BOT}/sendMessage", json={"chat_id": CHANNEL, "text": text}, timeout=15)
-        cursor = body["data"]["next_cursor"]
-    time.sleep(3)
+    s = requests.post(f"{API}/signals", json=SETTINGS, headers=QX, timeout=90).json()["data"]
+    if s.get("status") == "no_signal":
+        time.sleep(s["retry_after_seconds"]); continue
+    tg(f"{s['name']} {s['timeframe']} {s['direction']} at {s['entry_at'][11:16]} UTC")
+    while s["status"] != "settled":                               # wait for the result
+        time.sleep(10)
+        s = requests.get(f"{API}/signals/{s['id']}", headers=QX, timeout=15).json()["data"]
+    tg(f"{s['name']}: {s['result']}")
 ```
 
-## Webhooks
 
-Instead of polling, let QUANTEX call your server: **Dashboard → API → Webhooks** → add your `https://` address. Each new `signal.created` and `signal.result` is POSTed within seconds as JSON `{"id", "type", "created_at", "data": {signal}}`.
+
+## Runners and webhooks
+
+A **runner** is your own analyzer on the QUANTEX server: it keeps making signals with its settings — one at a time, the next one after the result — and every signal and result goes to your webhooks, the stream and `/v1/signals/live`. Your server does not have to ask at all.
+
+1. **Dashboard → API → Webhooks** → add your `https://` address.
+2. Start a runner, there under **Signal runners**, or with the API:
+
+```bash
+curl -X POST "https://api.quantexbot.pro/v1/runners" \
+  -H "Authorization: Bearer qx_live_YOUR_KEY" -H "Content-Type: application/json" \
+  -d '{"name": "EURUSD M1", "broker": "quotex", "mode": "manual", "pair": "EURUSD_otc", "timeframe": "M1", "strategy": "hybrid", "mtg": 1}'
+```
+
+- The same settings as `POST /v1/signals` plus a `name`. Pro: 3 runners, Business: 10.
+- `GET /v1/runners` lists them with their signals, wins, losses and win rate; `PATCH /v1/runners/{id}` with `{"active": false}` stops one, `{"active": true}` starts it again; `DELETE /v1/runners/{id}` removes it.
+
+Each delivery is a POST with JSON `{"id", "type", "created_at", "data": {signal}}` (`type` = `signal.created` or `signal.result`):
 
 - Check the header `X-Quantex-Signature: t=<unix time>,v1=<hex>`: HMAC-SHA256 of `"<t>.<raw body>"` with your webhook secret (shown once when you create it). Refuse requests older than 5 minutes.
 - Answer with any 2xx status within 5 seconds. A failed delivery is tried again after 1, 5 and 30 minutes; after 10 deliveries in a row failed the webhook is turned off and you get an email.
 - `X-Quantex-Event` holds the event type and `X-Quantex-Delivery` a delivery id (the same on every retry). Use **Send test** to try your endpoint.
 
+
+
 ## Signal stream (Server-Sent Events)
 
-`GET /v1/stream/signals` keeps the connection open and sends every event the moment it arrives (`id:` is the cursor, `event:` the type, `data:` the event JSON). After 5 minutes the server ends the stream with `event: reconnect`; reconnect with the `Last-Event-ID` header and nothing is missed. At most 2 open streams per account.
+`GET /v1/stream/signals` keeps the connection open and sends every event of your account the moment it is made (`id:` is the cursor, `event:` the type, `data:` the event JSON). After 5 minutes the server ends the stream with `event: reconnect`; reconnect with the `Last-Event-ID` header and nothing is missed. At most 2 open streams per account.
 
 ```bash
 curl -N "https://api.quantexbot.pro/v1/stream/signals?broker=quotex" -H "Authorization: Bearer qx_live_YOUR_KEY"
 ```
+
+
 
 ## Future signals
 
@@ -329,8 +330,9 @@ curl -N "https://api.quantexbot.pro/v1/stream/signals?broker=quotex" -H "Authori
 ```bash
 curl -X POST "https://api.quantexbot.pro/v1/future" \
   -H "Authorization: Bearer qx_live_YOUR_KEY" -H "Content-Type: application/json" \
-  -d '{"mode": "otc", "start": "18:00", "end": "22:00", "timezone": 6, "system": 1, "strategy": 1, "pairs": ["EURUSD_otc", "USDJPY_otc"]}'
+  -d '{"mode": "otc", "start": "18:00", "end": "22:00", "timezone": 6, "filter": "non", "direction": "both", "level": "high", "pairs": ["EURUSD_otc", "USDJPY_otc"]}'
 ```
+
 
 ## Usage guide
 
@@ -338,29 +340,53 @@ curl -X POST "https://api.quantexbot.pro/v1/future" \
 - **My APIs** shows which endpoint groups your plan includes. Endpoints outside your plan answer `403 plan_upgrade_required`; upgrade in **Billing → Upgrade plan**.
 - Questions? Visit the [contact](https://quantexbot.pro/contact) page; news about the API is posted on the [main channel](https://t.me/bdtraderpro).
 
+
 - Live signals, results and future lists need the **signals:read** / **future:generate** permissions on the key; webhooks and the stream are in the Pro and Business plans.
 
 ## Market data: candles, history and live ticks
 
-QUANTEX records the price feed of every QUOTEX, TRADOWIX and BINOLLA pair (OTC and Live) on the QUANTEX servers, around the clock. The Market Data API gives you that data directly, with **unlimited requests**:
+QUANTEX records the price feed of every QUOTEX, TRADOWIX, BINOLLA, OLYMP TRADE and POCKET OPTION pair (OTC and Live) on the QUANTEX servers, around the clock. The Market Data API gives you that data directly. Every plan has its own request limits per minute, per day and per month (see **Request limits** below):
 
 | Plan | Price | What you get |
 |---|---|---|
-| Candle Basic | 15 USDT / month | Live candle data M1, M5, M15, M30, H1, H4 (`/v1/candles`, up to 2,000 candles per request) for **1 broker** of your choice, plus pairs and payouts |
+| Candle Basic | 15 USDT / month | Live candle data in 17 timeframes: M1, M2, M3, M4, M5, M7, M9, M10, M15, M20, M22, M30, M35, M40, M50, H1, H4 (`/v1/candles`, up to 5,000 candles per request) for **1 broker** of your choice, plus pairs and payouts |
 | Candle Data API | 30 USDT / month | The same for **2 brokers** of your choice |
-| Full Market Data API | 50 USDT / month | **All three brokers** + **historical data** (`/v1/history`, every stored day) + **live tick data** (`/v1/ticks`, `/v1/stream/ticks`) |
+| Full Market Data API | 50 USDT / month | **All five brokers** + **historical data** (`/v1/history`, every stored day) + **live tick data** (the live socket, `/v1/ticks`) |
 
 The brokers of Candle Basic and Candle Data API are chosen when buying; asking another broker answers `403 broker_not_in_plan`.
 
-Live tick data exists for **QUOTEX**, **TRADOWIX** and **BINOLLA**.
+Live tick data exists for **QUOTEX**, **TRADOWIX**, **BINOLLA**, **OLYMP TRADE** and **POCKET OPTION**.
 
 ### How the data is recorded
 
-- **Ticks:** the newest price of each pair is updated several times a second. Every tick has the price, bid, ask, its exact time in milliseconds (UTC) and the broker's running M1 candle.
+- **Ticks:** every price update of the broker is recorded with the price, its time in milliseconds (UTC) and the running M1 candle as it was at that tick. The **live socket** (see below) pushes every one of them, in order, the moment it happens. `/v1/ticks` gives only the newest tick at the moment you ask.
+- **Candle borders:** a tick belongs to the minute of its own time: an M1 candle holds the ticks from second 00.000 up to, but not including, the next 00.000. Open is the first tick, close the last. Candles built from the live socket's ticks this way match `/v1/candles`. A closed candle can be read there 1 to 2 seconds after the minute ends.
 - **Candles:** every minute that closes is stored as an M1 candle (open, high, low, close, the payout when it opened, and whether the chart was open). M5 to H4 are built from these M1 candles, so all timeframes agree with each other.
 - **History:** every day is kept on the QUANTEX servers. `/v1/history` returns every closed candle of a range of UTC days (M1: up to 7 days per request, M5 and higher: up to 31 days).
 
 All times are UTC. `epoch` is in seconds, `epoch_ms` in milliseconds.
+
+### Live prices: ONE socket
+
+There is one way to get live prices, and it is the fastest one:
+
+```
+wss://live.quantexbot.pro/v1/ticks?api_key=YOUR_KEY&broker=quotex&pairs=EURUSD_otc,BTCUSD_otc
+```
+
+Open this address with any WebSocket client. That is all: no ticket, no second request, no reconnect every hour. Every tick of your pairs (up to 20 per socket) is pushed to you the moment the broker sends it, in order, none skipped. The key can also go in the header `Authorization: Bearer YOUR_KEY`.
+
+Messages (JSON):
+
+| message | when |
+|---|---|
+| `{"type":"ready","broker":"quotex","pairs":[...]}` | right after you connect |
+| `{"type":"ticks","count":N,"ticks":[{tick}, ...]}` | every new tick: all ticks since the last message, oldest first (usually 1, more in a busy moment) |
+| `{"type":"error","code":"...","message":"..."}` | something is wrong; the socket then closes |
+
+Close codes: `4001` key missing or invalid, `4003` the plan has no live ticks or has ended, `4022` wrong pairs, `4029` too many open sockets (5 per account) or request limit reached, `4008` your program stopped reading. If the connection drops, connect again and load the missed minutes from `/v1/candles`. Opening a socket counts as **one request** (then one per hour while it stays open); the ticks are free.
+
+**Never put your key in a public web page.** For a website: your server opens ONE socket and passes the ticks on to your visitors (see the example program *Live candle chart on your website*).
 
 ### Tick format
 
@@ -391,13 +417,12 @@ All times are UTC. `epoch` is in seconds, `epoch_ms` in milliseconds.
 ### Build a live chart that matches the broker
 
 1. Load the history: `GET /v1/candles?broker=quotex&pair=EURUSD_otc&tf=M1&limit=1000` (or `/v1/history` for whole days).
-2. Open the tick stream: `GET /v1/stream/ticks?broker=quotex&pairs=EURUSD_otc`.
-3. On every `tick` event: when `tick.candle.epoch` equals the epoch of your last candle, replace that candle; when it is newer, the previous candle has closed, so append the new one.
+2. Open the live socket: `wss://live.quantexbot.pro/v1/ticks?api_key=YOUR_KEY&broker=quotex&pairs=EURUSD_otc`.
+3. For every tick of a `ticks` message: when `tick.candle.epoch` equals the epoch of your last candle, replace that candle; when it is newer, the previous candle has closed, so append the new one.
 4. For M5 and higher, put each M1 update into its bucket (`epoch - epoch % (minutes * 60)`), the same way the API builds them.
 
 ```js
-// Browser: EventSource cannot send headers, so the key goes in the address (GET only).
-// Better: run this on your own server, or limit the key to your server's IP in the dashboard.
+// Node.js 22+ (built-in WebSocket). Run it on your own server: never put the key in a public page.
 const KEY = 'qx_live_…';
 const base = 'https://api.quantexbot.pro/v1';
 const pair = 'EURUSD_otc';
@@ -406,32 +431,56 @@ const res = await fetch(`${base}/candles?broker=quotex&pair=${pair}&tf=M1&limit=
 const candles = (await res.json()).data.candles;           // oldest first
 draw(candles);
 
-const stream = new EventSource(`${base}/stream/ticks?broker=quotex&pairs=${pair}&api_key=${KEY}`);
-stream.addEventListener('tick', (e) => {
-  const t = JSON.parse(e.data);
-  if (!t.candle) return;
-  const last = candles[candles.length - 1];
-  if (last && last.epoch === t.candle.epoch) Object.assign(last, t.candle);   // same minute: update it
-  else candles.push({...t.candle});                                            // new minute: the last one closed
-  draw(candles);
-});
-// After 5 minutes the server sends "reconnect" and EventSource opens the stream again by itself.
+function connect() {
+  const ws = new WebSocket(`wss://live.quantexbot.pro/v1/ticks?api_key=${KEY}&broker=quotex&pairs=${pair}`);
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    if (msg.type === 'error') return console.error(msg.code, msg.message);
+    if (msg.type !== 'ticks') return;
+    for (const t of msg.ticks) {                                                 // every tick, oldest first
+      if (!t.candle) continue;
+      const last = candles[candles.length - 1];
+      if (last && last.epoch === t.candle.epoch) Object.assign(last, t.candle);  // same minute: update it
+      else candles.push({...t.candle});                                           // new minute: the last one closed
+    }
+    draw(candles);
+  };
+  ws.onclose = () => setTimeout(connect, 2000);                                  // connection lost: connect again
+}
+connect();
 ```
 
 ```python
-# Python: one day of M1 history, then the newest ticks of two pairs.
-import requests
-H = {"Authorization": "Bearer qx_live_…"}
-day = requests.get("https://api.quantexbot.pro/v1/history", headers=H,
+# Python: one day of M1 history, then every live tick of two pairs.
+# pip install requests websocket-client
+import json, requests, websocket
+KEY = "qx_live_…"
+day = requests.get("https://api.quantexbot.pro/v1/history", headers={"Authorization": "Bearer " + KEY},
                    params={"broker": "quotex", "pair": "EURUSD_otc", "tf": "M1", "from": "2026-10-04"}).json()["data"]
 print(day["count"], "candles")
-ticks = requests.get("https://api.quantexbot.pro/v1/ticks", headers=H,
-                     params={"broker": "tradowix", "pairs": "EURUSD_otc,BTCUSD_otc"}).json()["data"]["ticks"]
-for t in ticks:
-    print(t["symbol"], t["price"], t["time"])
+ws = websocket.create_connection("wss://live.quantexbot.pro/v1/ticks?api_key=" + KEY + "&broker=quotex&pairs=EURUSD_otc,BTCUSD_otc")
+while True:
+    msg = json.loads(ws.recv())
+    if msg["type"] == "ticks":
+        for t in msg["ticks"]:
+            print(t["symbol"], t["price"], t["time"])
 ```
 
-**Unlimited** means no monthly quota and no per-minute plan limit. To keep the service fast for everyone, one account can still make at most a very high number of requests per minute (fair use); a live chart needs only the stream, which counts as one request.
+### Request limits
+
+No plan has unlimited requests. Every plan has a limit per minute, per day (resets at 00:00 UTC) and per month:
+
+| Plan | Per minute | Per day | Per month |
+|---|---|---|---|
+| Candle Basic | 1,200 | 100,000 | 1,000,000 |
+| Candle Data API | 2,400 | 2,000,000 | 60,000,000 |
+| Full Market Data API | 6,000 | 6,000,000 | 180,000,000 |
+
+Every answer carries `X-RateLimit-Limit` / `X-RateLimit-Remaining` (minute), `X-Daily-Limit` / `X-Daily-Remaining` (day) and `X-Quota-Limit` / `X-Quota-Remaining` (month). When a limit is used up the answer is `429` with `rate_limited`, `daily_quota_exceeded` or `quota_exceeded` and a `Retry-After` header.
+
+**Live prices: use the live socket, do not poll.** Asking `/v1/ticks` every second costs 86,400 requests a day. The live socket is **one request when it opens** (then one per hour, 24 a day), however many ticks it carries. Build your candles from the ticks (see above) and ask `/v1/candles` only when your software starts or a pair changes.
+
+A trading software that reads candles of several pairs once a minute (for example 20 pairs = 20 requests a minute, 28,800 a day) fits the Candle Data API all day long.
 
 ## Complete examples
 
@@ -439,9 +488,9 @@ Whole programs, tested against the API, in Python, Node.js and PHP. Put the key 
 
 ### Telegram bot: checker, live signals, candles, news
 
-One bot with every API tool: best payouts, live price, candles, the result checker, today's results, high impact news, future signal lists, and live QUANTEX signals posted to your chat with their WIN / LOSS as a reply.
+One bot with every API tool: best payouts, live price, candles, the result checker, today's results, high impact news, future signal lists, and your live signals (from your signal runners) posted to your chat with their WIN / LOSS as a reply.
 
-Endpoint groups: Brokers & pairs, Payouts, Candles (OHLC), Live ticks, Signal checker, Live signals & results, Future signals, Economic news. Result: Open your bot in Telegram and send /help. Send /live on in a chat or channel (the bot must be an admin of a channel) and every new signal and its result is posted there.
+Endpoint groups: Brokers & pairs, Payouts, Candles (OHLC), Live ticks, Signal checker, Live signals & results, Future signals, Economic news. Result: Open your bot in Telegram and send /help. Start a signal runner (Dashboard → API → Webhooks → Signal runners, or POST /v1/runners), then send /live on in a chat or channel (the bot must be an admin of a channel): every new signal of your account and its result is posted there.
 
 #### Python — install: `pip install requests` · set `QX_API_KEY` · set `TG_BOT_TOKEN` · run: `python bot.py`
 
@@ -459,7 +508,7 @@ Commands
   /results                     today's results of the QUANTEX live signals
   /news                        today's high impact news with direction
   /future 18:00 22:00          a future signal list
-  /live on | /live off         post every QUANTEX live signal and its result here
+  /live on | /live off         post your account's signals (your runners) and their results here
 
 Run
   pip install requests
@@ -478,7 +527,7 @@ import requests
 QX_API = os.environ.get("QX_API", "https://api.quantexbot.pro/v1")
 QX_KEY = os.environ["QX_API_KEY"]
 TG_API = os.environ.get("TG_API", "https://api.telegram.org") + "/bot" + os.environ["TG_BOT_TOKEN"]
-BROKER = os.environ.get("QX_BROKER", "quotex")           # quotex, tradowix or binolla
+BROKER = os.environ.get("QX_BROKER", "quotex")           # quotex, tradowix, binolla, olymptrade or pocketoption
 TZ = float(os.environ.get("QX_TZ", "6"))                  # your UTC offset, e.g. 6 for Bangladesh
 SUBSCRIBERS_FILE = "subscribers.json"
 
@@ -754,7 +803,7 @@ if __name__ == "__main__":
  *   /results                     today's results of the QUANTEX live signals
  *   /news                        today's high impact news with direction
  *   /future 18:00 22:00          a future signal list
- *   /live on | /live off         post every QUANTEX live signal and its result here
+ *   /live on | /live off         post your account's signals (your runners) and their results here
  *
  * Run
  *   export QX_API_KEY="qx_live_..."        (Windows: set QX_API_KEY=qx_live_...)
@@ -766,7 +815,7 @@ const fs = require("fs");
 const QX_API = process.env.QX_API || "https://api.quantexbot.pro/v1";
 const QX_KEY = process.env.QX_API_KEY;
 const TG_API = (process.env.TG_API || "https://api.telegram.org") + "/bot" + process.env.TG_BOT_TOKEN;
-const BROKER = process.env.QX_BROKER || "quotex"; // quotex, tradowix or binolla
+const BROKER = process.env.QX_BROKER || "quotex"; // quotex, tradowix, binolla, olymptrade or pocketoption
 const TZ = Number(process.env.QX_TZ || 6);         // your UTC offset, e.g. 6 for Bangladesh
 const SUBSCRIBERS_FILE = "subscribers.json";
 if (!QX_KEY || !process.env.TG_BOT_TOKEN) throw new Error("Set QX_API_KEY and TG_BOT_TOKEN first.");
@@ -1018,7 +1067,7 @@ main();
  *   /results                     today's results of the QUANTEX live signals
  *   /news                        today's high impact news with direction
  *   /future 18:00 22:00          a future signal list
- *   /live on | /live off         post every QUANTEX live signal and its result here
+ *   /live on | /live off         post your account's signals (your runners) and their results here
  *
  * Run (from a terminal, it keeps running)
  *   export QX_API_KEY="qx_live_..."        (Windows: set QX_API_KEY=qx_live_...)
@@ -1029,7 +1078,7 @@ main();
 $QX_API = getenv('QX_API') ?: 'https://api.quantexbot.pro/v1';
 $QX_KEY = getenv('QX_API_KEY') ?: exit("Set QX_API_KEY first.\n");
 $TG_API = (getenv('TG_API') ?: 'https://api.telegram.org').'/bot'.(getenv('TG_BOT_TOKEN') ?: exit("Set TG_BOT_TOKEN first.\n"));
-$BROKER = getenv('QX_BROKER') ?: 'quotex';          // quotex, tradowix or binolla
+$BROKER = getenv('QX_BROKER') ?: 'quotex';          // quotex, tradowix, binolla, olymptrade or pocketoption
 $TZ = (float) (getenv('QX_TZ') ?: 6);              // your UTC offset, e.g. 6 for Bangladesh
 const SUBSCRIBERS_FILE = __DIR__.'/subscribers.json';
 
@@ -1334,6 +1383,9 @@ Endpoint groups: Brokers & pairs, Candles (OHLC), Live ticks. Result: A live cha
 
   The page asks YOUR server (api.php, server.js or server.py in this folder) for data.
   Your server adds the API key, so the key is never visible in the browser.
+  Live prices: server.js / server.py keep ONE QUANTEX live socket open and pass every tick on to all visitors
+  at once (do=events, a Server-Sent Events stream), so the chart moves tick by tick like the broker's.
+  api.php (plain PHP cannot keep a socket open) feeds the same stream from /v1/ticks a few times a second.
   Chart library: TradingView Lightweight Charts (free, keep its attribution).
 -->
 <html lang="en">
@@ -1366,7 +1418,8 @@ Endpoint groups: Brokers & pairs, Candles (OHLC), Live ticks. Result: A live cha
 
 <script>
 const API = "api.php";                       // the same address works with api.php, server.js and server.py
-const TF_SECONDS = { M1: 60, M5: 300, M15: 900, M30: 1800, H1: 3600, H4: 14400 };
+const TF_SECONDS = { M1: 60, M2: 120, M3: 180, M4: 240, M5: 300, M7: 420, M9: 540, M10: 600, M15: 900, M20: 1200, M22: 1320,
+  M30: 1800, M35: 2100, M40: 2400, M50: 3000, H1: 3600, H4: 14400 };
 let pair = new URLSearchParams(location.search).get("pair") || "EURUSD_otc";
 let tf = "M1";
 let bars = [];
@@ -1442,15 +1495,16 @@ function applyTick(t) {
   el.textContent = t.price;
 }
 
-async function poll() {
-  const my = session;
-  try {
-    const t = await get({ do: "tick", pair });
-    if (my === session && t.available) applyTick(t);
-  } catch (e) {
-    $("status").textContent = "reconnecting…";
-  }
-  setTimeout(poll, 500);                     // two updates a second; your server shares them between all visitors
+let live = null;
+/** Live ticks pushed by your server: every tick, oldest first. EventSource reconnects by itself. */
+function listen() {
+  if (live) live.close();
+  live = new EventSource(`${API}?${new URLSearchParams({ do: "events", pair })}`);
+  live.onmessage = (e) => {
+    for (const t of JSON.parse(e.data)) if (t.symbol === pair && t.available !== false) applyTick(t);
+  };
+  live.onerror = () => { $("status").textContent = "reconnecting…"; };
+  live.onopen = () => { $("status").textContent = `${pair} · ${tf}`; };
 }
 
 async function start() {
@@ -1458,7 +1512,7 @@ async function start() {
   $("pair").innerHTML = pairs.map((p) => `<option value="${p.symbol}">${p.name} · ${p.payout}%</option>`).join("");
   if (!pairs.some((p) => p.symbol === pair) && pairs.length) pair = pairs[0].symbol;
   $("pair").value = pair;
-  $("pair").onchange = () => { pair = $("pair").value; load(); };
+  $("pair").onchange = () => { pair = $("pair").value; load(); listen(); };
 
   $("tfs").innerHTML = Object.keys(TF_SECONDS).map((x) => `<button type="button" data-tf="${x}">${x}</button>`).join(" ");
   const mark = () => document.querySelectorAll("[data-tf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tf === tf)));
@@ -1466,7 +1520,7 @@ async function start() {
   mark();
 
   await load();
-  poll();
+  listen();
 }
 start().catch((e) => { $("status").textContent = "Error: " + e.message; });
 </script>
@@ -1485,11 +1539,14 @@ start().catch((e) => { $("status").textContent = "Error: " + e.message; });
  * Write your key below (or set QX_API_KEY). The browser never sees the key.
  *   api.php?do=pairs                       open pairs with payout
  *   api.php?do=candles&pair=..&tf=M1       candles [[epoch, open, high, low, close], ...]
- *   api.php?do=tick&pair=..                newest live tick
+ *   api.php?do=events&pair=..              live ticks as a Server-Sent Events stream (what index.html listens to)
  * Answers are cached for a moment, so 1 or 1000 visitors make the same few API requests.
+ * Plain PHP cannot keep the QUANTEX live socket open, so do=events reads /v1/ticks 4 times a second (shared by all
+ * visitors through the cache) for 60 seconds; the browser then opens the stream again by itself. For tick-by-tick
+ * charts use server.js or server.py: they keep ONE live socket open (wss://live.quantexbot.pro/v1/ticks).
  */
 const QX_API = 'https://api.quantexbot.pro/v1';
-const BROKER = 'quotex';                                   // quotex or tradowix (live ticks)
+const BROKER = 'quotex';                                   // quotex, tradowix, binolla, olymptrade or pocketoption
 $key = getenv('QX_API_KEY') ?: 'qx_live_PUT_YOUR_KEY_HERE';
 $api = getenv('QX_API') ?: QX_API;
 
@@ -1525,7 +1582,7 @@ function quantex(string $path, array $query, float $cacheSeconds)
 
 // Only accept what the page needs: nobody can use your key for anything else.
 $pair = preg_match('/^[A-Za-z0-9_]{3,30}$/', $_GET['pair'] ?? '') ? $_GET['pair'] : null;
-$tf = in_array($_GET['tf'] ?? 'M1', ['M1', 'M5', 'M15', 'M30', 'H1', 'H4'], true) ? ($_GET['tf'] ?? 'M1') : 'M1';
+$tf = in_array($_GET['tf'] ?? 'M1', ['M1', 'M2', 'M3', 'M4', 'M5', 'M7', 'M9', 'M10', 'M15', 'M20', 'M22', 'M30', 'M35', 'M40', 'M50', 'H1', 'H4'], true) ? ($_GET['tf'] ?? 'M1') : 'M1';
 $limit = max(1, min(1000, (int) ($_GET['limit'] ?? 500)));
 
 switch ($_GET['do'] ?? '') {
@@ -1539,9 +1596,30 @@ switch ($_GET['do'] ?? '') {
         $data = quantex('/candles', ['broker' => BROKER, 'pair' => $pair, 'tf' => $tf, 'limit' => $limit], 5);
         answer(true, array_map(fn ($c) => [$c['epoch'], $c['open'], $c['high'], $c['low'], $c['close']], $data['candles']));
 
-    case 'tick':
+    case 'events':
         $pair || answer(false, 'pair missing');
-        answer(true, quantex('/ticks', ['broker' => BROKER, 'pairs' => $pair], 0.4)['ticks'][0]);
+        header('Content-Type: text/event-stream');
+        header('X-Accel-Buffering: no');
+        @set_time_limit(70);
+        $last = null;
+        $end = time() + 60;
+        while (time() < $end && ! connection_aborted()) {
+            $tick = quantex('/ticks', ['broker' => BROKER, 'pairs' => $pair], 0.25)['ticks'][0] ?? null;
+            if ($tick && ($tick['epoch_ms'] ?? null) !== $last) {
+                $last = $tick['epoch_ms'] ?? null;
+                echo 'data: '.json_encode([$tick])."
+
+";
+            } else {
+                echo ": ping
+
+";
+            }
+            @ob_flush();
+            flush();
+            usleep(250000);
+        }
+        exit;
 }
 answer(false, 'unknown request');
 ```
@@ -1557,6 +1635,9 @@ answer(false, 'unknown request');
 
   The page asks YOUR server (api.php, server.js or server.py in this folder) for data.
   Your server adds the API key, so the key is never visible in the browser.
+  Live prices: server.js / server.py keep ONE QUANTEX live socket open and pass every tick on to all visitors
+  at once (do=events, a Server-Sent Events stream), so the chart moves tick by tick like the broker's.
+  api.php (plain PHP cannot keep a socket open) feeds the same stream from /v1/ticks a few times a second.
   Chart library: TradingView Lightweight Charts (free, keep its attribution).
 -->
 <html lang="en">
@@ -1589,7 +1670,8 @@ answer(false, 'unknown request');
 
 <script>
 const API = "api.php";                       // the same address works with api.php, server.js and server.py
-const TF_SECONDS = { M1: 60, M5: 300, M15: 900, M30: 1800, H1: 3600, H4: 14400 };
+const TF_SECONDS = { M1: 60, M2: 120, M3: 180, M4: 240, M5: 300, M7: 420, M9: 540, M10: 600, M15: 900, M20: 1200, M22: 1320,
+  M30: 1800, M35: 2100, M40: 2400, M50: 3000, H1: 3600, H4: 14400 };
 let pair = new URLSearchParams(location.search).get("pair") || "EURUSD_otc";
 let tf = "M1";
 let bars = [];
@@ -1665,15 +1747,16 @@ function applyTick(t) {
   el.textContent = t.price;
 }
 
-async function poll() {
-  const my = session;
-  try {
-    const t = await get({ do: "tick", pair });
-    if (my === session && t.available) applyTick(t);
-  } catch (e) {
-    $("status").textContent = "reconnecting…";
-  }
-  setTimeout(poll, 500);                     // two updates a second; your server shares them between all visitors
+let live = null;
+/** Live ticks pushed by your server: every tick, oldest first. EventSource reconnects by itself. */
+function listen() {
+  if (live) live.close();
+  live = new EventSource(`${API}?${new URLSearchParams({ do: "events", pair })}`);
+  live.onmessage = (e) => {
+    for (const t of JSON.parse(e.data)) if (t.symbol === pair && t.available !== false) applyTick(t);
+  };
+  live.onerror = () => { $("status").textContent = "reconnecting…"; };
+  live.onopen = () => { $("status").textContent = `${pair} · ${tf}`; };
 }
 
 async function start() {
@@ -1681,7 +1764,7 @@ async function start() {
   $("pair").innerHTML = pairs.map((p) => `<option value="${p.symbol}">${p.name} · ${p.payout}%</option>`).join("");
   if (!pairs.some((p) => p.symbol === pair) && pairs.length) pair = pairs[0].symbol;
   $("pair").value = pair;
-  $("pair").onchange = () => { pair = $("pair").value; load(); };
+  $("pair").onchange = () => { pair = $("pair").value; load(); listen(); };
 
   $("tfs").innerHTML = Object.keys(TF_SECONDS).map((x) => `<button type="button" data-tf="${x}">${x}</button>`).join(" ");
   const mark = () => document.querySelectorAll("[data-tf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tf === tf)));
@@ -1689,7 +1772,7 @@ async function start() {
   mark();
 
   await load();
-  poll();
+  listen();
 }
 start().catch((e) => { $("status").textContent = "Error: " + e.message; });
 </script>
@@ -1701,10 +1784,12 @@ start().catch((e) => { $("status").textContent = "Error: " + e.message; });
 
 ```javascript
 /*
- * QUANTEX API - server for index.html (Node.js 18+, no packages needed)
+ * QUANTEX API - server for index.html (Node.js 22+, no packages needed)
  *
  * Serves index.html and the data it needs. Your key stays on the server.
- * Answers are cached for a moment, so 1 or 1000 visitors make the same few API requests.
+ * Live prices: ONE QUANTEX live socket (wss://live.quantexbot.pro/v1/ticks) for the 20 pairs with the best payout,
+ * shared by every visitor: each tick is passed on to all open charts the moment it arrives (do=events).
+ * Candles and pairs are cached for a moment, so 1 or 1000 visitors make the same few API requests.
  *
  * Run
  *   export QX_API_KEY="qx_live_..."      (Windows: set QX_API_KEY=qx_live_...)
@@ -1715,8 +1800,9 @@ const fs = require("fs");
 const path = require("path");
 
 const QX_API = process.env.QX_API || "https://api.quantexbot.pro/v1";
+const QX_LIVE = process.env.QX_LIVE || "wss://live.quantexbot.pro/v1/ticks";
 const KEY = process.env.QX_API_KEY;
-const BROKER = process.env.QX_BROKER || "quotex"; // quotex or tradowix (live ticks)
+const BROKER = process.env.QX_BROKER || "quotex"; // quotex, tradowix, binolla, olymptrade or pocketoption
 const cache = new Map();
 
 /** GET from the QUANTEX API, cached and shared by all visitors. */
@@ -1730,22 +1816,58 @@ async function quantex(apiPath, params, cacheSeconds) {
   return body.data;
 }
 
+/** The pairs the chart offers: open, best payout first, at most 20 (one live socket carries 20 pairs). */
+async function pairs() {
+  const list = await quantex("/pairs", { broker: BROKER, open: "true" }, 60);
+  return [...list].sort((a, b) => (b.payout || 0) - (a.payout || 0)).slice(0, 20)
+    .map((p) => ({ symbol: p.symbol, name: p.name, payout: p.payout }));
+}
+
+// ---- the live socket: one for everybody --------------------------------------------------------------
+const viewers = new Set();   // open do=events streams: { res, pair }
+let socketPairs = "";
+
+async function openSocket() {
+  try {
+    socketPairs = (await pairs()).map((p) => p.symbol).join(",");
+  } catch (e) {
+    console.error("pairs:", e.message);
+    return setTimeout(openSocket, 10000);
+  }
+  const ws = new WebSocket(`${QX_LIVE}?${new URLSearchParams({ api_key: KEY, broker: BROKER, pairs: socketPairs })}`);
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    if (msg.type === "error") return console.error("live socket:", msg.code, msg.message);
+    if (msg.type !== "ticks") return;
+    for (const v of viewers) {            // each chart gets the ticks of its own pair
+      const mine = msg.ticks.filter((t) => t.symbol === v.pair);
+      if (mine.length) v.res.write(`data: ${JSON.stringify(mine)}\n\n`);
+    }
+  };
+  ws.onclose = () => setTimeout(openSocket, 2000);   // connection lost: open it again (pairs list refreshed)
+}
+
+function events(req, res, pair) {
+  res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-store", Connection: "keep-alive" });
+  res.write(": live\n\n");
+  const v = { res, pair };
+  viewers.add(v);
+  const ping = setInterval(() => res.write(": ping\n\n"), 20000);
+  req.on("close", () => { clearInterval(ping); viewers.delete(v); });
+}
+
 async function api(q) {
   // Only accept what the page needs: nobody can use your key for anything else.
   const pair = /^[A-Za-z0-9_]{3,30}$/.test(q.get("pair") || "") ? q.get("pair") : null;
-  const tf = ["M1", "M5", "M15", "M30", "H1", "H4"].includes(q.get("tf")) ? q.get("tf") : "M1";
+  const tf = ["M1", "M2", "M3", "M4", "M5", "M7", "M9", "M10", "M15", "M20", "M22", "M30", "M35", "M40", "M50", "H1", "H4"].includes(q.get("tf")) ? q.get("tf") : "M1";
   const limit = Math.max(1, Math.min(1000, Number(q.get("limit")) || 500));
   const what = q.get("do");
-  if (what === "pairs") {
-    const pairs = await quantex("/pairs", { broker: BROKER, open: "true" }, 60);
-    return [...pairs].sort((a, b) => (b.payout || 0) - (a.payout || 0)).map((p) => ({ symbol: p.symbol, name: p.name, payout: p.payout }));
-  }
-  if ((what === "candles" || what === "tick") && !pair) throw new Error("pair missing");
+  if (what === "pairs") return pairs();
   if (what === "candles") {
+    if (!pair) throw new Error("pair missing");
     const data = await quantex("/candles", { broker: BROKER, pair, tf, limit }, 5);
     return data.candles.map((c) => [c.epoch, c.open, c.high, c.low, c.close]);
   }
-  if (what === "tick") return (await quantex("/ticks", { broker: BROKER, pairs: pair }, 0.4)).ticks[0];
   throw new Error("unknown request");
 }
 
@@ -1757,6 +1879,8 @@ http.createServer(async (req, res) => {
     return;
   }
   if (url.pathname !== "/api.php") { res.writeHead(404).end(); return; } // same address as the PHP version
+  const pair = url.searchParams.get("pair") || "";
+  if (url.searchParams.get("do") === "events" && /^[A-Za-z0-9_]{3,30}$/.test(pair)) return events(req, res, pair);
   let out;
   try {
     out = { ok: true, data: await api(url.searchParams) };
@@ -1766,9 +1890,11 @@ http.createServer(async (req, res) => {
   res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
   res.end(JSON.stringify(out));
 }).listen(Number(process.env.PORT || 8000), () => console.log("Open http://localhost:" + (process.env.PORT || 8000)));
+
+openSocket();
 ```
 
-#### Python — install: `pip install flask requests` · set `QX_API_KEY` · run: `python server.py`
+#### Python — install: `pip install flask requests websocket-client` · set `QX_API_KEY` · run: `python server.py`
 
 `index.html`:
 
@@ -1779,6 +1905,9 @@ http.createServer(async (req, res) => {
 
   The page asks YOUR server (api.php, server.js or server.py in this folder) for data.
   Your server adds the API key, so the key is never visible in the browser.
+  Live prices: server.js / server.py keep ONE QUANTEX live socket open and pass every tick on to all visitors
+  at once (do=events, a Server-Sent Events stream), so the chart moves tick by tick like the broker's.
+  api.php (plain PHP cannot keep a socket open) feeds the same stream from /v1/ticks a few times a second.
   Chart library: TradingView Lightweight Charts (free, keep its attribution).
 -->
 <html lang="en">
@@ -1811,7 +1940,8 @@ http.createServer(async (req, res) => {
 
 <script>
 const API = "api.php";                       // the same address works with api.php, server.js and server.py
-const TF_SECONDS = { M1: 60, M5: 300, M15: 900, M30: 1800, H1: 3600, H4: 14400 };
+const TF_SECONDS = { M1: 60, M2: 120, M3: 180, M4: 240, M5: 300, M7: 420, M9: 540, M10: 600, M15: 900, M20: 1200, M22: 1320,
+  M30: 1800, M35: 2100, M40: 2400, M50: 3000, H1: 3600, H4: 14400 };
 let pair = new URLSearchParams(location.search).get("pair") || "EURUSD_otc";
 let tf = "M1";
 let bars = [];
@@ -1887,15 +2017,16 @@ function applyTick(t) {
   el.textContent = t.price;
 }
 
-async function poll() {
-  const my = session;
-  try {
-    const t = await get({ do: "tick", pair });
-    if (my === session && t.available) applyTick(t);
-  } catch (e) {
-    $("status").textContent = "reconnecting…";
-  }
-  setTimeout(poll, 500);                     // two updates a second; your server shares them between all visitors
+let live = null;
+/** Live ticks pushed by your server: every tick, oldest first. EventSource reconnects by itself. */
+function listen() {
+  if (live) live.close();
+  live = new EventSource(`${API}?${new URLSearchParams({ do: "events", pair })}`);
+  live.onmessage = (e) => {
+    for (const t of JSON.parse(e.data)) if (t.symbol === pair && t.available !== false) applyTick(t);
+  };
+  live.onerror = () => { $("status").textContent = "reconnecting…"; };
+  live.onopen = () => { $("status").textContent = `${pair} · ${tf}`; };
 }
 
 async function start() {
@@ -1903,7 +2034,7 @@ async function start() {
   $("pair").innerHTML = pairs.map((p) => `<option value="${p.symbol}">${p.name} · ${p.payout}%</option>`).join("");
   if (!pairs.some((p) => p.symbol === pair) && pairs.length) pair = pairs[0].symbol;
   $("pair").value = pair;
-  $("pair").onchange = () => { pair = $("pair").value; load(); };
+  $("pair").onchange = () => { pair = $("pair").value; load(); listen(); };
 
   $("tfs").innerHTML = Object.keys(TF_SECONDS).map((x) => `<button type="button" data-tf="${x}">${x}</button>`).join(" ");
   const mark = () => document.querySelectorAll("[data-tf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tf === tf)));
@@ -1911,7 +2042,7 @@ async function start() {
   mark();
 
   await load();
-  poll();
+  listen();
 }
 start().catch((e) => { $("status").textContent = "Error: " + e.message; });
 </script>
@@ -1926,27 +2057,37 @@ start().catch((e) => { $("status").textContent = "Error: " + e.message; });
 QUANTEX API - server for index.html (Python 3.8+, Flask)
 
 Serves index.html and the data it needs. Your key stays on the server.
-Answers are cached for a moment, so 1 or 1000 visitors make the same few API requests.
+Live prices: ONE QUANTEX live socket (wss://live.quantexbot.pro/v1/ticks) for the 20 pairs with the best payout,
+shared by every visitor: each tick is passed on to all open charts the moment it arrives (do=events).
+Candles and pairs are cached for a moment, so 1 or 1000 visitors make the same few API requests.
 
 Run
-  pip install flask requests
+  pip install flask requests websocket-client
   export QX_API_KEY="qx_live_..."      (Windows: set QX_API_KEY=qx_live_...)
   python server.py                     then open http://localhost:8000
 """
+import json
 import os
+import queue
 import re
 import threading
 import time
+from urllib.parse import urlencode
 
 import requests
-from flask import Flask, jsonify, request, send_from_directory
+import websocket
+from flask import Flask, Response, jsonify, request, send_from_directory
 
 QX_API = os.environ.get("QX_API", "https://api.quantexbot.pro/v1")
-BROKER = os.environ.get("QX_BROKER", "quotex")              # quotex or tradowix (live ticks)
+QX_LIVE = os.environ.get("QX_LIVE", "wss://live.quantexbot.pro/v1/ticks")
+KEY = os.environ["QX_API_KEY"]
+BROKER = os.environ.get("QX_BROKER", "quotex")              # quotex, tradowix, binolla, olymptrade or pocketoption
+TIMEFRAMES = ("M1", "M2", "M3", "M4", "M5", "M7", "M9", "M10", "M15", "M20", "M22", "M30", "M35", "M40", "M50", "H1", "H4")
 http = requests.Session()
-http.headers["Authorization"] = f"Bearer {os.environ['QX_API_KEY']}"
+http.headers["Authorization"] = f"Bearer {KEY}"
 app = Flask(__name__)
 cache, lock = {}, threading.Lock()
+viewers = []                                                # open do=events streams: (pair, queue)
 
 
 class ApiError(Exception):
@@ -1968,6 +2109,34 @@ def quantex(path, params, cache_seconds):
     return body["data"]
 
 
+def best_pairs():
+    """The pairs the chart offers: open, best payout first, at most 20 (one live socket carries 20 pairs)."""
+    pairs = sorted(quantex("/pairs", {"broker": BROKER, "open": "true"}, 60), key=lambda p: -(p["payout"] or 0))[:20]
+    return [{"symbol": p["symbol"], "name": p["name"], "payout": p["payout"]} for p in pairs]
+
+
+def live_socket():
+    """ONE live socket for everybody; every tick goes to the charts of its pair. Reconnects by itself."""
+    while True:
+        try:
+            pairs = ",".join(p["symbol"] for p in best_pairs())
+            ws = websocket.create_connection(QX_LIVE + "?" + urlencode({"api_key": KEY, "broker": BROKER, "pairs": pairs}), timeout=60)
+            while True:
+                msg = json.loads(ws.recv())
+                if msg["type"] == "error":
+                    print("live socket:", msg["code"], msg["message"])
+                elif msg["type"] == "ticks":
+                    with lock:
+                        targets = list(viewers)
+                    for pair, q in targets:
+                        mine = [t for t in msg["ticks"] if t.get("symbol") == pair]
+                        if mine:
+                            q.put(mine)
+        except Exception as exc:
+            print("live socket closed:", exc)
+        time.sleep(2)
+
+
 @app.get("/")
 def index():
     return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "index.html")
@@ -1979,26 +2148,43 @@ def api():
     pair = request.args.get("pair", "")
     pair = pair if re.fullmatch(r"[A-Za-z0-9_]{3,30}", pair) else None
     tf = request.args.get("tf", "M1")
-    tf = tf if tf in ("M1", "M5", "M15", "M30", "H1", "H4") else "M1"
+    tf = tf if tf in TIMEFRAMES else "M1"
     limit = max(1, min(1000, int(request.args.get("limit", "500") or 500)))
+    what = request.args.get("do")
+    if what == "events" and pair:
+        return Response(events(pair), mimetype="text/event-stream", headers={"Cache-Control": "no-store"})
     try:
-        what = request.args.get("do")
         if what == "pairs":
-            pairs = sorted(quantex("/pairs", {"broker": BROKER, "open": "true"}, 60), key=lambda p: -(p["payout"] or 0))
-            return jsonify(ok=True, data=[{"symbol": p["symbol"], "name": p["name"], "payout": p["payout"]} for p in pairs])
-        if what in ("candles", "tick") and not pair:
-            raise ApiError("pair missing")
+            return jsonify(ok=True, data=best_pairs())
         if what == "candles":
+            if not pair:
+                raise ApiError("pair missing")
             data = quantex("/candles", {"broker": BROKER, "pair": pair, "tf": tf, "limit": limit}, 5)
             return jsonify(ok=True, data=[[c["epoch"], c["open"], c["high"], c["low"], c["close"]] for c in data["candles"]])
-        if what == "tick":
-            return jsonify(ok=True, data=quantex("/ticks", {"broker": BROKER, "pairs": pair}, 0.4)["ticks"][0])
         raise ApiError("unknown request")
     except (ApiError, requests.RequestException) as e:
         return jsonify(ok=False, error=str(e))
 
 
+def events(pair):
+    q = queue.Queue()
+    me = (pair, q)
+    with lock:
+        viewers.append(me)
+    try:
+        yield ": live\n\n"
+        while True:
+            try:
+                yield "data: " + json.dumps(q.get(timeout=20)) + "\n\n"
+            except queue.Empty:
+                yield ": ping\n\n"
+    finally:
+        with lock:
+            viewers.remove(me)
+
+
 if __name__ == "__main__":
+    threading.Thread(target=live_socket, daemon=True).start()
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "8000")), threaded=True)
 ```
 
@@ -2396,7 +2582,7 @@ echo "Saved $total candles to $out\n";
 
 Instead of asking every few seconds, QUANTEX sends each new signal and its result to your server. This receiver checks the signature, ignores repeats and forwards the signal to Telegram.
 
-Endpoint groups: Webhooks. Result: Every new signal and result is printed (and posted to your Telegram chat when TG_BOT_TOKEN and TG_CHAT are set).
+Endpoint groups: Webhooks & runners. Result: Every new signal and result is printed (and posted to your Telegram chat when TG_BOT_TOKEN and TG_CHAT are set).
 
 #### Python — install: `pip install flask requests` · set `QX_WEBHOOK_SECRET` · run: `python webhook.py`
 
@@ -2626,7 +2812,8 @@ Example `data`:
         "market_data": "operational",
         "website": "operational",
         "telegram_bot": "operational",
-        "payments": "operational"
+        "payments": "operational",
+        "signal_engine": "operational"
     },
     "incidents": [],
     "page": "https://quantexbot.pro/status"
@@ -2741,7 +2928,7 @@ Pairs of a broker: OTC or Live, category, open now, current payout.
 
 | parameter | in | type | required | description |
 |---|---|---|---|---|
-| `broker` | query | string | no | Broker: quotex, tradowix or binolla (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 3; otherwise error broker_not_in_plan). One of: quotex, tradowix, binolla. Default: quotex. |
+| `broker` | query | string | no | Broker: quotex, tradowix, binolla, olymptrade or pocketoption (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 4; otherwise error broker_not_in_plan). One of: quotex, tradowix, binolla, olymptrade, pocketoption. Default: quotex. |
 | `market` | query | string | no | otc, live or all. One of: all, otc, live. Default: all. |
 | `open` | query | boolean | no | true = only pairs that are open now. Default: false. |
 
@@ -2769,7 +2956,7 @@ Current payout % of every pair, highest first.
 
 | parameter | in | type | required | description |
 |---|---|---|---|---|
-| `broker` | query | string | no | Broker: quotex, tradowix or binolla (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 3; otherwise error broker_not_in_plan). One of: quotex, tradowix, binolla. Default: quotex. |
+| `broker` | query | string | no | Broker: quotex, tradowix, binolla, olymptrade or pocketoption (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 4; otherwise error broker_not_in_plan). One of: quotex, tradowix, binolla, olymptrade, pocketoption. Default: quotex. |
 | `market` | query | string | no | otc, live or all. One of: all, otc, live. Default: all. |
 | `min` | query | integer | no | Only pairs paying at least this % (0-100). Default: 0. |
 
@@ -2796,10 +2983,10 @@ OHLC candles (UTC), oldest first. M1 gives every stored minute (only closed minu
 
 | parameter | in | type | required | description |
 |---|---|---|---|---|
-| `broker` | query | string | no | Broker: quotex, tradowix or binolla (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 3; otherwise error broker_not_in_plan). One of: quotex, tradowix, binolla. Default: quotex. |
+| `broker` | query | string | no | Broker: quotex, tradowix, binolla, olymptrade or pocketoption (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 4; otherwise error broker_not_in_plan). One of: quotex, tradowix, binolla, olymptrade, pocketoption. Default: quotex. |
 | `pair` | query | string | yes | Pair symbol from /v1/pairs, e.g. EURUSD_otc. |
-| `tf` | query | string | no | Timeframe. One of: M1, M5, M15, M30, H1, H4. Default: M1. |
-| `limit` | query | integer | no | Number of candles (newest last). Without date: 1-2000 (Market Data plans; 1-1000 on other plans), default 100. With date: 1-1440, default the whole day (M1: 1440 candles). Default: 100. |
+| `tf` | query | string | no | Timeframe. One of: M1, M2, M3, M4, M5, M7, M9, M10, M15, M20, M22, M30, M35, M40, M50, H1, H4. Default: M1. |
+| `limit` | query | integer | no | Number of candles (newest last). Without date: up to 5000 (every plan; more is refused), default 100. With date: 1-1440, default the whole day (M1: 1440 candles). Default: 100. |
 | `date` | query | string | no | UTC day, YYYY-MM-DD. |
 
 Example `data`:
@@ -2844,9 +3031,9 @@ Historical OHLC candles (UTC) of a range of days, oldest first, straight from th
 
 | parameter | in | type | required | description |
 |---|---|---|---|---|
-| `broker` | query | string | no | Broker: quotex, tradowix or binolla (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 3; otherwise error broker_not_in_plan). One of: quotex, tradowix, binolla. Default: quotex. |
+| `broker` | query | string | no | Broker: quotex, tradowix, binolla, olymptrade or pocketoption (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 4; otherwise error broker_not_in_plan). One of: quotex, tradowix, binolla, olymptrade, pocketoption. Default: quotex. |
 | `pair` | query | string | yes | Pair symbol from /v1/pairs, e.g. EURUSD_otc. |
-| `tf` | query | string | no | Timeframe. One of: M1, M5, M15, M30, H1, H4. Default: M1. |
+| `tf` | query | string | no | Timeframe. One of: M1, M2, M3, M4, M5, M7, M9, M10, M15, M20, M22, M30, M35, M40, M50, H1, H4. Default: M1. |
 | `from` | query | string | yes | First UTC day, YYYY-MM-DD. |
 | `to` | query | string | no | Last UTC day, YYYY-MM-DD (default: the same as from). |
 
@@ -2878,13 +3065,13 @@ Example `data`:
 
 ### `GET /v1/ticks`
 
-The newest live tick of up to 20 pairs (QUOTEX, TRADOWIX and BINOLLA): price, bid, ask and the exact time in milliseconds (UTC), plus the broker's running M1 candle (open, high, low, close = price, seconds_left). Put it on top of /v1/candles and your chart moves exactly like the broker's. fresh=false: no new tick for 2 minutes (market closed or paused). available=false: no tick for this pair right now. For a moving chart use the tick stream (/v1/stream/ticks) instead of asking again and again.
+The newest live tick of up to 20 pairs (QUOTEX, TRADOWIX, BINOLLA, OLYMP TRADE and POCKET OPTION): price, bid, ask and the exact time in milliseconds (UTC), plus the broker's running M1 candle (open, high, low, close = price, seconds_left). Put it on top of /v1/candles and your chart moves exactly like the broker's. fresh=false: no new tick for 2 minutes (market closed or paused). available=false: no tick for this pair right now. This is the price right now, one answer per request. For a live chart use the live socket (wss://live.quantexbot.pro/v1/ticks): every tick is pushed to you the moment it happens, with nothing to ask.
 
-- Key permission (scope): `ticks:read` · endpoint group: `ticks` · plans: Full Market Data API
+- Key permission (scope): `ticks:read` · endpoint group: `ticks` · plans: Business, Full Market Data API
 
 | parameter | in | type | required | description |
 |---|---|---|---|---|
-| `broker` | query | string | no | Broker: quotex, tradowix or binolla. One of: quotex, tradowix, binolla. Default: quotex. |
+| `broker` | query | string | no | Broker: quotex, tradowix, binolla, olymptrade or pocketoption. One of: quotex, tradowix, binolla, olymptrade, pocketoption. Default: quotex. |
 | `pairs` | query | string | yes | Up to 20 pair symbols, comma-separated, e.g. EURUSD_otc,BTCUSD_otc. |
 
 Example `data`:
@@ -2918,17 +3105,49 @@ Example `data`:
 }
 ```
 
-### `GET /v1/stream/ticks`
+### `WS wss://live.quantexbot.pro/v1/ticks`
 
-Server-Sent Events: a "tick" event (same object as in /v1/ticks) every time the price of one of your pairs changes, checked about 4 times a second. When a minute closes the next tick carries the new candle, so a chart fed by this stream draws every candle like the broker. The stream closes after 5 minutes with event "reconnect"; open it again (EventSource does this by itself). At most 2 open streams per account.
+THE way to get live prices: one WebSocket address, open it and every tick of your pairs is pushed to you the moment the broker sends it, in order, none skipped. No ticket, no second step, no reconnect every hour: the socket stays open as long as your plan runs. Every message is JSON. First {"type":"ready","broker","pairs"}, then {"type":"ticks","count":N,"ticks":[...]} - all ticks that happened since the last message, oldest first (usually 1, more in a busy moment), each the same object as in /v1/ticks plus broker. Each tick carries the running M1 candle, so a chart draws itself: same candle.epoch = update the last candle, newer epoch = the last one closed, append. When something is wrong you get {"type":"error","code","message"} and the socket closes: 4001 key missing or invalid, 4003 plan has no live ticks or the plan ended, 4022 wrong pairs, 4029 too many open sockets (max 5 per account) or request limit reached, 4008 your program stopped reading. If the connection drops, connect again (load the missed minutes from /v1/candles). Opening the socket counts as one request (then one per hour while it stays open); the ticks themselves are free.
 
-- Key permission (scope): `ticks:read` · endpoint group: `ticks` · plans: Full Market Data API
-- Content type: `text/event-stream`
+- Key permission (scope): `ticks:read` · endpoint group: `ticks` · plans: Business, Full Market Data API
 
 | parameter | in | type | required | description |
 |---|---|---|---|---|
-| `broker` | query | string | no | Broker: quotex, tradowix or binolla. One of: quotex, tradowix, binolla. Default: quotex. |
-| `pairs` | query | string | yes | Up to 20 pair symbols, comma-separated. |
+| `api_key` | query | string | yes | Your API key (or send the header Authorization: Bearer YOUR_KEY). |
+| `broker` | query | string | no | Broker: quotex, tradowix, binolla, olymptrade or pocketoption. One of: quotex, tradowix, binolla, olymptrade, pocketoption. Default: quotex. |
+| `pairs` | query | string | yes | Up to 20 pair symbols, comma-separated, e.g. EURUSD_otc,BTCUSD_otc. |
+
+Example message:
+
+```json
+{
+    "type": "ticks",
+    "count": 1,
+    "ticks": [
+        {
+            "broker": "quotex",
+            "symbol": "EURUSD_otc",
+            "available": true,
+            "price": 1.16834,
+            "bid": 1.16831,
+            "ask": 1.16837,
+            "time": "2026-10-05T10:31:24.318Z",
+            "epoch_ms": 1791196284318,
+            "fresh": true,
+            "candle": {
+                "timeframe": "M1",
+                "time": "2026-10-05T10:31:00Z",
+                "epoch": 1791196260,
+                "open": 1.16812,
+                "high": 1.1684,
+                "low": 1.16809,
+                "close": 1.16834,
+                "seconds_left": 36
+            }
+        }
+    ]
+}
+```
 
 ### `POST /v1/checker`
 
@@ -2940,7 +3159,7 @@ JSON body:
 
 | field | type | required | description |
 |---|---|---|---|
-| `broker` | string | no | quotex, tradowix or binolla (default quotex). |
+| `broker` | string | no | quotex, tradowix, binolla, olymptrade or pocketoption (default quotex). |
 | `signals` | array | no | Up to 200 objects: {"pair":"EURUSD_otc","time":"14:05","direction":"BUY","timeframe":"M1"}. Direction BUY/CALL or PUT/SELL. |
 | `text` | string | no | Or paste a list in the bot format, one per line: "M1 EURUSD-OTC 14:05 CALL". |
 | `mtg` | integer | no | Martingale steps 0-3 (default 1). |
@@ -2990,7 +3209,7 @@ Upcoming economic events with the expected direction (bias) and the pairs to tra
 | parameter | in | type | required | description |
 |---|---|---|---|---|
 | `days` | query | integer | no | 1-3 days ahead. Default: 1. |
-| `impact` | query | string | no | high, medium, low or all. One of: all, high, medium, low. Default: all. |
+| `impact` | query | string | no | high, medium or all (low impact news gives no signal). One of: all, high, medium. Default: all. |
 | `currency` | query | string | no | Comma-separated currencies, e.g. USD,EUR. |
 | `timezone` | query | number | no | UTC offset used for "today" (default 6). Default: 6. |
 
@@ -3030,7 +3249,7 @@ Example `data`:
 
 ### `GET /v1/signals/live`
 
-Live signals the QUANTEX bot delivered, and their results. active = signals waiting for entry or running. events = signal.created and signal.result, oldest first; ask again with since=next_cursor (every 2-5 s) to get only new events. Without since: the latest events. A signal has its entry and expiry time (UTC), so your own bot can post it at once; its result arrives later with the same id. result: WIN (mtg_level 0 = direct, 1 = after one martingale step), LOSS (also after one martingale step) or NO_DATA.
+Your signals (made with POST /v1/signals and by your runners) and their results. active = signals waiting for entry or running. events = signal.created and signal.result, oldest first; ask again with since=next_cursor (every 2-5 s) to get only new events. Without since: the latest events. A signal has its entry and expiry time (UTC), so your bot can post it at once; its result arrives later with the same id. result: WIN (mtg_level 0 = direct, 1-3 = the martingale step that won), LOSS (after all your martingale steps), DRAW or NO_DATA.
 
 - Key permission (scope): `signals:read` · endpoint group: `signals` · plans: Starter, Pro, Business
 
@@ -3038,7 +3257,7 @@ Live signals the QUANTEX bot delivered, and their results. active = signals wait
 |---|---|---|---|---|
 | `since` | query | integer | no | Cursor from next_cursor of the last answer. |
 | `limit` | query | integer | no | Events per answer, 1-500. Default: 100. |
-| `broker` | query | string | no | Broker(s), comma-separated: quotex, tradowix, binolla. Empty = all. |
+| `broker` | query | string | no | Broker(s), comma-separated: quotex, tradowix, binolla, olymptrade, pocketoption. Empty = all. |
 | `market` | query | string | no | otc, live or all. One of: all, otc, live. Default: all. |
 | `tf` | query | string | no | Timeframe(s), comma-separated, e.g. M1,M5. Empty = all. |
 | `pair` | query | string | no | Pair(s), comma-separated, e.g. EURUSD_otc. Empty = all. |
@@ -3065,7 +3284,10 @@ Example `data`:
                 "entry_epoch": 1791196260,
                 "payout": 87,
                 "confidence": 82,
-                "engine": "hybrid",
+                "strategy": "hybrid",
+                "mode": "auto",
+                "mtg_steps": 1,
+                "runner_id": null,
                 "status": "settled",
                 "result": "WIN",
                 "mtg_level": 0,
@@ -3079,7 +3301,7 @@ Example `data`:
 
 ### `GET /v1/signals/{id}`
 
-One signal by id, with its result when it is known (status pending, running or settled).
+One of your signals by id, with its result when it is known (status pending, running or settled).
 
 - Key permission (scope): `signals:read` · endpoint group: `signals` · plans: Starter, Pro, Business
 
@@ -3102,7 +3324,10 @@ Example `data`:
     "entry_epoch": 1791196260,
     "payout": 87,
     "confidence": 82,
-    "engine": "hybrid",
+    "strategy": "hybrid",
+    "mode": "auto",
+    "mtg_steps": 1,
+    "runner_id": null,
     "status": "settled",
     "result": "WIN",
     "mtg_level": 0,
@@ -3110,9 +3335,200 @@ Example `data`:
 }
 ```
 
+### `GET /v1/strategies`
+
+The strategies you can choose for POST /v1/signals and runners: key (send this) and name. The list can change; use the keys from here.
+
+- Key permission (scope): `signals:read` · endpoint group: `signals` · plans: Starter, Pro, Business
+
+Example `data`:
+
+```json
+[
+    {
+        "key": "hybrid",
+        "name": "HYBRID ENGINE"
+    },
+    {
+        "key": "normal",
+        "name": "QUANTUM SCAN"
+    },
+    {
+        "key": "smart_focus",
+        "name": "SMART FOCUS"
+    }
+]
+```
+
+### `POST /v1/signals`
+
+Make a live signal now with your settings: auto = the best market of the broker, manual = the market you name. Answers 201 with the signal (entry at the next candle, at least 15 s ahead) or 200 with status no_signal when no market has a good setup right now (try again in about 30 s). The result is checked automatically after the last candle (with your martingale steps) and comes as signal.result in /v1/signals/live, the stream and your webhooks. Can take up to a minute in auto mode.
+
+- Key permission (scope): `signals:read` · endpoint group: `signals` · plans: Starter, Pro, Business
+- Success status: 201
+
+JSON body:
+
+| field | type | required | description |
+|---|---|---|---|
+| `broker` | string | no | quotex (default), tradowix, binolla, olymptrade or pocketoption. |
+| `mode` | string | no | auto (default): the best market of the broker; manual: the market in pair. |
+| `pair` | string | no | Pair symbol from /v1/pairs, e.g. EURUSD_otc (manual mode). |
+| `timeframe` | string | no | M1 (default), M2, M3, M5 or M15. |
+| `strategy` | string | no | A key from /v1/strategies (default qsup, QUANTEX SUPERIOR). |
+| `mtg` | integer | no | Martingale steps checked for the result, 0-3 (default 0). |
+
+Example `data`:
+
+```json
+{
+    "id": "sig_3f9a1c0d2b7e4a6f8c11",
+    "broker": "quotex",
+    "pair": "EURUSD_otc",
+    "name": "EUR/USD (OTC)",
+    "market": "otc",
+    "timeframe": "M1",
+    "direction": "CALL",
+    "entry_at": "2026-10-05T10:31:00Z",
+    "expiry_at": "2026-10-05T10:32:00Z",
+    "entry_epoch": 1791196260,
+    "payout": 87,
+    "confidence": 82,
+    "strategy": "hybrid",
+    "mode": "auto",
+    "mtg_steps": 1,
+    "runner_id": null,
+    "status": "pending",
+    "result": null,
+    "mtg_level": null,
+    "result_at": null
+}
+```
+
+### `GET /v1/runners`
+
+Your runners. A runner is your own analyzer on the QUANTEX server: it keeps making signals with its settings, one at a time (the next one after the result), and every signal and result goes to your webhooks, the stream and /v1/signals/live.
+
+- Key permission (scope): `signals:read` · endpoint group: `webhooks` · plans: Pro, Business
+
+Example `data`:
+
+```json
+[
+    {
+        "id": "run_12",
+        "name": "EURUSD M1",
+        "broker": "quotex",
+        "mode": "manual",
+        "pair": "EURUSD_otc",
+        "timeframe": "M1",
+        "strategy": "hybrid",
+        "mtg": 1,
+        "active": true,
+        "status": "looking_for_signal",
+        "last_note": null,
+        "stats": {
+            "signals": 42,
+            "wins": 30,
+            "losses": 10,
+            "win_rate": 75
+        },
+        "created_at": "2026-10-05T10:00:00Z"
+    }
+]
+```
+
+### `POST /v1/runners`
+
+Start a runner with the same settings as POST /v1/signals plus a name. Pro: 3 runners, Business: 10.
+
+- Key permission (scope): `signals:read` · endpoint group: `webhooks` · plans: Pro, Business
+- Success status: 201
+
+JSON body:
+
+| field | type | required | description |
+|---|---|---|---|
+| `name` | string | yes | Your name for it, e.g. "EURUSD M1". |
+| `broker` | string | no | quotex (default), tradowix, binolla, olymptrade or pocketoption. |
+| `mode` | string | no | auto (default) or manual. |
+| `pair` | string | no | Pair symbol (manual mode). |
+| `timeframe` | string | no | M1 (default), M2, M3, M5 or M15. |
+| `strategy` | string | no | A key from /v1/strategies (default qsup, QUANTEX SUPERIOR). |
+| `mtg` | integer | no | Martingale steps 0-3 (default 0). |
+
+Example `data`:
+
+```json
+{
+    "id": "run_12",
+    "name": "EURUSD M1",
+    "broker": "quotex",
+    "mode": "manual",
+    "pair": "EURUSD_otc",
+    "timeframe": "M1",
+    "strategy": "hybrid",
+    "mtg": 1,
+    "active": true,
+    "status": "looking_for_signal",
+    "last_note": null,
+    "stats": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": null
+    },
+    "created_at": "2026-10-05T10:00:00Z"
+}
+```
+
+### `PATCH /v1/runners/{id}`
+
+Stop or start a runner: {"active": false} / {"active": true}.
+
+- Key permission (scope): `signals:read` · endpoint group: `webhooks` · plans: Pro, Business
+
+| parameter | in | type | required | description |
+|---|---|---|---|---|
+| `id` | path | string | yes | Runner id (run_…). |
+
+JSON body:
+
+| field | type | required | description |
+|---|---|---|---|
+| `active` | boolean | yes | false = stop, true = start again. |
+
+Example `data`:
+
+```json
+{
+    "id": "run_12",
+    "active": false,
+    "status": "stopped"
+}
+```
+
+### `DELETE /v1/runners/{id}`
+
+Delete a runner. Its signals stay in your history.
+
+- Key permission (scope): `signals:read` · endpoint group: `webhooks` · plans: Pro, Business
+
+| parameter | in | type | required | description |
+|---|---|---|---|---|
+| `id` | path | string | yes | Runner id (run_…). |
+
+Example `data`:
+
+```json
+{
+    "deleted": true
+}
+```
+
 ### `GET /v1/results`
 
-Settled signals of one UTC day with a summary: wins, mtg_wins (won after one martingale step), losses, win_rate (with one martingale step) and win_rate_no_mtg. Up to 30 days back.
+Your settled signals of one UTC day with a summary: wins, mtg_wins (won on a martingale step), losses, draws, win_rate (with your martingale steps) and win_rate_no_mtg. Up to 30 days back.
 
 - Key permission (scope): `signals:read` · endpoint group: `signals` · plans: Starter, Pro, Business
 
@@ -3120,7 +3536,7 @@ Settled signals of one UTC day with a summary: wins, mtg_wins (won after one mar
 |---|---|---|---|---|
 | `date` | query | string | no | UTC day, YYYY-MM-DD (default today). |
 | `limit` | query | integer | no | Signals in the list, 1-1000. Default: 500. |
-| `broker` | query | string | no | Broker(s), comma-separated: quotex, tradowix, binolla. Empty = all. |
+| `broker` | query | string | no | Broker(s), comma-separated: quotex, tradowix, binolla, olymptrade, pocketoption. Empty = all. |
 | `market` | query | string | no | otc, live or all. One of: all, otc, live. Default: all. |
 | `tf` | query | string | no | Timeframe(s), comma-separated, e.g. M1,M5. Empty = all. |
 | `pair` | query | string | no | Pair(s), comma-separated, e.g. EURUSD_otc. Empty = all. |
@@ -3152,7 +3568,10 @@ Example `data`:
             "entry_epoch": 1791196260,
             "payout": 87,
             "confidence": 82,
-            "engine": "hybrid",
+            "strategy": "hybrid",
+            "mode": "auto",
+            "mtg_steps": 1,
+            "runner_id": null,
             "status": "settled",
             "result": "WIN",
             "mtg_level": 0,
@@ -3164,7 +3583,7 @@ Example `data`:
 
 ### `POST /v1/future`
 
-Make a future signal list with the QUANTEX future engine (the same as the bot's Future Signal): every minute of the window is back-tested on the last five days of each market. Answers 202 with a job at once; the list is usually ready in a few seconds (longer for many markets): GET /v1/jobs/{id}. Times are in the timezone you send; only times from now + 2 minutes are listed.
+Make a future signal list with the QUANTEX future engine, the same as the bot's Future Signal. Pick the system: system=new (default) with a strategy, timeframe and AI model = the NEW SYSTEM (AI models; filter the list with AI FILTER in the bot for the final list); system=ml with a strategy and timeframe = the OLD SYSTEM (machine learning models XGBoost, LightGBM and CatBoost, a list ready to use). Without a strategy and system the older engine runs as before (every minute of the window back-tested on the last five days, with filter / direction / level). Answers 202 with a job at once; the list is usually ready in a few seconds (longer for many markets): GET /v1/jobs/{id}. Times are in the timezone you send; only times from now + 2 minutes are listed.
 
 - Key permission (scope): `future:generate` · endpoint group: `future` · plans: Starter, Pro, Business
 - Success status: 202
@@ -3174,7 +3593,7 @@ JSON body:
 | field | type | required | description |
 |---|---|---|---|
 | `mode` | string | no | otc (default), live, blackout or whiteout (blackout / whiteout give times without a direction). |
-| `broker` | string | no | quotex (default), tradowix or binolla. |
+| `broker` | string | no | quotex (default), tradowix, binolla, olymptrade or pocketoption. |
 | `start` | string | no | From HH:MM (default 00:00), in your timezone. |
 | `end` | string | no | To HH:MM (default 23:59), in your timezone. |
 | `timezone` | number | no | UTC offset in hours, e.g. 6 or -3 (default 6). |
@@ -3182,6 +3601,10 @@ JSON body:
 | `direction` | string | no | call, put or both (default). Ignored for blackout / whiteout. |
 | `level` | string | no | high (default, fewer and stronger signals) or medium (more signals). |
 | `pairs` | array | no | Pairs to use, e.g. ["EURUSD_otc","USDJPY_otc"]. Empty = every open pair. |
+| `system` | string | no | new (default) = NEW SYSTEM (AI models) or ml = OLD SYSTEM (machine learning, ready-to-use list; strategy defaults to turbo). If a timeframe is still learning, the job fails with ml_learning: try again in a few minutes. |
+| `strategy` | string | no | Future Signal strategy (both systems): turbo (trend following), shadow (reversal), phantom (ranging) or hunter (breakout). Sending it turns the Future Signal on; filter, direction and level are then not used. |
+| `timeframe` | integer | no | Future Signal: 1 (default), 2, 3 or 5 minutes per trade. Used only with strategy. |
+| `model` | string | no | New Future Signal: AI model kimi, deepseek, luna, qwen or glm. Used only with strategy and system new. |
 
 Example `data`:
 
@@ -3257,7 +3680,7 @@ Example `data`:
 
 ### `GET /v1/stream/signals`
 
-Server-Sent Events: every new signal.created / signal.result the moment it arrives (id = cursor). The stream closes after 5 minutes with event "reconnect"; reconnect with the Last-Event-ID header (EventSource does this by itself) so nothing is missed. At most 2 open streams per account.
+Server-Sent Events: every new signal.created / signal.result of your account the moment it is made (id = cursor). The stream closes after 5 minutes with event "reconnect"; reconnect with the Last-Event-ID header (EventSource does this by itself) so nothing is missed. At most 2 open signal streams per account from one device; a closed stream frees its place within 45 seconds.
 
 - Key permission (scope): `signals:read` · endpoint group: `stream` · plans: Pro, Business
 - Content type: `text/event-stream`
@@ -3265,7 +3688,7 @@ Server-Sent Events: every new signal.created / signal.result the moment it arriv
 | parameter | in | type | required | description |
 |---|---|---|---|---|
 | `since` | query | integer | no | Start after this cursor (default: only new events). |
-| `broker` | query | string | no | Broker(s), comma-separated: quotex, tradowix, binolla. Empty = all. |
+| `broker` | query | string | no | Broker(s), comma-separated: quotex, tradowix, binolla, olymptrade, pocketoption. Empty = all. |
 | `market` | query | string | no | otc, live or all. One of: all, otc, live. Default: all. |
 | `tf` | query | string | no | Timeframe(s), comma-separated, e.g. M1,M5. Empty = all. |
 | `pair` | query | string | no | Pair(s), comma-separated, e.g. EURUSD_otc. Empty = all. |
@@ -3297,38 +3720,35 @@ This API described as an OpenAPI 3.1 file. No key needed.
 | `pair_not_found` | 404 | The pair is not available at this broker. |
 | `signal_not_found` | 404 | No signal with this id. |
 | `job_not_found` | 404 | No job with this id for your account. |
+| `runner_not_found` | 404 | No runner with this id for your account. |
+| `market_closed` | 422 | The market is closed or has no fresh candles right now. |
+| `unknown_strategy` | 422 | The strategy is not on the list of /v1/strategies. |
+| `runner_limit` | 403 | Your plan has no room for another runner (Pro 3, Business 10). |
 | `method_not_allowed` | 405 | Wrong HTTP method for this endpoint. |
 | `payload_too_large` | 413 | The request body is larger than 64 KB. |
 | `validation_failed` | 422 | Some parameters are invalid (error.fields lists them). |
 | `rate_limited` | 429 | Too many requests this minute (Retry-After header). |
 | `quota_exceeded` | 429 | The monthly quota is used up (error.resets_at). |
 | `too_many_jobs` | 429 | Too many future lists in progress for this account; wait for one to finish. |
-| `too_many_streams` | 429 | Too many open streams for this account. |
+| `too_many_streams` | 429 | Too many open streams for this account from this device (a closed stream frees its place within 45 seconds). |
 | `internal_error` | 500 | Server problem; quote meta.request_id to support. |
 | `service_unavailable` | 503 | Market data is temporarily unavailable (Retry-After header). |
 | `busy` | 503 | The data service is busy; retry in a few seconds. |
 
 ## Plans
 
-### Signal API
+| plan | price (USDT / month) | brokers | requests / minute | requests / day | requests / month | keys | endpoint groups |
+|---|---|---|---|---|---|---|---|
+| Developer | 0 | all 5 | 1000 | 30,000 | 300,000 | 1 | markets, payouts, news, account |
+| Starter | 29 | all 5 | 6000 | 500,000 | 10,000,000 | 2 | markets, payouts, news, account, checker, signals, future |
+| Pro | 79 | all 5 | 30000 | 5,000,000 | 100,000,000 | 5 | markets, payouts, news, account, checker, signals, future, candles, history, webhooks, stream |
+| Business | 199 | all 5 | 100000 | 20,000,000 | 400,000,000 | 20 | markets, payouts, news, account, checker, signals, future, candles, history, webhooks, stream, ticks |
+| Candle Basic | 15 | 1 (chosen when buying) | 1200 | 100,000 | 1,000,000 | 2 | markets, payouts, account, candles |
+| Candle Data API | 30 | 2 (chosen when buying) | 2400 | 2,000,000 | 60,000,000 | 3 | markets, payouts, account, candles |
+| Full Market Data API | 50 | all 5 | 6000 | 6,000,000 | 180,000,000 | 5 | markets, payouts, account, candles, history, ticks |
 
-| Plan | Price (USDT / 30 days) | Requests | API keys | Webhooks | What it opens |
-|---|---|---|---|---|---|
-| **Developer** | Free | 10 / minute · 3,000 / month | 1 | — | status, account, brokers, pairs, payouts, **economic news** |
-| **Starter** | 29 | 60 / minute · 100,000 / month | 2 | — | + **signal checker**, **live signals and results**, **future signal lists** |
-| **Pro** ⭐ | 79 | 300 / minute · 1,000,000 / month | 5 | 3 | + **candles** (30 days), **webhooks** and the **signal stream** (SSE) |
-| **Business** | 199 | 1,000 / minute · 5,000,000 / month | 20 | 10 | + **candles** (365 days), more keys and webhooks |
-
-### Market Data API
-
-| Plan | Price (USDT / 30 days) | Brokers | Requests | API keys | What it opens |
-|---|---|---|---|---|---|
-| **Candle Basic** | 15 | 1 of your choice | unlimited | 2 | live **candles** M1–H4 (up to 2,000 per request), pairs, payouts |
-| **Candle Data API** | 30 | 2 of your choice | unlimited | 3 | the same for two brokers |
-| **Full Market Data API** ⭐ | 50 | all 3 | unlimited | 5 | + **historical candles** and **live ticks** (REST + stream) |
-
-Signal API limits belong to the account (all keys together); the monthly quota resets on the 1st (UTC). You choose the broker(s) when you buy Candle Basic or Candle Data. Pay in **Dashboard → Upgrade plan** with Binance Pay, USDT TRC20 or USDT BEP20; the payment is verified automatically. Current prices: [quantexbot.pro/pricing](https://quantexbot.pro/pricing).
+Binary options trading carries high risk. Data from the API is analysis, not a guarantee.
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

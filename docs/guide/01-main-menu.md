@@ -1,16 +1,17 @@
 <sub>[🏠 Home](../../README.md) · [📚 Docs](../README.md) · [📘 User Guide](../user-guide.md) · [🤖 Auto Trading](14-auto-trading.md) · [🧩 Studio](../studio.md) · [🔌 API](../../api/README.md) · [💰 Pricing](../pricing.md) · [📝 Changelog](../../CHANGELOG.md)</sub>
 
-# 1 · Getting Started & the Main Menu
+# 1 · Main menu
 
 [⬅ Back to the User Guide](../user-guide.md)
 
----
+> Joining the main channel, every main-menu button, choosing your broker and what daily limits mean.
 
-## 1.1 Open the bot
+
+## Open the bot
 
 1. Open Telegram and search **@QuantexBinaryTools_bot**, or tap [t.me/QuantexBinaryTools_bot](https://t.me/QuantexBinaryTools_bot).
 2. Send **`/start`**.
-3. To use the bot you must be a member of our **main channel** [t.me/bdtraderpro](https://t.me/bdtraderpro). Every update, new feature and announcement is posted there first. If you are not a member you see **🔐 Access Required**:
+3. To use the bot you must be a member of our channels [t.me/bdtraderpro](https://t.me/bdtraderpro) and [t.me/quantexbot1](https://t.me/quantexbot1) (premium users do not need to join). Every update, new feature and announcement is posted there first. If you are not a member you see **🔐 Access Required**:
 
 | Button | What it does |
 |---|---|
@@ -21,100 +22,74 @@
 
 ---
 
-## 1.2 The Main Menu: every button
+## The Main Menu: every button
 
-The main menu is your home screen. **BACK HOME** / **HOME** on any screen brings you back here.
+The main menu is your home screen. **BACK HOME** / **HOME** on any screen brings you back here. **HOW IT WORKS** (the red button at the bottom) lists every button with its purpose inside the bot.
 
-### Core
+### Signals
 
-| Button | What it opens | Plan | Chapter |
+| Button | What it opens | Plan | Guide |
 |---|---|---|---|
-| **START LIVE SESSION** | Auto signals posted to your own channel/group at every candle | STARTER+ | [2](02-live-session.md) |
-| **SCHEDULE SESSION** | Run a Live Session automatically at set times and days | STARTER+ | [3](03-schedule-session.md) |
-| **SETTINGS** | Timezones, templates and broker preferences | All (editing templates: PLUS+) | [10](10-settings.md) |
-| **AUTO TRADING** | Trade the signals automatically on your own broker account | PLUS+ | [14](14-auto-trading.md) |
+| **START LIVE SESSION** | Auto signals posted to your own channel/group at every candle | STARTER+ | [Live Session](02-live-session.md) |
+| **LIVE SIGNAL** | Manual Signal (the market you pick) or Auto Signal (the best market), with your entry timing and 1–3 MTG steps | Daily limit | [Live Signal](04-live-signal.md) |
+| **SCHEDULE SESSION** | Starts and stops a Live Session by itself at set times and days | STARTER+ | [Schedule Session](03-schedule-session.md) |
+| **FUTURE SIGNALS** | One button for the four future signal modes: **OTC MARKET FS**, **LIVE MARKET FS**, **BLACKOUT FS** and **WHITEOUT FS** | Daily limit | [Future Signals](06-future-signals.md) |
+| **CHECKERS** | One button for the four checkers: **LIVE**, **OTC**, **BLACKOUT** and **WHITEOUT CHECKER** (WIN / LOSS / DOJI) | All | [Signal Checkers](07-checkers.md) |
+| **FUTURE LIVE** | Paste your own list; each signal is sent live before its trade, with results | FREE: 3 sessions | [Future Signals](06-future-signals.md) |
+| **AXTIRON FS** | Advanced future signals for one market | Daily limit | [Future Signals](06-future-signals.md) |
+| **BUG SIGNAL** | Signals for the markets where the price feed shows unusual moves | Plan dependent | — |
+| **NEWS SIGNAL** | CALL/PUT signals from the economic calendar: today's events, the next news signal and its result | Paid (FREE: admin allowance) | [Tools, News & Payouts](08-tools.md) |
 
-### Signal Checkers
-
-| Button | What it opens | Plan |
-|---|---|---|
-| **LIVE CHECKER** | Check a Live-market signal list (WIN / LOSS / DOJI) | All |
-| **OTC CHECKER** | Check an OTC signal list | All |
-| **BLACKOUT CHECKER** | Check a Blackout signal list | All |
-| **WHITEOUT CHECKER** | Check a Whiteout signal list | All |
-
-→ [Chapter 7](07-checkers.md)
-
-### Future Signals
+### Market tools
 
 | Button | What it opens | Plan |
 |---|---|---|
-| **OTC MARKET FS** | Future signal list for OTC markets | Daily limit |
-| **LIVE MARKET FS** | Future signal list for Live markets | Daily limit |
-| **BLACKOUT FS** | Future list for the blackout style | Daily limit |
-| **WHITEOUT FS** | Future list for the whiteout style | Daily limit |
-| **FUTURE LIVE** | Paste your own list and the bot posts each signal live with results | FREE: 3 sessions |
-| **AXTIRON FS** | Advanced future signal generator for one chart | Daily limit |
-| **AI FILTER** | Keep only the strongest signals of any future list | Paid (FREE: admin allowance) |
+| **LIVE CHART** | The live candle chart of any market, in the web app | All → [Live Chart](09-live-chart.md) |
+| **LIVE PAYOUTS** | Current payout % of every market | All → [Tools, News & Payouts](08-tools.md) |
+| **AI FILTER** | Keeps only the strongest signals of any future list (backtest, history, stability) | Paid (FREE: admin allowance) |
+| **TZ CONVERTER** | Moves the times of a signal list to another time zone | All → [Tools, News & Payouts](08-tools.md) |
+| **AUTO TRADING** | Shown when auto trading is open: sends the QUANTEX Android app, where auto trading runs | PLUS, INFINITY → [Auto Trading](14-auto-trading.md) |
 
-→ [Chapter 6](06-future-signals.md)
+### Web apps
 
-### Signals & Markets
+| Button | What it opens |
+|---|---|
+| **QUANTEX HUB** | The QUANTEX community, news and tools (Mini App) |
+| **WEB CONTROL** | Control your live sessions and settings in a browser-style panel (Mini App) |
 
-| Button | What it opens | Plan |
+### Account & more
+
+| Button | What it opens | Guide |
 |---|---|---|
-| **LIVE SIGNAL** | Manual or Auto signals right inside the bot chat | Daily limit → [4](04-live-signal.md) |
-| **BUG SIGNAL** | Shows *"Coming Soon — This feature is under development."* | — |
-| **LIVE PAYOUTS** | Current payout % of every market | All → [8](08-tools.md) |
-| **NEWS SIGNAL** | CALL/PUT cards from the economic calendar | Paid (FREE: admin allowance) → [8](08-tools.md) |
-| **LIVE CHART** | Opens the candlestick chart app with indicators and drawing tools | All → [9](09-live-chart.md) |
-| **QUANTEX HUB** | Opens the community app | All → [11](11-account.md) |
-| **AI ASSISTANT** | Shows *"Coming soon"* | — |
+| **MY PROFILE** | Your plan, daily limits, usage and account details | [Account, Payments & Extras](11-account.md) |
+| **SETTINGS** | Broker, time zone, entry timing, templates and other preferences | [Settings](10-settings.md) |
+| **REFERRAL** | Your invite link and points | [Account, Payments & Extras](11-account.md) |
+| **FREE BOTS** | Free bots from QUANTEX | [Free Bots](12-free-bots.md) |
+| **Get Premium Access** | Packages and prices; buy or renew | [Plans overview](../pricing.md) |
+| **ABOUT** | What QUANTEX BOT is, its owner and its features | [Account, Payments & Extras](11-account.md) |
+| **REVIEWS** | Your rating and other users' reviews | [Account, Payments & Extras](11-account.md) |
+| **Q-BOT STUDIO** | Build and run your own branded bot (Studio packages FREE · LITE · PRO · ELITE; INFINITY: 1 bot) | [Q-BOT STUDIO](13-qbot-studio.md) |
+| **TELEGRAM** | Telegram login, so your live sessions can use premium emoji | [Account, Payments & Extras](11-account.md) |
+| **HOW IT WORKS** | Every main-menu button and what it does | — |
 
-### Tools
-
-| Button | What it opens | Plan |
-|---|---|---|
-| **FORMATTER** | Convert a signal list to any format | All |
-| **MARKET FILTERS** | Shows which markets are stable now | All |
-| **SWAP C/P** | Shows *"🌀 SWAP C/P is coming soon — stay tuned!"* | — |
-| **TZ CONVERTER** | Shift the times of a signal list to another timezone | All |
-
-→ [Chapter 8](08-tools.md)
-
-### Account & More
-
-| Button | What it opens | Chapter |
-|---|---|---|
-| **MY PROFILE** | Your plan, expiry and remaining daily credits | [11](11-account.md) |
-| **REFERRAL** | Your invite link and promo-code rewards | [11](11-account.md) |
-| **UPGRADE** | Plans, prices and Auto Payment | [11](11-account.md) |
-| **WEB CONTROL** | Browser-style control panel (Mini App) | [11](11-account.md) |
-| **ABOUT** | About the bot, owner and channels | [11](11-account.md) |
-| **REVIEWS** | Rate the bot 1–5 stars | [11](11-account.md) |
-| **OTHERS** | Telegram Login, TG Status, Signal History | [11](11-account.md) |
-| **FREE BOTS** | 10 free bots (01–05 open) | [12](12-free-bots.md) |
-| **Q-BOT STUDIO** | Build and run your own branded bot *(released 18 Oct 2026 · FREE / LITE / PRO / ELITE)* | [13](13-qbot-studio.md) |
-| **HELP** | A short how-to page inside the bot | [11](11-account.md) |
-
-> 🛠 Admins and sub-admins also see an **ADMIN PANEL** button. Normal users do not.
+> Admins and sub-admins also see an **ADMIN PANEL** button. Normal users do not. The bot's timeframes are **M1, M2, M3 and M5**.
 
 ---
 
-## 1.3 Choosing your broker
+## Choosing your broker
 
-QUANTEX-BOT supports **QUOTEX**, **TRADOWIX** and **BINOLLA**. Most features first show:
+QUANTEX-BOT supports **QUOTEX**, **TRADOWIX**, **BINOLLA**, **OLYMP TRADE** and **POCKET OPTION**. Most features first show:
 
-**🌐 SELECT YOUR BROKER**: tap **QUOTEX**, **TRADOWIX** or **BINOLLA**. The feature then continues with that broker's markets and payouts.
+**🌐 SELECT YOUR BROKER**: tap **QUOTEX**, **TRADOWIX**, **BINOLLA**, **OLYMP TRADE** or **POCKET OPTION**. The feature then continues with that broker's markets and payouts.
 
 - If a broker is switched off by the admin you see *"This broker is currently unavailable."*
-- To stop being asked every time, open **SETTINGS → PRIMARY BROKER**, pick your broker and turn **USE THIS BROKER IN ALL FEATURES** to **ON** (see [Chapter 10](10-settings.md)).
+- To stop being asked every time, open **SETTINGS → PRIMARY BROKER**, pick your broker and turn **USE THIS BROKER IN ALL FEATURES** to **ON** (see [Settings](10-settings.md)).
 
-📋 The full list of markets per broker is in [SUPPORTED_MARKETS.md](../supported-markets.md).
+The full list of markets per broker is in [Supported markets](https://quantexbot.pro/markets/otc).
 
 ---
 
-## 1.4 Daily limits and "ACCESS RESTRICTED"
+## Daily limits and "ACCESS RESTRICTED"
 
 - When a daily allowance is used up you see a message such as **⚠️ Daily Signal Limit Reached** with **Upgrade** and **BACK HOME**. Allowances reset at **12:00 AM (midnight)**.
 - Features that need a paid plan (Live Session, Schedule) show **🔒 ACCESS RESTRICTED** with your Telegram ID and these buttons:
@@ -130,4 +105,4 @@ QUANTEX-BOT supports **QUOTEX**, **TRADOWIX** and **BINOLLA**. Most features fir
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

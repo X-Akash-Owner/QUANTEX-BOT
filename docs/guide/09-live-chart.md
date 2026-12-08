@@ -1,10 +1,13 @@
 <sub>[🏠 Home](../../README.md) · [📚 Docs](../README.md) · [📘 User Guide](../user-guide.md) · [🤖 Auto Trading](14-auto-trading.md) · [🧩 Studio](../studio.md) · [🔌 API](../../api/README.md) · [💰 Pricing](../pricing.md) · [📝 Changelog](../../CHANGELOG.md)</sub>
 
-# 9 · Live Chart & Indicators
+# 9 · Live Chart & indicators
 
 [⬅ Back to the User Guide](../user-guide.md)
 
-**LIVE CHART** opens a full candlestick chart inside Telegram (a Mini App) for any market of QUOTEX, TRADOWIX or BINOLLA, with 4 built-in indicators and 87 drawing tools.
+> The Live Chart app: layout, the four indicators explained, 87 drawing tools and chart settings.
+
+
+**LIVE CHART** opens a full candlestick chart inside Telegram (a Mini App) for any market of QUOTEX, TRADOWIX, BINOLLA, OLYMP TRADE or POCKET OPTION, with 4 built-in indicators and 87 drawing tools.
 
 | | |
 |---|---|
@@ -13,7 +16,7 @@
 
 ---
 
-## 9.1 First screen and layout
+## First screen and layout
 
 1. **SELECT YOUR BROKER**: tap your broker. Later you can switch any time by tapping the broker name at the top (**QUOTEX BROKER ⇄**).
 2. The chart loads with the live clock at the top right.
@@ -22,7 +25,7 @@
 
 | Element | What it does |
 |---|---|
-| **Pair button** (flags + name) | Opens **Select Asset** (see 9.2) |
+| **Pair button** (flags + name) | Opens **Select Asset** (see Select Asset below) |
 | Price | Current price of the market |
 | **☀️ / 🌙** | Switch light / dark theme |
 | Signal button | *"AI signal overlay — coming soon"* |
@@ -42,13 +45,13 @@
 |---|---|
 | **▤ Watchlist** | Your market list: **Favorites**, **Top payout**, **All**. **＋ Add** to add favourites |
 | **⌁ Chart** | Closes any open panel and returns to the chart |
-| **◒ Indicators** | The indicator sheet (9.3) |
-| **✎ Draw** | The drawing tools (9.4) |
-| **☰ Menu** | Chart settings (9.5) |
+| **◒ Indicators** | The indicator sheet (see Indicators below) |
+| **✎ Draw** | The drawing tools (see Drawing tools below) |
+| **☰ Menu** | Chart settings (see Chart settings below) |
 
 ---
 
-## 9.2 Select Asset
+## Select Asset
 
 | Control | What it does |
 |---|---|
@@ -62,7 +65,7 @@
 
 ---
 
-## 9.3 Indicators
+## Indicators
 
 Open **◒ Indicators**. Each card has an **Apply** button (it becomes **Remove** when active). Indicators are recalculated automatically for the selected pair and timeframe whenever a new candle closes.
 
@@ -87,7 +90,7 @@ On STARTER/FREE the official cards show **★ 🔒**. Tapping them shows *"This 
 
 ---
 
-### ⭐ QUANTEX EXPERT V1 *(PLUS / INFINITY)*
+### QUANTEX EXPERT V1 *(PLUS / INFINITY)*
 
 *"Premium adaptive trading intelligence with high-confidence next-candle signals, smart confirmations and real-time performance insights."*
 
@@ -129,7 +132,7 @@ On STARTER/FREE the official cards show **★ 🔒**. Tapping them shows *"This 
 
 ---
 
-### ⭐ AXTIRON TR V1 *(PLUS / INFINITY)*
+### AXTIRON TR V1 *(PLUS / INFINITY)*
 
 *"Non-repainting next-candle signals with Pine-style pivot-strength S/R zones, QQE confirmation and a live market-state panel."*
 
@@ -169,7 +172,7 @@ A badge shows the pair and timeframe.
 
 ---
 
-### 🆓 Momentum Reversal Pulse *(FREE)*
+### Momentum Reversal Pulse *(FREE)*
 
 *"Adaptive momentum shifts with structure-aware confirmation for cleaner reversal timing."*
 
@@ -178,7 +181,7 @@ A badge shows the pair and timeframe.
 - **SELL NEXT** when RSI crosses **back below 68**, **or** a bearish order-block candle appears while RSI is above 54.
 - Uses the last 120 candles, at least 2 candles between signals, and marks each result ✓ / MTG WIN / ×.
 
-### 🆓 OrderFlow Trend Matrix *(FREE)*
+### OrderFlow Trend Matrix *(FREE)*
 
 *"Responsive trend alignment combined with institutional-zone confirmation."*
 
@@ -191,7 +194,7 @@ Both free indicators can be active together (badge **FREE · 2 ACTIVE**), and to
 
 ---
 
-## 9.4 Drawing tools (✎ Draw)
+## Drawing tools (✎ Draw)
 
 Search box plus 6 categories, **87 tools** in total:
 
@@ -210,7 +213,7 @@ Plus **Cursor** (stop drawing) and **Clear All**.
 
 ---
 
-## 9.5 Chart settings (☰ Menu)
+## Chart settings (☰ Menu)
 
 | Setting | Options |
 |---|---|
@@ -222,8 +225,8 @@ Plus **Cursor** (stop drawing) and **Clear All**.
 
 Favourites, indicator choices and settings are remembered on your device.
 
-[⬅ Tools](08-tools.md) · [Next: Settings ➡](10-settings.md)
+[⬅ Tools, news & payouts](08-tools.md) · [Next: Settings ➡](10-settings.md)
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

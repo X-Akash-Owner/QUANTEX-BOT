@@ -1,12 +1,13 @@
 <sub>[🏠 Home](../../README.md) · [📚 Docs](../README.md) · [📘 User Guide](../user-guide.md) · [🤖 Auto Trading](14-auto-trading.md) · [🧩 Studio](../studio.md) · [🔌 API](../../api/README.md) · [💰 Pricing](../pricing.md) · [📝 Changelog](../../CHANGELOG.md)</sub>
 
-# 11 · Account, Payments & Extras
+# 11 · Account, payments & extras
 
 [⬅ Back to the User Guide](../user-guide.md)
 
----
+> MY PROFILE, Upgrade and Auto Payment, Referral, Reviews, About, Others, Web Control, QUANTEX HUB and Help.
 
-## 11.1 MY PROFILE
+
+## MY PROFILE
 
 Shows:
 
@@ -24,9 +25,9 @@ Shows:
 
 ---
 
-## 11.2 UPGRADE (plans & Auto Payment)
+## UPGRADE (plans & Auto Payment)
 
-The plans page shows **STARTER $18**, **PLUS $32** and **INFINITY $49** per month with what each includes (see [PRICING.md](../pricing.md)).
+The plans page shows **STARTER $18**, **PLUS $32** and **INFINITY $49** per month with what each includes (see [Pricing](https://quantexbot.pro/pricing)).
 
 | Button | What it does |
 |---|---|
@@ -63,7 +64,7 @@ The plans page shows **STARTER $18**, **PLUS $32** and **INFINITY $49** per mont
 
 ---
 
-## 11.3 REFERRAL
+## REFERRAL
 
 | Button | What it does |
 |---|---|
@@ -74,19 +75,19 @@ The plans page shows **STARTER $18**, **PLUS $32** and **INFINITY $49** per mont
 
 ---
 
-## 11.4 REVIEWS
+## REVIEWS
 
 Shows the overall rating and total reviews. Tap **1 – 5** to rate the bot. You see *"✅ Review Submitted!"*, and your rating is shown on the page next time (*"✅ Your Review: ⭐⭐⭐⭐⭐"*).
 
 ---
 
-## 11.5 ABOUT
+## ABOUT
 
 Information about QUANTEX-BOT with buttons **Owner**, **Developer**, **Channel 1**, **Channel 2**, **Support**, **Upgrade** and **Back**.
 
 ---
 
-## 11.6 OTHERS
+## OTHERS
 
 | Button | What it does |
 |---|---|
@@ -101,7 +102,7 @@ Information about QUANTEX-BOT with buttons **Owner**, **Developer**, **Channel 1
 
 ---
 
-## 11.7 WEB CONTROL
+## WEB CONTROL
 
 Tap **WEB CONTROL → OPEN WEB CONTROL**. A control panel opens inside Telegram (no extra login).
 
@@ -117,7 +118,7 @@ FREE and STARTER users see the locked modules with *"Web Control access requires
 
 ---
 
-## 11.8 QUANTEX HUB
+## QUANTEX HUB
 
 **QUANTEX HUB** opens the community app:
 
@@ -129,12 +130,12 @@ FREE and STARTER users see the locked modules with *"Web Control access requires
 
 ---
 
-## 11.9 HELP
+## HELP
 
-Shows a short how-to page for the main features with **BACK HOME**. This User Guide is the complete version.
+Shows a short how-to page for the main features with **BACK HOME**. This documentation is the complete version.
 
-[⬅ Settings](10-settings.md) · [Next: Free Bots ➡](12-free-bots.md)
+[⬅ Settings](10-settings.md) · [Next: Free bots ➡](12-free-bots.md)
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

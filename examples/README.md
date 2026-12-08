@@ -1,7 +1,6 @@
 # 🧪 QUANTEX Developer API — code examples
 
-Complete programs you can copy, tested against the API. Put your key in the environment variable `QX_API_KEY`
-(or in the file where it says so; create the key in [Dashboard → API keys](https://quantexbot.pro/dashboard/api/keys)) and never write a key into code you share.
+Complete programs you can copy, tested against the API, regenerated from the live documentation. Put your key in the environment variable `QX_API_KEY` (or in the file where it says so; create the key in [Dashboard → API keys](https://quantexbot.pro/dashboard/api/keys)) and never write a key into code you share.
 
 | Example | Language | Files |
 |---|---|---|
@@ -22,10 +21,7 @@ Complete programs you can copy, tested against the API. Put your key in the envi
 | [Receive signals with webhooks](webhooks/php/) | PHP | `webhook.php` |
 | [curl.md](curl.md) | shell | One request per endpoint |
 
-- **Telegram bot** — one bot with every API tool: best payouts, live price, candles, the result checker, today's results, high-impact news, future lists, and live QUANTEX signals posted to your chat with their WIN / LOSS as a reply. Needs **Starter** or higher (candles: **Pro**).
-- **Live candle chart** — a page with a moving candle chart (M1 to H4) and a pair list, fed by candles and live ticks. A small server file adds your key, so visitors never see it. Needs **Full Market Data API** (live ticks).
-- **Result checker** — write your signals in `signals.txt` and get WIN / LOSS / NO DATA with martingale, the win rate and a `results.csv`. Needs **Starter** or higher.
-- **Download historical candles to CSV** — every closed candle of a date range for one pair, for Excel, backtests or your own database. Needs **Full Market Data API** (historical candles).
-- **Webhook receiver** — QUANTEX sends each new signal and its result to your server; the receiver checks the signature, ignores repeats and forwards the signal to Telegram. Needs **Pro** or **Business**.
+- **Live prices** in every example use ONE live socket: `wss://live.quantexbot.pro/v1/ticks`.
+- **Telegram bot**: Needs **Starter** or higher (candles: **Pro**). **Live candle chart**: Needs **Full Market Data API** or **Business** (live ticks). **Result checker**: Needs **Starter** or higher. **Download historical candles**: Needs **Full Market Data API** or **Pro** (historical candles). **Receive signals with webhooks**: Needs **Pro** or **Business**.
 
 Full documentation: [api/README.md](../api/README.md) · OpenAPI: [api/openapi.json](../api/openapi.json)

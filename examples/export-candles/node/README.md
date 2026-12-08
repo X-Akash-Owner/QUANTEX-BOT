@@ -8,4 +8,6 @@ Endpoint groups: Historical candles. Result: A file like EURUSD_otc_M1_2026-09-0
 
 Files: [`export.js`](export.js)
 
+Needs **Full Market Data API** or **Pro** (historical candles).
+
 Full documentation: [api/README.md](../../../api/README.md)

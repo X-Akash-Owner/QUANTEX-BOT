@@ -40,7 +40,8 @@
                                             "market_data": "operational",
                                             "website": "operational",
                                             "telegram_bot": "operational",
-                                            "payments": "operational"
+                                            "payments": "operational",
+                                            "signal_engine": "operational"
                                         },
                                         "incidents": [],
                                         "page": "https://quantexbot.pro/status"
@@ -343,13 +344,15 @@
                         "name": "broker",
                         "in": "query",
                         "required": false,
-                        "description": "Broker: quotex, tradowix or binolla (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 3; otherwise error broker_not_in_plan).",
+                        "description": "Broker: quotex, tradowix, binolla, olymptrade or pocketoption (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 4; otherwise error broker_not_in_plan).",
                         "schema": {
                             "type": "string",
                             "enum": [
                                 "quotex",
                                 "tradowix",
-                                "binolla"
+                                "binolla",
+                                "olymptrade",
+                                "pocketoption"
                             ],
                             "default": "quotex"
                         }
@@ -442,13 +445,15 @@
                         "name": "broker",
                         "in": "query",
                         "required": false,
-                        "description": "Broker: quotex, tradowix or binolla (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 3; otherwise error broker_not_in_plan).",
+                        "description": "Broker: quotex, tradowix, binolla, olymptrade or pocketoption (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 4; otherwise error broker_not_in_plan).",
                         "schema": {
                             "type": "string",
                             "enum": [
                                 "quotex",
                                 "tradowix",
-                                "binolla"
+                                "binolla",
+                                "olymptrade",
+                                "pocketoption"
                             ],
                             "default": "quotex"
                         }
@@ -560,13 +565,15 @@
                         "name": "broker",
                         "in": "query",
                         "required": false,
-                        "description": "Broker: quotex, tradowix or binolla (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 3; otherwise error broker_not_in_plan).",
+                        "description": "Broker: quotex, tradowix, binolla, olymptrade or pocketoption (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 4; otherwise error broker_not_in_plan).",
                         "schema": {
                             "type": "string",
                             "enum": [
                                 "quotex",
                                 "tradowix",
-                                "binolla"
+                                "binolla",
+                                "olymptrade",
+                                "pocketoption"
                             ],
                             "default": "quotex"
                         }
@@ -589,9 +596,20 @@
                             "type": "string",
                             "enum": [
                                 "M1",
+                                "M2",
+                                "M3",
+                                "M4",
                                 "M5",
+                                "M7",
+                                "M9",
+                                "M10",
                                 "M15",
+                                "M20",
+                                "M22",
                                 "M30",
+                                "M35",
+                                "M40",
+                                "M50",
                                 "H1",
                                 "H4"
                             ],
@@ -602,7 +620,7 @@
                         "name": "limit",
                         "in": "query",
                         "required": false,
-                        "description": "Number of candles (newest last). Without date: 1-2000 (Market Data plans; 1-1000 on other plans), default 100. With date: 1-1440, default the whole day (M1: 1440 candles).",
+                        "description": "Number of candles (newest last). Without date: up to 5000 (every plan; more is refused), default 100. With date: 1-1440, default the whole day (M1: 1440 candles).",
                         "schema": {
                             "type": "integer",
                             "default": 100
@@ -691,13 +709,15 @@
                         "name": "broker",
                         "in": "query",
                         "required": false,
-                        "description": "Broker: quotex, tradowix or binolla (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 3; otherwise error broker_not_in_plan).",
+                        "description": "Broker: quotex, tradowix, binolla, olymptrade or pocketoption (the ones your plan covers: Candle Basic 1, Candle Data 2, Full Market Data all 4; otherwise error broker_not_in_plan).",
                         "schema": {
                             "type": "string",
                             "enum": [
                                 "quotex",
                                 "tradowix",
-                                "binolla"
+                                "binolla",
+                                "olymptrade",
+                                "pocketoption"
                             ],
                             "default": "quotex"
                         }
@@ -720,9 +740,20 @@
                             "type": "string",
                             "enum": [
                                 "M1",
+                                "M2",
+                                "M3",
+                                "M4",
                                 "M5",
+                                "M7",
+                                "M9",
+                                "M10",
                                 "M15",
+                                "M20",
+                                "M22",
                                 "M30",
+                                "M35",
+                                "M40",
+                                "M50",
                                 "H1",
                                 "H4"
                             ],
@@ -753,7 +784,7 @@
         "/v1/ticks": {
             "get": {
                 "operationId": "ticks",
-                "summary": "The newest live tick of up to 20 pairs (QUOTEX, TRADOWIX and BINOLLA): price, bid, ask and the exact time in milliseconds (UTC), plus the broker's running M1 candle (open, high, low, close = price, seconds_left). Put it on top of /v1/candles and your chart moves exactly like the broker's. fresh=false: no new tick for 2 minutes (market closed or paused). available=false: no tick for this pair right now. For a moving chart use the tick stream (/v1/stream/ticks) instead of asking again and again.",
+                "summary": "The newest live tick of up to 20 pairs (QUOTEX, TRADOWIX, BINOLLA, OLYMP TRADE and POCKET OPTION): price, bid, ask and the exact time in milliseconds (UTC), plus the broker's running M1 candle (open, high, low, close = price, seconds_left). Put it on top of /v1/candles and your chart moves exactly like the broker's. fresh=false: no new tick for 2 minutes (market closed or paused). available=false: no tick for this pair right now. This is the price right now, one answer per request. For a live chart use the live socket (wss://live.quantexbot.pro/v1/ticks): every tick is pushed to you the moment it happens, with nothing to ask.",
                 "tags": [
                     "Live ticks"
                 ],
@@ -826,13 +857,15 @@
                         "name": "broker",
                         "in": "query",
                         "required": false,
-                        "description": "Broker: quotex, tradowix or binolla.",
+                        "description": "Broker: quotex, tradowix, binolla, olymptrade or pocketoption.",
                         "schema": {
                             "type": "string",
                             "enum": [
                                 "quotex",
                                 "tradowix",
-                                "binolla"
+                                "binolla",
+                                "olymptrade",
+                                "pocketoption"
                             ],
                             "default": "quotex"
                         }
@@ -842,74 +875,6 @@
                         "in": "query",
                         "required": true,
                         "description": "Up to 20 pair symbols, comma-separated, e.g. EURUSD_otc,BTCUSD_otc.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ]
-            }
-        },
-        "/v1/stream/ticks": {
-            "get": {
-                "operationId": "tick_stream",
-                "summary": "Server-Sent Events: a \"tick\" event (same object as in /v1/ticks) every time the price of one of your pairs changes, checked about 4 times a second. When a minute closes the next tick carries the new candle, so a chart fed by this stream draws every candle like the broker. The stream closes after 5 minutes with event \"reconnect\"; open it again (EventSource does this by itself). At most 2 open streams per account.",
-                "tags": [
-                    "Live ticks"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "content": {
-                            "text/event-stream": {
-                                "schema": {
-                                    "type": "string",
-                                    "description": "Server-Sent Events: event = tick, data = one tick as JSON (see /v1/ticks)."
-                                }
-                            }
-                        }
-                    },
-                    "default": {
-                        "description": "Error (see the error codes)",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Error"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "apiKey": []
-                    },
-                    {
-                        "apiKeyQuery": []
-                    }
-                ],
-                "x-quantex-scope": "ticks:read",
-                "x-quantex-group": "ticks",
-                "parameters": [
-                    {
-                        "name": "broker",
-                        "in": "query",
-                        "required": false,
-                        "description": "Broker: quotex, tradowix or binolla.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "quotex",
-                                "tradowix",
-                                "binolla"
-                            ],
-                            "default": "quotex"
-                        }
-                    },
-                    {
-                        "name": "pairs",
-                        "in": "query",
-                        "required": true,
-                        "description": "Up to 20 pair symbols, comma-separated.",
                         "schema": {
                             "type": "string"
                         }
@@ -997,7 +962,7 @@
                                 "properties": {
                                     "broker": {
                                         "type": "string",
-                                        "description": "quotex, tradowix or binolla (default quotex)."
+                                        "description": "quotex, tradowix, binolla, olymptrade or pocketoption (default quotex)."
                                     },
                                     "signals": {
                                         "type": "array",
@@ -1115,14 +1080,13 @@
                         "name": "impact",
                         "in": "query",
                         "required": false,
-                        "description": "high, medium, low or all.",
+                        "description": "high, medium or all (low impact news gives no signal).",
                         "schema": {
                             "type": "string",
                             "enum": [
                                 "all",
                                 "high",
-                                "medium",
-                                "low"
+                                "medium"
                             ],
                             "default": "all"
                         }
@@ -1152,7 +1116,7 @@
         "/v1/signals/live": {
             "get": {
                 "operationId": "signals_live",
-                "summary": "Live signals the QUANTEX bot delivered, and their results. active = signals waiting for entry or running. events = signal.created and signal.result, oldest first; ask again with since=next_cursor (every 2-5 s) to get only new events. Without since: the latest events. A signal has its entry and expiry time (UTC), so your own bot can post it at once; its result arrives later with the same id. result: WIN (mtg_level 0 = direct, 1 = after one martingale step), LOSS (also after one martingale step) or NO_DATA.",
+                "summary": "Your signals (made with POST /v1/signals and by your runners) and their results. active = signals waiting for entry or running. events = signal.created and signal.result, oldest first; ask again with since=next_cursor (every 2-5 s) to get only new events. Without since: the latest events. A signal has its entry and expiry time (UTC), so your bot can post it at once; its result arrives later with the same id. result: WIN (mtg_level 0 = direct, 1-3 = the martingale step that won), LOSS (after all your martingale steps), DRAW or NO_DATA.",
                 "tags": [
                     "Live signals & results"
                 ],
@@ -1185,7 +1149,10 @@
                                                     "entry_epoch": 1791196260,
                                                     "payout": 87,
                                                     "confidence": 82,
-                                                    "engine": "hybrid",
+                                                    "strategy": "hybrid",
+                                                    "mode": "auto",
+                                                    "mtg_steps": 1,
+                                                    "runner_id": null,
                                                     "status": "settled",
                                                     "result": "WIN",
                                                     "mtg_level": 0,
@@ -1247,7 +1214,7 @@
                         "name": "broker",
                         "in": "query",
                         "required": false,
-                        "description": "Broker(s), comma-separated: quotex, tradowix, binolla. Empty = all.",
+                        "description": "Broker(s), comma-separated: quotex, tradowix, binolla, olymptrade, pocketoption. Empty = all.",
                         "schema": {
                             "type": "string"
                         }
@@ -1291,7 +1258,7 @@
         "/v1/signals/{id}": {
             "get": {
                 "operationId": "signal",
-                "summary": "One signal by id, with its result when it is known (status pending, running or settled).",
+                "summary": "One of your signals by id, with its result when it is known (status pending, running or settled).",
                 "tags": [
                     "Live signals & results"
                 ],
@@ -1317,7 +1284,10 @@
                                         "entry_epoch": 1791196260,
                                         "payout": 87,
                                         "confidence": 82,
-                                        "engine": "hybrid",
+                                        "strategy": "hybrid",
+                                        "mode": "auto",
+                                        "mtg_steps": 1,
+                                        "runner_id": null,
                                         "status": "settled",
                                         "result": "WIN",
                                         "mtg_level": 0,
@@ -1364,10 +1334,476 @@
                 ]
             }
         },
+        "/v1/strategies": {
+            "get": {
+                "operationId": "strategies",
+                "summary": "The strategies you can choose for POST /v1/signals and runners: key (send this) and name. The list can change; use the keys from here.",
+                "tags": [
+                    "Live signals & results"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                },
+                                "example": {
+                                    "ok": true,
+                                    "data": [
+                                        {
+                                            "key": "hybrid",
+                                            "name": "HYBRID ENGINE"
+                                        },
+                                        {
+                                            "key": "normal",
+                                            "name": "QUANTUM SCAN"
+                                        },
+                                        {
+                                            "key": "smart_focus",
+                                            "name": "SMART FOCUS"
+                                        }
+                                    ],
+                                    "meta": {
+                                        "request_id": "req_01J…"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error (see the error codes)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    },
+                    {
+                        "apiKeyQuery": []
+                    }
+                ],
+                "x-quantex-scope": "signals:read",
+                "x-quantex-group": "signals"
+            }
+        },
+        "/v1/signals": {
+            "post": {
+                "operationId": "signal_create",
+                "summary": "Make a live signal now with your settings: auto = the best market of the broker, manual = the market you name. Answers 201 with the signal (entry at the next candle, at least 15 s ahead) or 200 with status no_signal when no market has a good setup right now (try again in about 30 s). The result is checked automatically after the last candle (with your martingale steps) and comes as signal.result in /v1/signals/live, the stream and your webhooks. Can take up to a minute in auto mode.",
+                "tags": [
+                    "Live signals & results"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                },
+                                "example": {
+                                    "ok": true,
+                                    "data": {
+                                        "id": "sig_3f9a1c0d2b7e4a6f8c11",
+                                        "broker": "quotex",
+                                        "pair": "EURUSD_otc",
+                                        "name": "EUR/USD (OTC)",
+                                        "market": "otc",
+                                        "timeframe": "M1",
+                                        "direction": "CALL",
+                                        "entry_at": "2026-10-05T10:31:00Z",
+                                        "expiry_at": "2026-10-05T10:32:00Z",
+                                        "entry_epoch": 1791196260,
+                                        "payout": 87,
+                                        "confidence": 82,
+                                        "strategy": "hybrid",
+                                        "mode": "auto",
+                                        "mtg_steps": 1,
+                                        "runner_id": null,
+                                        "status": "pending",
+                                        "result": null,
+                                        "mtg_level": null,
+                                        "result_at": null
+                                    },
+                                    "meta": {
+                                        "request_id": "req_01J…"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error (see the error codes)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ],
+                "x-quantex-scope": "signals:read",
+                "x-quantex-group": "signals",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "broker": {
+                                        "type": "string",
+                                        "description": "quotex (default), tradowix, binolla, olymptrade or pocketoption."
+                                    },
+                                    "mode": {
+                                        "type": "string",
+                                        "description": "auto (default): the best market of the broker; manual: the market in pair."
+                                    },
+                                    "pair": {
+                                        "type": "string",
+                                        "description": "Pair symbol from /v1/pairs, e.g. EURUSD_otc (manual mode)."
+                                    },
+                                    "timeframe": {
+                                        "type": "string",
+                                        "description": "M1 (default), M2, M3, M5 or M15."
+                                    },
+                                    "strategy": {
+                                        "type": "string",
+                                        "description": "A key from /v1/strategies (default qsup, QUANTEX SUPERIOR)."
+                                    },
+                                    "mtg": {
+                                        "type": "integer",
+                                        "description": "Martingale steps checked for the result, 0-3 (default 0)."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/runners": {
+            "get": {
+                "operationId": "runners",
+                "summary": "Your runners. A runner is your own analyzer on the QUANTEX server: it keeps making signals with its settings, one at a time (the next one after the result), and every signal and result goes to your webhooks, the stream and /v1/signals/live.",
+                "tags": [
+                    "Webhooks & runners"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                },
+                                "example": {
+                                    "ok": true,
+                                    "data": [
+                                        {
+                                            "id": "run_12",
+                                            "name": "EURUSD M1",
+                                            "broker": "quotex",
+                                            "mode": "manual",
+                                            "pair": "EURUSD_otc",
+                                            "timeframe": "M1",
+                                            "strategy": "hybrid",
+                                            "mtg": 1,
+                                            "active": true,
+                                            "status": "looking_for_signal",
+                                            "last_note": null,
+                                            "stats": {
+                                                "signals": 42,
+                                                "wins": 30,
+                                                "losses": 10,
+                                                "win_rate": 75
+                                            },
+                                            "created_at": "2026-10-05T10:00:00Z"
+                                        }
+                                    ],
+                                    "meta": {
+                                        "request_id": "req_01J…"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error (see the error codes)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    },
+                    {
+                        "apiKeyQuery": []
+                    }
+                ],
+                "x-quantex-scope": "signals:read",
+                "x-quantex-group": "webhooks"
+            },
+            "post": {
+                "operationId": "runner_create",
+                "summary": "Start a runner with the same settings as POST /v1/signals plus a name. Pro: 3 runners, Business: 10.",
+                "tags": [
+                    "Webhooks & runners"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                },
+                                "example": {
+                                    "ok": true,
+                                    "data": {
+                                        "id": "run_12",
+                                        "name": "EURUSD M1",
+                                        "broker": "quotex",
+                                        "mode": "manual",
+                                        "pair": "EURUSD_otc",
+                                        "timeframe": "M1",
+                                        "strategy": "hybrid",
+                                        "mtg": 1,
+                                        "active": true,
+                                        "status": "looking_for_signal",
+                                        "last_note": null,
+                                        "stats": {
+                                            "signals": 0,
+                                            "wins": 0,
+                                            "losses": 0,
+                                            "win_rate": null
+                                        },
+                                        "created_at": "2026-10-05T10:00:00Z"
+                                    },
+                                    "meta": {
+                                        "request_id": "req_01J…"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error (see the error codes)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ],
+                "x-quantex-scope": "signals:read",
+                "x-quantex-group": "webhooks",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "description": "Your name for it, e.g. \"EURUSD M1\"."
+                                    },
+                                    "broker": {
+                                        "type": "string",
+                                        "description": "quotex (default), tradowix, binolla, olymptrade or pocketoption."
+                                    },
+                                    "mode": {
+                                        "type": "string",
+                                        "description": "auto (default) or manual."
+                                    },
+                                    "pair": {
+                                        "type": "string",
+                                        "description": "Pair symbol (manual mode)."
+                                    },
+                                    "timeframe": {
+                                        "type": "string",
+                                        "description": "M1 (default), M2, M3, M5 or M15."
+                                    },
+                                    "strategy": {
+                                        "type": "string",
+                                        "description": "A key from /v1/strategies (default qsup, QUANTEX SUPERIOR)."
+                                    },
+                                    "mtg": {
+                                        "type": "integer",
+                                        "description": "Martingale steps 0-3 (default 0)."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/runners/{id}": {
+            "patch": {
+                "operationId": "runner_update",
+                "summary": "Stop or start a runner: {\"active\": false} / {\"active\": true}.",
+                "tags": [
+                    "Webhooks & runners"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                },
+                                "example": {
+                                    "ok": true,
+                                    "data": {
+                                        "id": "run_12",
+                                        "active": false,
+                                        "status": "stopped"
+                                    },
+                                    "meta": {
+                                        "request_id": "req_01J…"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error (see the error codes)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ],
+                "x-quantex-scope": "signals:read",
+                "x-quantex-group": "webhooks",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Runner id (run_…).",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "active": {
+                                        "type": "boolean",
+                                        "description": "false = stop, true = start again."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "runner_delete",
+                "summary": "Delete a runner. Its signals stay in your history.",
+                "tags": [
+                    "Webhooks & runners"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                },
+                                "example": {
+                                    "ok": true,
+                                    "data": {
+                                        "deleted": true
+                                    },
+                                    "meta": {
+                                        "request_id": "req_01J…"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error (see the error codes)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ],
+                "x-quantex-scope": "signals:read",
+                "x-quantex-group": "webhooks",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Runner id (run_…).",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ]
+            }
+        },
         "/v1/results": {
             "get": {
                 "operationId": "results",
-                "summary": "Settled signals of one UTC day with a summary: wins, mtg_wins (won after one martingale step), losses, win_rate (with one martingale step) and win_rate_no_mtg. Up to 30 days back.",
+                "summary": "Your settled signals of one UTC day with a summary: wins, mtg_wins (won on a martingale step), losses, draws, win_rate (with your martingale steps) and win_rate_no_mtg. Up to 30 days back.",
                 "tags": [
                     "Live signals & results"
                 ],
@@ -1405,7 +1841,10 @@
                                                 "entry_epoch": 1791196260,
                                                 "payout": 87,
                                                 "confidence": 82,
-                                                "engine": "hybrid",
+                                                "strategy": "hybrid",
+                                                "mode": "auto",
+                                                "mtg_steps": 1,
+                                                "runner_id": null,
                                                 "status": "settled",
                                                 "result": "WIN",
                                                 "mtg_level": 0,
@@ -1465,7 +1904,7 @@
                         "name": "broker",
                         "in": "query",
                         "required": false,
-                        "description": "Broker(s), comma-separated: quotex, tradowix, binolla. Empty = all.",
+                        "description": "Broker(s), comma-separated: quotex, tradowix, binolla, olymptrade, pocketoption. Empty = all.",
                         "schema": {
                             "type": "string"
                         }
@@ -1509,7 +1948,7 @@
         "/v1/future": {
             "post": {
                 "operationId": "future",
-                "summary": "Make a future signal list with the QUANTEX future engine (the same as the bot's Future Signal): every minute of the window is back-tested on the last five days of each market. Answers 202 with a job at once; the list is usually ready in a few seconds (longer for many markets): GET /v1/jobs/{id}. Times are in the timezone you send; only times from now + 2 minutes are listed.",
+                "summary": "Make a future signal list with the QUANTEX future engine, the same as the bot's Future Signal. Pick the system: system=new (default) with a strategy, timeframe and AI model = the NEW SYSTEM (AI models; filter the list with AI FILTER in the bot for the final list); system=ml with a strategy and timeframe = the OLD SYSTEM (machine learning models XGBoost, LightGBM and CatBoost, a list ready to use). Without a strategy and system the older engine runs as before (every minute of the window back-tested on the last five days, with filter / direction / level). Answers 202 with a job at once; the list is usually ready in a few seconds (longer for many markets): GET /v1/jobs/{id}. Times are in the timezone you send; only times from now + 2 minutes are listed.",
                 "tags": [
                     "Future signals"
                 ],
@@ -1580,7 +2019,7 @@
                                     },
                                     "broker": {
                                         "type": "string",
-                                        "description": "quotex (default), tradowix or binolla."
+                                        "description": "quotex (default), tradowix, binolla, olymptrade or pocketoption."
                                     },
                                     "start": {
                                         "type": "string",
@@ -1609,6 +2048,22 @@
                                     "pairs": {
                                         "type": "array",
                                         "description": "Pairs to use, e.g. [\"EURUSD_otc\",\"USDJPY_otc\"]. Empty = every open pair."
+                                    },
+                                    "system": {
+                                        "type": "string",
+                                        "description": "new (default) = NEW SYSTEM (AI models) or ml = OLD SYSTEM (machine learning, ready-to-use list; strategy defaults to turbo). If a timeframe is still learning, the job fails with ml_learning: try again in a few minutes."
+                                    },
+                                    "strategy": {
+                                        "type": "string",
+                                        "description": "Future Signal strategy (both systems): turbo (trend following), shadow (reversal), phantom (ranging) or hunter (breakout). Sending it turns the Future Signal on; filter, direction and level are then not used."
+                                    },
+                                    "timeframe": {
+                                        "type": "integer",
+                                        "description": "Future Signal: 1 (default), 2, 3 or 5 minutes per trade. Used only with strategy."
+                                    },
+                                    "model": {
+                                        "type": "string",
+                                        "description": "New Future Signal: AI model kimi, deepseek, luna, qwen or glm. Used only with strategy and system new."
                                     }
                                 }
                             }
@@ -1711,7 +2166,7 @@
         "/v1/stream/signals": {
             "get": {
                 "operationId": "stream",
-                "summary": "Server-Sent Events: every new signal.created / signal.result the moment it arrives (id = cursor). The stream closes after 5 minutes with event \"reconnect\"; reconnect with the Last-Event-ID header (EventSource does this by itself) so nothing is missed. At most 2 open streams per account.",
+                "summary": "Server-Sent Events: every new signal.created / signal.result of your account the moment it is made (id = cursor). The stream closes after 5 minutes with event \"reconnect\"; reconnect with the Last-Event-ID header (EventSource does this by itself) so nothing is missed. At most 2 open signal streams per account from one device; a closed stream frees its place within 45 seconds.",
                 "tags": [
                     "Signal stream (SSE)"
                 ],
@@ -1762,7 +2217,7 @@
                         "name": "broker",
                         "in": "query",
                         "required": false,
-                        "description": "Broker(s), comma-separated: quotex, tradowix, binolla. Empty = all.",
+                        "description": "Broker(s), comma-separated: quotex, tradowix, binolla, olymptrade, pocketoption. Empty = all.",
                         "schema": {
                             "type": "string"
                         }
@@ -1907,6 +2362,10 @@
                                     "pair_not_found",
                                     "signal_not_found",
                                     "job_not_found",
+                                    "runner_not_found",
+                                    "market_closed",
+                                    "unknown_strategy",
+                                    "runner_limit",
                                     "method_not_allowed",
                                     "payload_too_large",
                                     "validation_failed",

@@ -350,64 +350,28 @@
 
 ---
 
-## 🔜 Phase 6 — Short Term
-
-### Multiple Broker Support — Phase 2
-- [ ] **Pocket Option** — full signal and broadcast support
-- [ ] **Olymp Trade** — OTC and Live pair support
-- [ ] **Binomo** — OTC support
-
-### Q-BOT STUDIO — Next
-- [ ] Nested multi-level menu builder
-- [ ] Logo/banner upload & full theming
-- [ ] More Welcome / About / Help templates
-- [ ] More Future / AXTIRON / News templates
-- [ ] REFERRAL feature for Studio bots
-
-### Free Bots Mission — Phase 2
-- [ ] Bot #6 release
-- [ ] Bot #7 release
-- [ ] Bot #8 release
-- [ ] Bot #9 release
-- [ ] Bot #10 release
+## ✅ v6.0 — Five brokers, apps, One Market Signal *(8 December 2026)*
+- [x] OLYMP TRADE and POCKET OPTION: signals, Live Chart, API, auto trading
+- [x] Auto Trading in the QUANTEX Android app (1.1.18) and QUANTEX BOT for Windows (1.1.12)
+- [x] Auto Signal: REGULAR SIGNAL SYSTEM and ONE MARKET SIGNAL, martingale 1–3 steps, quick start
+- [x] Future Signals OLD SYSTEM (machine learning) / NEW SYSTEM (AI + AI FILTER)
+- [x] QUANTEX SUPERIOR, WT POWER V2, 3 CANDLE PATTERN (pattern based)
+- [x] Several Live Sessions at once, News Signal with AI analysis
+- [x] Indicator Marketplace, Pine Script on the Live Chart, Pine Script → Telegram
+- [x] Q-BOT STUDIO share / transfer, message and chart templates, access editor, Silent Mode
+- [x] API: ONE live tick WebSocket, per-account signals and runners, daily limits, 3-day free trial, MCP server
+- [x] VIP Membership for verified QUOTEX traders
 
 ---
 
-## 🔮 Phase 7 — Medium Term
+## 🔜 Next
 
-### Enhanced AI Capabilities
-- [ ] Upgraded AI models for deeper analysis
-- [ ] Sentiment Analysis — market sentiment scoring
-- [ ] Pattern detection layer
-
-### Advanced Signal Management
-- [ ] Signal history archive per user
-- [ ] Personal win-rate statistics dashboard
-- [ ] Personal pair-specific and time-of-day performance view
-
----
-
-## 🚀 Phase 8 — Long Term
-
-### Auto Trading System
-- [ ] Quotex API direct trade execution
-- [ ] Pocket Option API integration
-- [ ] Risk management engine (auto stake sizing)
-- [ ] Drawdown protection (auto-stop on daily loss limit)
-- [ ] Auto compounding
-
-### Mobile Application
-- [ ] Native Android app
+- [ ] More brokers (IQ Option, Binomo)
+- [ ] More pattern-based strategies
+- [ ] Pine Script auto trading
 - [ ] Native iOS app
-- [ ] Push notifications for signals
-
-### Multi-Language Support
-> The website already speaks English, বাংলা and Português; this item is for the Telegram bot.
-- [ ] Bengali (বাংলা)
-- [ ] Arabic (عربي)
-- [ ] Spanish (Español)
-- [ ] Hindi (हिंदी)
-- [ ] Indonesian (Bahasa Indonesia)
+- [ ] More languages in the Telegram bot (বাংলা and others)
+- [ ] Q-BOT STUDIO: nested menus, more templates, referral for Studio bots
 
 ---
 
@@ -415,6 +379,7 @@
 
 | Version | Highlights |
 |---|---|
+| **v6.0** | **8 Dec 2026**: OLYMP TRADE + POCKET OPTION (5 brokers), Auto Trading app only (Android 1.1.18, Windows 1.1.12), ONE MARKET SIGNAL + REGULAR SIGNAL SYSTEM, Future Signals OLD (ML) / NEW (AI), QUANTEX SUPERIOR / WT POWER V2 / 3 CANDLE PATTERN, multi Live Session, Indicator Marketplace, Pine Script + Pine → Telegram, API live WebSocket + trial + MCP server |
 | **v5.4** | **28 Oct 2026**: Auto Trading Signal Config + QX Auto TF, Normal / Masaniello / Smart MM plans, account safety, skip after a loss, finish card; AXTIRON FS in Studio PRO / ELITE; bot packages on the website, Website Signal package, Live Signal Auto; BINOLLA live ticks (Live Chart + API); Strategy Intelligence retired |
 | **v5.3** | **Auto Trading (22 Oct 2026)**: the bot trades the signals on the user's own QUOTEX / TRADOWIX / BINOLLA account — encrypted session (password never stored), martingale & QUANTEX Recovery, stop loss / take profit auto stop, safety margin, payout filter, max trades at once, log & history; HYBRID ENGINE V3 analyzer; Developer API focused on market data (candles, history, ticks; signal endpoints paused) |
 | **v5.2** | **Q-BOT STUDIO public release (18 Oct 2026)**: FREE / LITE / PRO / ELITE packages, 9-step wizard with animated deploy, per-bot strategies (pre-made, styles, custom, 20-indicator builder), chart / signal / result templates, drag-and-drop buttons, STUDIO CONTROL web app |
@@ -440,4 +405,15 @@
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+## 💡 Feature Requests
+
+- **Channel**: [@quantexbot1](https://t.me/quantexbot1)
+- **Main channel**: [t.me/bdtraderpro](https://t.me/bdtraderpro)
+- **Website**: [quantexbot.pro/contact](https://quantexbot.pro/contact)
+
+*Roadmap subject to change based on user feedback.*
+
+
+---
+
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

@@ -4,6 +4,9 @@
 
   The page asks YOUR server (api.php, server.js or server.py in this folder) for data.
   Your server adds the API key, so the key is never visible in the browser.
+  Live prices: server.js / server.py keep ONE QUANTEX live socket open and pass every tick on to all visitors
+  at once (do=events, a Server-Sent Events stream), so the chart moves tick by tick like the broker's.
+  api.php (plain PHP cannot keep a socket open) feeds the same stream from /v1/ticks a few times a second.
   Chart library: TradingView Lightweight Charts (free, keep its attribution).
 -->
 <html lang="en">
@@ -36,7 +39,8 @@
 
 <script>
 const API = "api.php";                       // the same address works with api.php, server.js and server.py
-const TF_SECONDS = { M1: 60, M5: 300, M15: 900, M30: 1800, H1: 3600, H4: 14400 };
+const TF_SECONDS = { M1: 60, M2: 120, M3: 180, M4: 240, M5: 300, M7: 420, M9: 540, M10: 600, M15: 900, M20: 1200, M22: 1320,
+  M30: 1800, M35: 2100, M40: 2400, M50: 3000, H1: 3600, H4: 14400 };
 let pair = new URLSearchParams(location.search).get("pair") || "EURUSD_otc";
 let tf = "M1";
 let bars = [];
@@ -112,15 +116,16 @@ function applyTick(t) {
   el.textContent = t.price;
 }
 
-async function poll() {
-  const my = session;
-  try {
-    const t = await get({ do: "tick", pair });
-    if (my === session && t.available) applyTick(t);
-  } catch (e) {
-    $("status").textContent = "reconnecting…";
-  }
-  setTimeout(poll, 500);                     // two updates a second; your server shares them between all visitors
+let live = null;
+/** Live ticks pushed by your server: every tick, oldest first. EventSource reconnects by itself. */
+function listen() {
+  if (live) live.close();
+  live = new EventSource(`${API}?${new URLSearchParams({ do: "events", pair })}`);
+  live.onmessage = (e) => {
+    for (const t of JSON.parse(e.data)) if (t.symbol === pair && t.available !== false) applyTick(t);
+  };
+  live.onerror = () => { $("status").textContent = "reconnecting…"; };
+  live.onopen = () => { $("status").textContent = `${pair} · ${tf}`; };
 }
 
 async function start() {
@@ -128,7 +133,7 @@ async function start() {
   $("pair").innerHTML = pairs.map((p) => `<option value="${p.symbol}">${p.name} · ${p.payout}%</option>`).join("");
   if (!pairs.some((p) => p.symbol === pair) && pairs.length) pair = pairs[0].symbol;
   $("pair").value = pair;
-  $("pair").onchange = () => { pair = $("pair").value; load(); };
+  $("pair").onchange = () => { pair = $("pair").value; load(); listen(); };
 
   $("tfs").innerHTML = Object.keys(TF_SECONDS).map((x) => `<button type="button" data-tf="${x}">${x}</button>`).join(" ");
   const mark = () => document.querySelectorAll("[data-tf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tf === tf)));
@@ -136,7 +141,7 @@ async function start() {
   mark();
 
   await load();
-  poll();
+  listen();
 }
 start().catch((e) => { $("status").textContent = "Error: " + e.message; });
 </script>

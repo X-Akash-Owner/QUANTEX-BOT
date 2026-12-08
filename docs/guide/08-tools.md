@@ -1,22 +1,25 @@
 <sub>[🏠 Home](../../README.md) · [📚 Docs](../README.md) · [📘 User Guide](../user-guide.md) · [🤖 Auto Trading](14-auto-trading.md) · [🧩 Studio](../studio.md) · [🔌 API](../../api/README.md) · [💰 Pricing](../pricing.md) · [📝 Changelog](../../CHANGELOG.md)</sub>
 
-# 8 · Tools, News & Payouts
+# 8 · Tools, news & payouts
 
 [⬅ Back to the User Guide](../user-guide.md)
+
+> News Signal, TZ Converter, Live Payouts, AI Filter and Bug Signal.
+
 
 | Tool | Plan |
 |---|---|
 | **NEWS SIGNAL** | Paid plans · FREE: admin allowance per day |
-| **FORMATTER** | All |
 | **TZ CONVERTER** | All |
-| **MARKET FILTERS** | All |
 | **LIVE PAYOUTS** | All |
-| **SWAP C/P** | Coming soon |
-| **BUG SIGNAL** · **AI ASSISTANT** | Coming soon |
+| **AI FILTER** | Paid plans · FREE: admin allowance |
+| **BUG SIGNAL** | Plan dependent |
+
+> FORMATTER, MARKET FILTERS, SWAP C/P and AI ASSISTANT were removed from the bot. The QUANTEX website still has its own AI assistant.
 
 ---
 
-## 8.1 NEWS SIGNAL
+## NEWS SIGNAL
 
 Creates CALL/PUT cards for upcoming **economic-calendar events** (global news) on 29 major pairs, analysed by **QUANTEX AI**.
 
@@ -38,21 +41,7 @@ Each card shows the event, time, currency, impact, the suggested CALL/PUT and th
 
 ---
 
-## 8.2 FORMATTER
-
-Converts a signal list into **any format you like**.
-
-| Step | What you do | Buttons |
-|---|---|---|
-| **1 / 2 — Paste list** | Paste signals in any format, e.g. `M1;EURUSD-OTC;14:26;CALL`, `M1 EURUSD_OTC 14:42 PUT`, `EUR/USD-OTC 15:10 BUY` | **Back** |
-| **2 / 2 — Output format** | Send **one example line** written the way you want, e.g. `❒ USDCOP_otc 1M - 00:12 PUT`. The bot converts the whole list to match | **Paste List Again** · **Back** |
-| **Result** | **🗂 FORMATTED SIGNALS** with your format and count | **Change Format** · **Paste New List** · **Back Home** |
-
-If your example cannot be understood: *"❌ Could not convert that format"* with **Try Again**. Type `/cancel` to stop.
-
----
-
-## 8.3 TZ CONVERTER
+## TZ CONVERTER
 
 Moves all the times in a list to another timezone.
 
@@ -66,37 +55,24 @@ Result: **🕐 Timezone Converted**, showing From, To and the shift (e.g. `+2h`)
 
 ---
 
-## 8.4 MARKET FILTERS
-
-Shows which markets are **stable right now** (good conditions to analyse with your own setup).
-
-| Button | What it does |
-|---|---|
-| **OTC MARKET** | Scans OTC markets. Pairs with payout **below 70% are excluded** |
-| **LIVE MARKET** | Scans real markets |
-| **Back** | Main menu |
-
-Each stable market is listed as: `🟢 EURUSD-OTC 92%` with its **trend** (↑/↓), **RSI** and **Momentum %**.
-Buttons: **Rescan** (scan again), **Switch Market**, **Back**.
-
----
-
-## 8.5 LIVE PAYOUTS
+## LIVE PAYOUTS
 
 Shows the **current payout %** of every OTC and Live market for your broker. Tap **Refresh** for new numbers, **Back** to return.
 
 ---
 
-## 8.6 Coming soon
+## AI FILTER
 
-| Button | What you see now |
-|---|---|
-| **SWAP C/P** | *"🌀 SWAP C/P is coming soon — stay tuned! 🚀"* |
-| **BUG SIGNAL** | *"Coming Soon — This feature is under development."* |
-| **AI ASSISTANT** | *"Coming soon — ask trading questions in plain language…"* |
-
-[⬅ Signal Checkers](07-checkers.md) · [Next: Live Chart ➡](09-live-chart.md)
+Paste any future signal list, select an AI model (OPUS, CLAUDE, CHATGPT, GROK or GEMINI) and QUANTEX AI keeps only the strongest entries, checked on the last 30 days of history and the market's current movement.
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+## BUG SIGNAL
+
+Signals for the markets where the price feed shows unusual moves. Open it from the main menu and follow the buttons.
+
+[⬅ Signal checkers](07-checkers.md) · [Next: Live Chart & indicators ➡](09-live-chart.md)
+
+---
+
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

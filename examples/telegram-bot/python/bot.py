@@ -9,7 +9,7 @@ Commands
   /results                     today's results of the QUANTEX live signals
   /news                        today's high impact news with direction
   /future 18:00 22:00          a future signal list
-  /live on | /live off         post every QUANTEX live signal and its result here
+  /live on | /live off         post your account's signals (your runners) and their results here
 
 Run
   pip install requests
@@ -28,7 +28,7 @@ import requests
 QX_API = os.environ.get("QX_API", "https://api.quantexbot.pro/v1")
 QX_KEY = os.environ["QX_API_KEY"]
 TG_API = os.environ.get("TG_API", "https://api.telegram.org") + "/bot" + os.environ["TG_BOT_TOKEN"]
-BROKER = os.environ.get("QX_BROKER", "quotex")           # quotex, tradowix or binolla
+BROKER = os.environ.get("QX_BROKER", "quotex")           # quotex, tradowix, binolla, olymptrade or pocketoption
 TZ = float(os.environ.get("QX_TZ", "6"))                  # your UTC offset, e.g. 6 for Bangladesh
 SUBSCRIBERS_FILE = "subscribers.json"
 

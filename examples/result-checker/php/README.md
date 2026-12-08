@@ -8,4 +8,6 @@ Endpoint groups: Signal checker. Result: A table with the result of each signal,
 
 Files: [`checker.php`](checker.php), [`signals.txt`](signals.txt)
 
+Needs **Starter** or higher.
+
 Full documentation: [api/README.md](../../../api/README.md)

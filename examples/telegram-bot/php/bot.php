@@ -10,7 +10,7 @@
  *   /results                     today's results of the QUANTEX live signals
  *   /news                        today's high impact news with direction
  *   /future 18:00 22:00          a future signal list
- *   /live on | /live off         post every QUANTEX live signal and its result here
+ *   /live on | /live off         post your account's signals (your runners) and their results here
  *
  * Run (from a terminal, it keeps running)
  *   export QX_API_KEY="qx_live_..."        (Windows: set QX_API_KEY=qx_live_...)
@@ -21,7 +21,7 @@
 $QX_API = getenv('QX_API') ?: 'https://api.quantexbot.pro/v1';
 $QX_KEY = getenv('QX_API_KEY') ?: exit("Set QX_API_KEY first.\n");
 $TG_API = (getenv('TG_API') ?: 'https://api.telegram.org').'/bot'.(getenv('TG_BOT_TOKEN') ?: exit("Set TG_BOT_TOKEN first.\n"));
-$BROKER = getenv('QX_BROKER') ?: 'quotex';          // quotex, tradowix or binolla
+$BROKER = getenv('QX_BROKER') ?: 'quotex';          // quotex, tradowix, binolla, olymptrade or pocketoption
 $TZ = (float) (getenv('QX_TZ') ?: 6);              // your UTC offset, e.g. 6 for Bangladesh
 const SUBSCRIBERS_FILE = __DIR__.'/subscribers.json';
 

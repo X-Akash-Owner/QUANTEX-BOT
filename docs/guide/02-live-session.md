@@ -4,6 +4,9 @@
 
 [⬅ Back to the User Guide](../user-guide.md)
 
+> Set up a Live Session that posts signals and results automatically to your own Telegram channel or group.
+
+
 A **Live Session** scans the markets you choose and posts **signals and results automatically to your own Telegram channel or group** until you stop it. It is the main "signal channel" feature of QUANTEX-BOT.
 
 | | |
@@ -46,7 +49,7 @@ The bot shows your last setup (channel, username, broker, market, number of pair
 
 ### Broker
 
-**🌐 SELECT YOUR BROKER** → tap **QUOTEX**, **TRADOWIX** or **BINOLLA**.
+**🌐 SELECT YOUR BROKER** → tap **QUOTEX**, **TRADOWIX**, **BINOLLA**, **OLYMP TRADE** or **POCKET OPTION**.
 This screen is skipped if you set a Primary Broker with "use in all features" ON.
 
 ---
@@ -83,7 +86,7 @@ If you used a username before:
 
 When typing a new one:
 
-- Send the username, e.g. `@X_Akash_Owner` (the `@` is added automatically if you forget it), **or**
+- Send the username, e.g. `@your_username` (the `@` is added automatically if you forget it), **or**
 - Tap **USE MY PROFILE USERNAME** to use your own Telegram @username. (If your profile has none, the bot asks you to type one.)
 
 ---
@@ -127,31 +130,26 @@ What can happen:
 | **SELECT MANUALLY** | You will pick the pairs yourself in Step 5 |
 | **BACK** | Back to Step 4 |
 
-### Session mode (engine)
+### Strategy
 
-| Button | What it does |
-|---|---|
-| **STRATEGY MODE** | Opens the analyzer list (below) |
-| **SCANNING MODE** | Opens the scanner screen (below) |
-| **BACK** | Back to the market filter |
+First **SELECT STRATEGY TYPE** (**INDICATOR BASED** / **PATTERN BASED**; a bot with only one kind skips it), then tap a strategy. Each line shows its short description and the market it is made for.
 
-**If you chose STRATEGY MODE**, tap an analyzer:
+| Strategy | Kind | Made for | In short |
+|---|---|---|---|
+| **QUANTUM SCAN** | Indicator | Trend following | Dynamic MTF • structure • practical signals |
+| **SMART FOCUS** | Indicator | Trend following + reversal | Smart market analyzer • best quality |
+| **HYBRID ENGINE** | Indicator | Trend following | MTF • structure • trap • score 75+ |
+| **Hybrid Engine V2 Astra** | Indicator | Reversal • ranging | RSI strategy • RSI level flow • auto |
+| **QUANTEX TURBO** | Indicator | Trend following | MACD cross • EMA 50 trend • closed candles |
+| **HYBRID ENGINE V3** | Indicator | All markets (auto) | Best of 12 strategies, chosen per market |
+| **WT POWER** | Indicator | Ranging | AI DNA with 34+ strategies |
+| **WT POWER V2** | Indicator | Reversal + trend following | AI DNA with 34+ strategies |
+| **QUANTEX SUPERIOR** | Indicator | Trend following + reversal | 13 strategies • ADX zones • best score |
+| **3 CANDLE PATTERN** | Pattern | Trend following (momentum) | Pure candlestick pattern • no indicator • 1 step MTG |
 
-| Button | Short description shown |
-|---|---|
-| **QUANTUM SCAN** | DYNAMIC MTF • STRUCTURE • PRACTICAL SIGNALS |
-| **SMART FOCUS** | SMART MARKET ANALYZER • BEST QUALITY |
-| **HYBRID ENGINE** | MTF • STRUCTURE • TRAP • SCORE 75+ |
+The admin can switch any strategy off; switched-off strategies are hidden. **PATTERN BASED** strategies are for premium users (the admin can put them in maintenance).
 
-- A green button marked **• RECOMMENDED** is the analyzer with the best proven results right now.
-- A red button marked **• AVOID** is temporarily not advised.
-- An analyzer switched off by the admin is hidden or shows *"This strategy is currently disabled by admin."*
-
-How each analyzer works is explained in [Chapter 5](05-strategies.md).
-
-**If you chose SCANNING MODE**, you see **📡 SCANNING MODE**: *"Each eligible market is tracked live."* Tap **SELECT SCANNING MODE** to confirm, or **BACK**.
-
-> If the admin has turned a whole mode off you see *"Strategy Mode is disabled by admin."* or *"Scanning Mode is disabled by admin."*
+How each analyzer works is explained in [Strategies](05-strategies.md).
 
 ---
 
@@ -177,10 +175,7 @@ A grid of markets with their payout is shown, several pages long.
 
 ## Step 6 / 8 — TIMEFRAME
 
-| Mode | Buttons |
-|---|---|
-| Strategy Mode | **M1 · M2 · M3 · M5 · M10 · M15** |
-| Scanning Mode | **M1 · M2 · M3 · M5** (Scanning Mode supports only these) |
+Buttons: **M1 · M2 · M3 · M5**.
 
 M1 is the default. The timeframe is used for analysis, entry, expiry, results and charts.
 
@@ -252,12 +247,12 @@ After stopping you get **START LIVE SESSION** and **BACK HOME**.
 ## Tips
 
 - Use **AVOID UNDER 80%** to automatically trade only high-payout markets.
-- Choose the analyzer marked **RECOMMENDED** if you are unsure.
+- Not sure? Read [Strategies](05-strategies.md) and pick the one made for today's market (trend or ranging).
 - If signals stop, check: daily allowance (MY PROFILE), the bot is still channel admin (Normal mode), your Telegram login is still valid (Premium mode; you get **🔒 Telegram Session Expired** with **Login Again** if it expired, and the session continues in Normal mode).
 - Only signals actually delivered count toward your daily allowance.
 
-[⬅ Main Menu](01-main-menu.md) · [Next: Schedule Session ➡](03-schedule-session.md)
+[⬅ Main menu](01-main-menu.md) · [Next: Schedule Session ➡](03-schedule-session.md)
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

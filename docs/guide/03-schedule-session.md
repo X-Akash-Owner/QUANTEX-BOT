@@ -4,6 +4,9 @@
 
 [⬅ Back to the User Guide](../user-guide.md)
 
+> Start and stop a Live Session automatically at set times on the days you choose.
+
+
 A **Schedule** starts a [Live Session](02-live-session.md) **automatically** at a start time and stops it at an end time, on the days you choose. You do not need to be online.
 
 | | |
@@ -54,8 +57,8 @@ Shows name, start, end, days, channel, market, strategy, pairs and partial inter
 
 | Button | What it does |
 |---|---|
-| **CONFIGURE CHANNEL & PAIRS** (or **EDIT SETTINGS**) | Runs the Live Session setup: channel, username, emoji mode, market, market filter, mode, pairs, timeframe, chart and partial (exactly as in [Chapter 2](02-live-session.md)). After the partial step you return to this confirm screen |
-| **CHANGE STRATEGY** | **🧠 SELECT SCHEDULE STRATEGY**: pick **QUANTUM SCAN**, **SMART FOCUS**, **HYBRID ENGINE** or **SCANNING MODE** (✓ marks the current one) |
+| **CONFIGURE CHANNEL & PAIRS** (or **EDIT SETTINGS**) | Runs the Live Session setup: channel, username, emoji mode, market, market filter, mode, pairs, timeframe, chart and partial (exactly as in [Live Session](02-live-session.md)). After the partial step you return to this confirm screen |
+| **CHANGE STRATEGY** | **🧠 SELECT SCHEDULE STRATEGY**: pick the strategy type and one of the strategies (✓ marks the current one) |
 | **SAVE SCHEDULE** | Saves it. You get **VIEW ALL SCHEDULES**, **NEW SCHEDULE** and **HOME** |
 | **BACK** | Back to Step 4 |
 
@@ -89,4 +92,4 @@ Tap a schedule in the list to see **🗓️ SCHEDULE DETAIL**: name, status, sta
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

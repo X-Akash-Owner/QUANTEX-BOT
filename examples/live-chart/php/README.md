@@ -8,4 +8,6 @@ Endpoint groups: Brokers & pairs, Candles (OHLC), Live ticks. Result: A live cha
 
 Files: [`index.html`](index.html), [`api.php`](api.php)
 
+Needs **Full Market Data API** or **Business** (live ticks).
+
 Full documentation: [api/README.md](../../../api/README.md)

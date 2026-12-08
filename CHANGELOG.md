@@ -6,6 +6,52 @@ All notable QUANTEX releases, newest first. Dates are in 2026 (UTC+6).
 
 ---
 
+## v6.0 — 8 December
+
+### 🌍 Brokers
+- **OLYMP TRADE** (19 November) and **POCKET OPTION** (1 December): market data, signals, Live Chart, the API and auto trading. Five brokers in total.
+
+### 📡 Telegram bot
+- **Auto Signal → ONE MARKET SIGNAL**: open markets with 80%+ payout, primary trend first, then **EMA 7 / 21 / 50** signals with the trend, the next one right after each result, **CHANGE PAIR** under every result. The scanner mode is now **REGULAR SIGNAL SYSTEM**.
+- **Auto Signal settings**: martingale **1, 2 or 3 steps**, entry timing, SAVE / SKIP, **QUICK START**, START / STOP ANALYSIS.
+- **Strategy type step**: INDICATOR BASED / PATTERN BASED; every strategy shows the market it is made for.
+- New strategies: **QUANTEX SUPERIOR**, **WT POWER V2**, **3 CANDLE PATTERN**.
+- **Future Signals**: **OLD SYSTEM** (machine learning: XGBoost, LightGBM, CatBoost) or **NEW SYSTEM** (AI models, then **AI FILTER**); USE AI FILTER now answers in a new message and keeps your list.
+- **Live Session**: several sessions / channels at once (1 / 2 / 3 / 5 by package).
+- **News Signal**: own news database with AI analysis.
+- **Required channels**: @bdtraderpro and @quantexbot1 (premium users exempt).
+- **HOW IT WORKS** button, **Get Premium Access**, normal font in messages.
+- **Package upgrade**: pay the price minus your unused paid days.
+- **VIP Membership** via the separate QUANTEX VIP BOT.
+- Removed: Strategy Intelligence, premium lock, QUANTEX THEORY, the 7-day check, the auto trading Mini App.
+
+### 🤖 Auto Trading
+- Auto Trading is **app only**: QUANTEX Android app (now **1.1.18**) and **QUANTEX BOT for Windows** (**1.1.12**, Telegram sign-in). The broker sign-in stays on your device.
+- **SMART MONEY MANAGEMENT** target split, **Last Candle Flow**, custom money management, recovery mode, payout re-check per order.
+- Free users get 5 auto trading signals every day.
+
+### 🧩 Q-BOT STUDIO
+- Share / transfer a bot (ELITE), up to 5 strategy buttons, per-bot user limits, hosting fee for custom access.
+- Message templates 03–06 and chart templates 01–10, access editor and **Silent Mode**.
+
+### 🌐 Website
+- **Indicator Marketplace** with Seller Mode, wallet and withdrawals.
+- **Pine Script** on the Live Chart and **Pine Script → Telegram**; Live Chart loads the whole archive when you scroll back.
+- Website / app Live Signal strategies EMA RIDE, ST BREAK, PSAR 200 and QUANTEX SUPERIOR.
+- Binance off-chain transfer payments; Website Signal package.
+
+### 🔌 Developer API
+- **ONE live tick WebSocket** `wss://live.quantexbot.pro/v1/ticks?api_key=…` — the old SSE tick stream and ticket socket answer 410 from 14 December 2026.
+- API signals are made **per account** (`POST /v1/signals`, runners, webhooks, signal stream).
+- Daily and monthly limits on every plan; a tick connection counts as one request.
+- **3-day free trial** of the Full Market Data API.
+- **MCP server** at `api.quantexbot.pro/mcp` (OAuth 2.1, the token is your API key).
+
+### ⚙️ Platform
+- Production moved to a Linux VPS; collectors store candles in SQLite; faster bot and API under load; automatic candle repair.
+
+---
+
 ## v5.4 — 28 October
 
 ### 🤖 Auto Trading
@@ -99,3 +145,8 @@ All notable QUANTEX releases, newest first. Dates are in 2026 (UTC+6).
 - **v1.x**: the core signal engine.
 
 Full detail: [Roadmap → Version history](docs/roadmap.md#-version-history).
+
+
+---
+
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

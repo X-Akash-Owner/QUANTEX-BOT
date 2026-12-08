@@ -9,7 +9,7 @@
  *   /results                     today's results of the QUANTEX live signals
  *   /news                        today's high impact news with direction
  *   /future 18:00 22:00          a future signal list
- *   /live on | /live off         post every QUANTEX live signal and its result here
+ *   /live on | /live off         post your account's signals (your runners) and their results here
  *
  * Run
  *   export QX_API_KEY="qx_live_..."        (Windows: set QX_API_KEY=qx_live_...)
@@ -21,7 +21,7 @@ const fs = require("fs");
 const QX_API = process.env.QX_API || "https://api.quantexbot.pro/v1";
 const QX_KEY = process.env.QX_API_KEY;
 const TG_API = (process.env.TG_API || "https://api.telegram.org") + "/bot" + process.env.TG_BOT_TOKEN;
-const BROKER = process.env.QX_BROKER || "quotex"; // quotex, tradowix or binolla
+const BROKER = process.env.QX_BROKER || "quotex"; // quotex, tradowix, binolla, olymptrade or pocketoption
 const TZ = Number(process.env.QX_TZ || 6);         // your UTC offset, e.g. 6 for Bangladesh
 const SUBSCRIBERS_FILE = "subscribers.json";
 if (!QX_KEY || !process.env.TG_BOT_TOKEN) throw new Error("Set QX_API_KEY and TG_BOT_TOKEN first.");

@@ -1,8 +1,11 @@
 <sub>[🏠 Home](../../README.md) · [📚 Docs](../README.md) · [📘 User Guide](../user-guide.md) · [🤖 Auto Trading](14-auto-trading.md) · [🧩 Studio](../studio.md) · [🔌 API](../../api/README.md) · [💰 Pricing](../pricing.md) · [📝 Changelog](../../CHANGELOG.md)</sub>
 
-# 12 · Free Bots
+# 12 · Free bots
 
 [⬅ Back to the User Guide](../user-guide.md)
+
+> The 10 free bots for every QUANTEX user: which are unlocked and how to open them.
+
 
 **FREE BOTS** is a collection of **10 bots that are 100% free for every QUANTEX user**, released step by step. No plan is needed.
 
@@ -68,8 +71,8 @@ Button: **OPEN AX PERSONAL AI**
 
 > The free bots are separate apps. Their results are not counted in your QUANTEX daily allowance. Accuracy figures on their pages are the developers' targets, not guarantees.
 
-[⬅ Account & Extras](11-account.md) · [Next: Q-BOT STUDIO ➡](13-qbot-studio.md)
+[⬅ Account, payments & extras](11-account.md) · [Next: Q-BOT STUDIO ➡](13-qbot-studio.md)
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

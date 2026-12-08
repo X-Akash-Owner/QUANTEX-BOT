@@ -1,238 +1,169 @@
 <sub>[🏠 Home](../../README.md) · [📚 Docs](../README.md) · [📘 User Guide](../user-guide.md) · [🤖 Auto Trading](14-auto-trading.md) · [🧩 Studio](../studio.md) · [🔌 API](../../api/README.md) · [💰 Pricing](../pricing.md) · [📝 Changelog](../../CHANGELOG.md)</sub>
 
-# 14 · Auto Trading
+# 14 · Auto Trading (Android app)
 
 [⬅ Back to the User Guide](../user-guide.md)
 
-**Auto Trading** turns QUANTEX into an **automated trading bot**. You connect your own broker account inside the Telegram bot, and every signal you choose is placed for you at the exact entry time. Each trade follows your amount, your money-management plan, your stop loss and your take profit. There are no emotions, just your plan.
+> Auto Trading in the QUANTEX Android app: how it works, the five brokers, every setting, SMART MONEY MANAGEMENT and Last Candle Flow.
+
+
+**Auto Trading** places trades on **your own broker account** automatically — from the QUANTEX signals, from your own signal list, or with the **Last Candle Flow** money management — with your trade amount, stop loss and take profit. It works in the **QUANTEX Android app** and in **QUANTEX BOT for Windows**.
 
 | | |
 |---|---|
-| **Where** | Telegram bot → **AUTO TRADING** (next to Q-BOT STUDIO), a Mini App that opens inside Telegram |
-| **Packages** | **PLUS** and **INFINITY** |
-| **Brokers** | **QUOTEX**, **TRADOWIX**, **BINOLLA** |
-| **Accounts** | Demo or Real; you can switch at any time |
-| **Signals traded** | Signal Config (the bot finds them), Live Signal / Auto Signal, Live Session and your own future signal lists |
+| **Where** | The **QUANTEX Android app** (the round button in the middle of the bottom bar) and **[QUANTEX BOT for Windows](https://quantexbot.pro/apps)**. Auto trading is not in the Telegram bot. |
+| **Who** | **Everyone.** Free: **5 auto trades a day** on any strategy. **PLUS** / **INFINITY** bot packages or the website **Signal package**: unlimited, with signal lists (future signals). |
+| **Brokers** | QUOTEX, TRADOWIX, BINOLLA, OLYMP TRADE and POCKET OPTION (demo or real account) |
+| **App** | **[Download the QUANTEX app](https://quantexbot.pro/app/download)** (Android, version 1.1.12 or newer) |
 
-> [!WARNING]
-> Trading involves risk. Auto Trading follows your settings exactly; it does not guarantee profit. Start on a **demo account**.
+## How to start
 
-**Contents:**
-- [14.1 Why auto trading?](#141-why-auto-trading)
-- [14.2 Connect your broker](#142-connect-your-broker)
-- [14.3 The screens](#143-the-screens)
-- [14.4 Signal Config & QX Auto TF](#144-signal-config--qx-auto-tf)
-- [14.5 Money-management plans](#145-money-management-plans)
-- [14.6 Settings](#146-settings)
-- [14.7 How a trade is placed](#147-how-a-trade-is-placed)
-- [14.8 When a run ends](#148-when-a-run-ends)
-- [14.9 FAQ](#149-faq)
+1. Download and install the QUANTEX app.
+2. Sign in with your QUANTEX account. To use your bot package, connect Telegram (**Menu → Telegram**).
+3. Tap the round **Auto Trading** button, choose your broker and sign in on the broker's own sign-in page (shown inside the app).
+4. Choose demo or real, your trade amount, stop loss and take profit, then tap **Start trading**.
 
----
+## How it works
 
-## 14.1 Why auto trading?
+- **QUANTEX decides, your phone trades.** The QUANTEX server makes the decisions (which signal, which market, which amount, when to stop). About 25 seconds before each entry it sends the order to your phone, and your phone places it on your broker account at the exact second, from your own internet connection.
+- **Every result comes back.** Your phone reports each order and its result; the dashboard, the log, the money management sheet and the history update at once.
+- **Signals follow your broker.** The signals made for auto trading are always for the broker you signed in to — not the broker chosen in the Telegram bot. While auto trading runs, the app's **Live Signal** switches to that broker by itself.
+- **Your own entry setting.** The signals use the **Entry candle** of the app's Signal settings, not the entry setting of the Telegram bot.
 
-Most losses come from the trader, not from the signal. Common mistakes are chasing a loss, doubling the amount out of fear, stopping too late, and dropping the plan after two wins.
+## Brokers
 
-- **No emotions.** Every signal is taken the same way, exactly as you set it.
-- **Limits that hold.** When your **stop loss** or **take profit** is reached, auto trading stops by itself and you get a message, even when you are away.
-- **Money management on autopilot.** A fixed amount, martingale, or a complete plan (Normal, Masaniello, Smart MM) is followed to the cent on every trade.
-- **You only watch.** Follow every trade live in the dashboard, the log and the history.
+| Broker | Notes |
+|---|---|
+| **QUOTEX** | Fixed-time orders on the candle; orders for a candle are taken until 30 s before its close. |
+| **TRADOWIX** | One-minute orders opened at the candle open close at the candle close. |
+| **BINOLLA** | Orders from the open of the candle; late broker confirmations are still recognised. |
+| **OLYMP TRADE** | Every market has its own shortest trade. OTC and composite indices (ASIA_X, OIL_X…) take 5 s or more, so orders close with the candle. Markets such as WTI or metals need **60 s or more**: an order placed after the candle opened then runs 60 s and closes a moment after the candle. Markets that need an hour or more (e.g. FTSE 100) are never used for signals. |
+| **POCKET OPTION** | Trades are **timers**: a trade runs its time from the second it opens (there is no "until 30 s before the close"). Every order goes **straight at the candle's open** and closes with that candle — so with Pocket Option there is **no safety margin, account safety or MTG safety** (the app hides them). App 1.1.18 or newer. |
 
----
+## Why your account is safe
 
-## 14.2 Connect your broker
+- **QUANTEX never gets your broker password.** You sign in on your broker's own page. Your password goes only to your broker; QUANTEX does not receive it and does not store it.
+- **Your broker sign-in stays on your phone.** It is never kept on our servers, so nobody else can trade with your account.
+- **You are always in control.** You choose demo or real, you start and stop trading, and you set your own limits. Stop loss and take profit end trading by themselves.
+- **Sign out at any time.** Signing out of the broker, or of the app, removes the broker sign-in from your phone at once.
+- **A protected app.** What the app keeps on your phone is encrypted, it talks to QUANTEX only over secure connections, and you can lock it with your fingerprint or screen lock (**Menu → Security**).
+- **Only the official app.** Download QUANTEX only from **quantexbot.pro**. QUANTEX will never ask for your broker password — not in Telegram, not by email, not in support.
 
-1. Tap **AUTO TRADING** in the bot. The first screen is **Choose your broker**: QUOTEX, TRADOWIX or BINOLLA.
-2. Tap your broker and sign in with **your broker email and password**. Your phone remembers the email you used last for each broker, so next time you only type the password.
-3. **QUOTEX** may email you a **PIN code** on a new device. Type it in the PIN screen; **Resend code** asks for a new one.
+## While it runs
 
-**Security**
+- Every order is placed at its entry time. The phone keeps trading in the background, even with the screen locked — keep it switched on and online, allow notifications and turn off battery limits for the app.
+- The **Running trades** card on the dashboard shows each open order live: winning or losing, the amount and the time left.
+- Trading stops by itself at your stop loss, take profit or daily limit.
+- The dashboard, the log and the history show every trade with its result.
 
-- Your **password is never stored**. It is used once to sign in; only the broker's session is kept, **encrypted**.
-- One broker account can be used by one QUANTEX user at a time.
-- If the sign-in fails, you see the real reason: wrong password, unknown email, a 2FA / PIN request, a captcha or a network problem.
-- **TRADOWIX**: the account's email must be verified and two-factor sign-in must be off.
-- **Change broker** on the sign-in screen takes you back to the broker list.
+## Settings explained
 
-**Always connected.** If the network drops, Auto Trading reconnects by itself in the background, and the dashboard shows *Reconnecting…*. Your settings and running state are kept, and **Stop trading** still works. You are asked to sign in again only if the broker really ended your session.
-
----
-
-## 14.3 The screens
-
-The bottom bar has five tabs: **Dashboard · Signals · MM · Log · Settings**. The **☰** menu (top right) holds your account, **History**, **Reset dashboard**, notifications, appearance and **Sign out**.
+The app keeps its own texts short. This is what every Auto Trading setting does.
 
 ### Dashboard
 
-| Part | What it shows |
-|---|---|
-| **Balance** | Your Demo or Real balance and the **Demo / Real** switch (Real asks you to confirm) |
-| **Start trading / Stop trading** | Starts or stops auto trading at once |
-| **Session** | Signals, wins, losses, profit and win rate. The counters keep running until you **sign out** or tap **Reset dashboard**. Closing the Mini App, a new START or a new day does not reset them |
-| **Stop loss / Take profit** | How close the result is to your limits |
-| **Next signals** | The next queued trades with entry time and countdown, or an animated *Scanning market* while Signal Config looks for a signal |
-| **Finish card** | Shown when a run ends; see [14.8](#148-when-a-run-ends) |
+- **Start / Stop** starts or stops auto trading. **Demo / Real** chooses the account it trades on.
+- The chips under the button show your **amount**, **MTG** and **auto signals** at a glance. Tap one to change it.
 
-### Signals
+### Signals → Signal settings
 
-- **Signal Config** (first card): see [14.4](#144-signal-config--qx-auto-tf).
-- **Your own list**: paste a future signal list or import a `.txt` file. Lines can be in almost any format, for example `M1 EURUSD-OTC 14:05 CALL` or `14:05 EURUSD (OTC) PUT M5`. Choose the **time zone** of the list and the **market**:
+- **Auto signals**: while auto trading runs, signals start by themselves and are traded.
+- **Signals from**: the **bot strategies**, or the app's **Live Signal**. Live Signal picks the best market for each trade and uses your Live Signal limit.
+- **Strategy**: the analyzer that makes the signals. **QX Auto TF** picks each trade's timeframe (M1–M5) itself.
+- **Market**: All, OTC only, Live markets only, or **80%+** (only markets paying 80 % or more).
+- **Timeframe**: the candle size of the signals (M1, M2, M3, M5).
+- **Entry candle**: **Normal** trades the next candle. **+1** or **+2 candles** trades one or two candles later.
 
-| Market | Meaning |
-|---|---|
-| **Auto** | OTC / Live as written in the list |
-| **OTC** / **Live** | Every pair of the list is traded on that market |
-| **Blackout** | At the entry, trade **against** the colour of the previous candle (green → PUT, red → CALL) |
-| **Whiteout** | At the entry, trade **with** the colour of the previous candle |
+### Signals → Signal list
 
-**Clear** removes the list. The queue below shows every armed trade.
+Paste your own signals, one per line, for example `M1 EURUSD-OTC 14:05 CALL`. Choose the **market** and the **time zone** your list is written in, then tap **Load signals**.
 
-### MM (money management)
+### Settings → Trade
 
-The three plans are described in [14.5](#145-money-management-plans). Only one plan runs at a time. When it finishes, the tab shows the **COMPLETED / ENDED** card with the plan's history and a **Create new plan** button.
+- **Amount type / Trade amount**: a fixed USD amount, or a percentage of your balance.
+- **Martingale (MTG)**: after a lost trade, one more order on the next candle. **MTG steps** is how many MTG orders a signal may take; **MTG amount** multiplies the last amount (×2.2 = 2.2 times). When Martingale is **off**, no MTG order is placed at all.
+- **Recovery mode**: after a lost signal (with its MTG), the next signal does not start from the first amount. It goes on with the next amount (the last amount × the MTG multiplier), and so does every order after it, until a signal wins. Then it starts from the first amount again. The amounts grow fast: with ×2, six lost orders in a row need 63 times the first amount. If the next amount is more than your balance, it starts again from the first amount.
+- **Stop loss / Take profit**: trading stops by itself when the session's loss or profit reaches this amount. Leave empty to turn it off.
 
-### Log
+When a money management plan runs (**Money** tab), the amount, MTG, Recovery mode, stop loss and take profit come from the plan and cannot be changed here.
 
-A terminal-style live log of everything Auto Trading does. It shows orders and results with the **broker order ID**, plus skipped trades and the reason: payout too low, safety margin not reached, account safety, limit reached, and so on.
+### Settings → Entry protection
 
-### History (☰ menu)
+- **Account safety**: not every trade goes on the exact second. Some go at the candle open, others wait for a better price than the open. A trade whose better price does not come is skipped.
+- **Safety margin**: a PUT waits for the price to go above the candle's open, a CALL for it to go below, within the first seconds of the candle — a better entry. If it does not come, the trade is skipped.
+- **Safety on MTG**: the same wait for MTG orders. Off: the MTG order goes right as the next candle opens.
+- **Pocket Option**: these three settings do not exist there — every order goes straight at the candle's open, MTG orders too.
 
-Every trade with date and time, pair, direction, **amount**, **payout**, martingale step, result, profit and **order ID**. The totals show trades, wins, losses, profit and win rate.
+### Settings → Filters & sources
 
----
+- **Payout filter**: only markets paying at least the minimum payout you choose are traded.
+- **Live Signal / Live Session / Signal list**: which signal sources are traded. Only signals for your broker are traded, on the timeframe they were sent with.
 
-## 14.4 Signal Config & QX Auto TF
+### Settings → Limits
 
-Many users do not know that signals must be running before anything can be traded. **Signal Config** solves this: turn it on and the bot runs **Auto Signal for you** while auto trading is running.
+- **Max trades at once** and **Signals per day**: leave empty for no limit.
+- **Skip after a loss**: after a lost trade (with its MTG), the next signals are only watched. When a watched signal wins, the one after it is traded again — no back-to-back losses.
 
-| Option | Choices |
-|---|---|
-| **Strategy** | Any analyzer the admin has enabled ([Strategies](05-strategies.md)) or **QX Auto TF** |
-| **Timeframe** | M1 · M2 · M3 · M5 · M10 · M15 |
-| **Market** | All · OTC · Live · avoid markets under 80 % payout |
-| **Entry** | When the trade enters after the signal |
+## Money management (Money tab)
 
-- Each signal uses your package's **Live Signal allowance**; the card shows *x / y left*.
-- When you change the config while trading, the signal loop restarts with the new settings.
-- When auto trading stops (STOP, a limit, the end of a plan or sign out), the signal loop stops too.
+Both plans are **off** until you turn on their switch; only one plan runs at a time. Turn a plan off with **Stop** — the trade amount and MTG come from Settings again.
 
-### QX Auto TF (auto trading only)
+### SMART MONEY MANAGEMENT BY QUANTEX
 
-A strategy that picks **the market and the timeframe for you**:
+You choose the **total trades**, the **wins needed** and the **rounds**. The **profit target is set by itself: 1.5 % of your balance for every win needed** — for example $100, 4 wins in 10 trades → target **$6**. More wins needed means a bigger target; more trades gives more room for losses.
 
-1. Once a minute it checks the **10 best-paying open markets** (payout 80 %+, using your OTC / Live filter) on **M1, M2, M3, M4 and M5**.
-2. For each market it keeps the timeframe with the strongest setup.
-3. It trades the best market (score 70+) on its own timeframe, at the next candle of that timeframe. It does not trade a market it traded a moment ago.
-4. It runs **one trade at a time**, including martingale steps, so trades never pile up.
+- **Every trade** = the target still to make ÷ the wins still needed ÷ the payout. With $100, 4 wins and an 85 % payout each trade is about **$1.77**; after a win the amount stays the same.
+- **After a loss** the next trade wins back **everything lost since the last win** plus its own share of the target: $1.77 lost → the next trade is about $3.85.
+- After each win the rest of the target is shared again over the wins still needed.
+- The plan **stops by itself** at the profit target, when the wins can no longer come in the trades left, or when the next amount would be more than the money left.
+- **MTG** in the plan: one MTG order after a loss, worked out the same way and counted as a trade.
 
-For QX Auto TF the Timeframe and Entry options are hidden, because it chooses them itself. It sends no Telegram signal messages, only trades.
+Example ($100, 4 wins in 10 trades, target $6, payout 85 %): four wins in a row → +$6. Four losses in a row ($1.77, $3.85, $8.38, $18.24) and then a win ($39.70) → back to +$1.50, and three more wins reach the target. Many losses in a row make the amounts grow fast — that is the risk of every recovery plan.
 
----
+### Last Candle Flow
 
-## 14.5 Money-management plans
+Auto trading **without signals and without a strategy**. Turning it on shows a strong risk warning first: without a stop loss it can use your whole balance.
 
-Each plan card has its own switches for **safety margin** and (where allowed) **martingale**. Turning on safety always asks you to confirm first. You cannot start a second plan until the running one is stopped or finished.
+- **You set:** the **trade amount** (USD, e.g. 1.5, or a % of your balance), a **profit target** (empty = no target, it goes on) and a **stop loss** (empty = your whole balance).
+- **Start market:** pick a market, or leave **Auto · best payout**. Your market is used while it pays **85 % or more**.
+- **Markets to use:** tick **Currency**, **Stocks**, **Crypto** and/or **Commodities**. Only the ticked kinds are used; with all ticked, the best payout of all markets. Stocks include indices; gold, silver, oil and gas are commodities.
+- **Direction:** every order goes the way the **last closed candle** went — green → UP, red → DOWN.
+- **After a loss:** the next order goes **at once** on the next candle, the other way (the candle closed against the trade), with an amount that wins back **every loss since the last win plus one normal profit**: $1.50 lost → the next order is about $3.27 at 85 %. An order whose decision came a few seconds late still goes, to the close of that candle.
+- **After a win:** the next order goes with the colour of the candle that just closed, but only at a good price: the price must move against that direction from the candle's open by part of the last candle's **body** (wicks do not count), while **35 seconds or more** of the candle are left. If that price does not come, the candle is skipped and the next one is used.
+- **Market changes:** never while losses are being won back. After a win, a market that pays under 85 % (or closes) is changed for the best payout of the ticked kinds, after a one-minute gap.
+- **While it runs** the **Signals** and **Settings** tabs are paused: no bot signal, Live Signal or signal list is traded. **Stop** brings everything back.
+- It stops by itself at the profit target, at the stop loss, or when the next recovery amount no longer fits the stop loss or your balance.
 
-### 🟢 Normal plan
+## Signal lists (future signals)
 
-A simple, fixed plan for steady small profits.
+- **Sign in to your broker first**, then paste the list and load it — **before Start**. While auto trading runs, a list cannot be loaded.
+- Only the **markets your broker has** are kept; the others are left out and named. Lines already past are left out too.
+- The loaded signals appear **on the Auto trading dashboard by time**, each with a **countdown** to its trade. Press **Start**: they are traded **one after another** and turn **green** (profit) or **red** (loss).
+- **A list runs alone:** while it is loaded, automatic signals of any strategy are off and cannot be turned on.
+- **Stop clears the list.** Load it again (or another one) before the next Start; after Stop the automatic signals can be used again.
 
-| | |
-|---|---|
-| **Capital** | **$100**, split into **5 cycles of $20** (your balance must be at least $100) |
-| **Each cycle** | 15 trades with 7 wins needed (default, about **+$5 per cycle**), or 10 trades with 5 wins |
-| **Amounts** | Calculated for every trade from the live payout (Masaniello method); the more wins you already have, the lower the risk |
-| **Martingale** | None |
-| **A cycle ends** | **Won** when its wins are in; **lost** when the needed wins can no longer come, or the cycle's cash falls under $1 |
-| **The plan ends** | After the 5th cycle, as **target reached** (total profit) or **stop loss** (total loss) |
+## Free and paid
 
-The **Cycle Dashboard** shows:
-- the plan total;
-- completed cycles (x / 5) with a progress bar;
-- started, remaining and next trade;
-- the current cycle's W / L table;
-- a collapsible history of every finished cycle.
+| | Free | PLUS · INFINITY · Signal package |
+|---|---|---|
+| Auto trades | **5 a day** (any strategy) | Unlimited |
+| Signal lists (future signals) | — | Yes |
+| Money management, stop loss, take profit | Yes | Yes |
 
-### 📊 Masaniello sheet
+After the 5th free trade, auto trading stops by itself and tells you. The free trades come back at **00:00 (UTC+6)**.
 
-An exact stake table, as in a Masaniello Excel sheet.
+## Time zones
 
-| Input | Meaning |
-|---|---|
-| **Capital** | The money the sheet may use (up to your balance) |
-| **Trades (events)** | How many trades the sheet has |
-| **Expected wins** | How many of them must win |
-| **Odds (quota)** | 1.5 – 2.0; stakes use this fixed value, not the market's payout |
+- **The bot's signals** carry the exact moment of the entry, not only a clock time. Your phone or computer can be set to any time zone: the order still goes at the right second. The times in the app are shown in your own device's time zone.
+- **The broker's clock** is learnt from its live prices, so a device clock a few seconds or minutes wrong does not move your entries.
+- **Changing the time zone in the Telegram bot** only changes how times are written in its messages. Auto trading does not use those written times, so it keeps working the same.
+- **A signal list** is plain text, so it needs its time zone: pick the zone the list was written in (**Time zone of the list**). In QUANTEX BOT for Windows it starts at your bot's **Future Signal** time zone; if you wrote or copied the list from somewhere else, choose that zone.
 
-- The running sheet shows # / Result / Stake / Return / Cash for every row, plus the next stake.
-- The plan reaches its **target** when the wins are in.
-- It **stops** when the remaining trades can no longer bring the wins.
-- With **martingale** on, every martingale order counts as the next trade of the sheet (one row is shown).
-- If the capital is too small for the broker's minimum of $1 per trade, the sheet tells you the minimum and refuses to start.
 
-### 🧠 Smart Money Management
+Trading carries high risk. Signals are analysis, not a guarantee, and every recovery plan can lose a large part of the balance in a long losing run — only trade with money you can afford to lose. Try every setting on a **demo** account first.
 
-The Masaniello sheet **without martingale**: one order per signal, an exact stake per row, and an optional **safety margin**. This is the calmest of the three plans.
+[⬅ Q-BOT STUDIO](13-qbot-studio.md) · [Next: QUANTEX BOT for Windows ➡](15-windows-app.md)
 
 ---
 
-## 14.6 Settings
-
-| Setting | What it does |
-|---|---|
-| **Account safety** | About half of the orders wait (up to 32 seconds) for a **better price than the candle open**; the rest enter at the open as usual. If no better price comes, the trade is skipped and logged. Default off; turning it on asks to confirm |
-| **Trade amount** | A fixed amount in USD or a **%** of your balance |
-| **Martingale (MTG)** | On/off, **steps** (0–10) and the **multiplier** for every step. A step goes right as the next candle opens |
-| **Stop loss / Take profit** | Auto trading stops by itself when the result reaches −SL or +TP, and you get a message |
-| **Safety margin** | Enter at a better price: a PUT waits until the price is **above** the candle's open, a CALL until it is **below**, within the first 32 seconds; otherwise the trade is skipped |
-| **Safety on MTG** | Use the safety margin for martingale steps too (when off, the step goes at the open) |
-| **Payout filter** | Trade only markets paying at least the % you choose (quick buttons 70–90 %) |
-| **Signal sources** | **Live Signal**, **Live Session** and **Signal list**, each on or off. Only signals of the broker you are signed in to are traded, on their own timeframe |
-| **Max trades at once** | How many signals may trade at the same time (empty means no limit). A martingale chain counts as one |
-| **Signals per day** | Daily limit; auto trading continues the next day at 00:00 (UTC+6) |
-| **Skip after a loss** | After a lost signal the bot only **watches** the next signals (no order) until one of them would have won; then it trades again |
-| **Trade notifications** | A message in the bot for every result (stop loss, take profit and plan messages are always sent) |
-| **Appearance** | Auto (follows Telegram), Dark or Light |
-
----
-
-## 14.7 How a trade is placed
-
-1. A signal arrives from Signal Config, Live Signal, Live Session or your list, and is queued with its entry time.
-2. A few seconds before the entry, the market is prepared. The order is sent so that it reaches the broker **as the candle opens**; the broker's clock and your connection's delay are measured and taken into account.
-3. **Martingale** is decided from the live price a moment before the candle closes, so the next step reaches the broker exactly at the next open. If the broker's result comes late, a step can still go while the candle is young, but **only at the open price or a better one**; otherwise it is skipped.
-4. A signal counts **once**: a WIN if any of its orders won, and a LOSS only when its last order lost.
-5. Results update the dashboard, the log and the history. Your limits and plan are checked after every signal.
-
----
-
-## 14.8 When a run ends
-
-When **take profit**, **stop loss** or the **end of a plan** stops auto trading:
-
-- The **Dashboard** shows a finish card: 🏆 *Congratulations* with confetti for a profit, or a 🛡 stop-loss card. It lists the **start balance, profit, balance now** and the trades, and stays until you tap **OK** or start again.
-- A finished plan switches itself off. The **MM** tab shows **COMPLETED** or **ENDED** with the plan's full trade history and a **Create new plan** button.
-- The bot sends you the same summary in Telegram.
-
----
-
-## 14.9 FAQ
-
-**Is my password safe?** It is never stored. Only an encrypted broker session is kept, and you can **Sign out** at any time, which deletes the session.
-
-**Does Auto Trading keep running when I close Telegram?** Yes. It runs on the QUANTEX server, not on your phone.
-
-**Nothing is being traded. Why?** Check that a signal source is on. The easiest way is **Signal Config**. Then open the **Log**: every skipped trade has its reason, such as market closed, payout under your filter, safety margin not reached, max trades at once, daily limit, stop loss / take profit reached, or not connected.
-
-**Why is my plan's first trade only $1?** The plan's capital is too small. Raise the capital, or choose fewer trades or fewer wins; the plan card shows the minimum.
-
-**Can I use Auto Trading on Real?** Yes. Switch to **Real** on the dashboard (you confirm once). Test your settings on **Demo** first.
-
----
-
-[⬅ Q-BOT STUDIO](13-qbot-studio.md) · [User Guide](../user-guide.md)
-
----
-
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

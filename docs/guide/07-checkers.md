@@ -1,8 +1,11 @@
 <sub>[🏠 Home](../../README.md) · [📚 Docs](../README.md) · [📘 User Guide](../user-guide.md) · [🤖 Auto Trading](14-auto-trading.md) · [🧩 Studio](../studio.md) · [🔌 API](../../api/README.md) · [💰 Pricing](../pricing.md) · [📝 Changelog](../../CHANGELOG.md)</sub>
 
-# 7 · Signal Checkers
+# 7 · Signal checkers
 
 [⬅ Back to the User Guide](../user-guide.md)
+
+> Check whether every signal in a list won or lost with the Live, OTC, Blackout and Whiteout checkers.
+
 
 The checkers tell you whether each signal in a list **won or lost**, using real candle data. Use them to test any signal channel or your own lists.
 
@@ -75,8 +78,8 @@ A progress bar runs while candles are checked, then you get every signal marked 
 | **SHOW LOSS CANDLES** | Shows the candle details of the losing signals |
 | **BACK HOME** | Main menu |
 
-[⬅ Future Signals](06-future-signals.md) · [Next: Tools ➡](08-tools.md)
+[⬅ Future Signals](06-future-signals.md) · [Next: Tools, news & payouts ➡](08-tools.md)
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

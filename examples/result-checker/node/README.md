@@ -8,4 +8,6 @@ Endpoint groups: Signal checker. Result: A table with the result of each signal,
 
 Files: [`checker.js`](checker.js), [`signals.txt`](signals.txt)
 
+Needs **Starter** or higher.
+
 Full documentation: [api/README.md](../../../api/README.md)

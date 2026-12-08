@@ -1,6 +1,9 @@
 <sub>[🏠 Home](../README.md) · [📚 Docs](README.md) · [📘 User Guide](user-guide.md) · [🤖 Auto Trading](guide/14-auto-trading.md) · [🧩 Studio](studio.md) · [🔌 API](../api/README.md) · [💰 Pricing](pricing.md) · [📝 Changelog](../CHANGELOG.md)</sub>
 
-# 📊 QUANTEX-BOT — Binary Options Signal Guide
+# Signal guide
+
+> How to read QUANTEX signals, news signals and results, and how to execute them on your broker.
+
 
 > **Bot**: [@QuantexBinaryTools_bot](https://t.me/QuantexBinaryTools_bot)
 
@@ -27,7 +30,7 @@ WIN: 6 | LOSS: 2 | Rate: 75%
 | **Direction** | BUY (CALL) = price goes UP; SELL (PUT) = price goes DOWN |
 | **Entry Time** | Open trade AT this exact minute |
 | **Timeframe** | M1 = 1-minute expiry |
-| **Broker** | Which broker the signal is for: QUOTEX, TRADOWIX or BINOLLA |
+| **Broker** | Which broker the signal is for: QUOTEX, TRADOWIX, BINOLLA, OLYMP TRADE or POCKET OPTION |
 | **Session Stats** | Running win/loss record |
 
 ---
@@ -52,8 +55,8 @@ Entry validated by AI analysis.
 | Field | Meaning |
 |---|---|
 | **Payout** | Broker's payout % for this pair right now |
-| **Support** | Key price floor level (in Scanning Mode: the exact demand zone or trendline used) |
-| **Resistance** | Key price ceiling level (in Scanning Mode: the exact supply zone or trendline used) |
+| **Support** | Key price floor level |
+| **Resistance** | Key price ceiling level |
 | **AI Confidence** | AI's confidence in the setup (LOW / MEDIUM / HIGH) |
 | **AI Reason** | Why the AI confirmed or flagged the signal |
 
@@ -101,22 +104,22 @@ Technical structure agrees (bullish, 78% strength).
 
 ---
 
-## Executing a Signal on QUOTEX, TRADOWIX or BINOLLA
+## Executing a Signal on QUOTEX, TRADOWIX, BINOLLA, OLYMP TRADE or POCKET OPTION
 
-1. Open your broker (QUOTEX, TRADOWIX or BINOLLA) and log in
+1. Open your broker (QUOTEX, TRADOWIX, BINOLLA, OLYMP TRADE or POCKET OPTION) and log in
 2. Select the **pair** from the signal
 3. Set the expiry to the signal's **timeframe** (M1 = 1 minute, M5 = 5 minutes, …)
 4. Set your **stake amount**
 5. At exactly the **entry time**, click **Higher** (BUY) or **Lower** (SELL)
 6. Wait for the candle to close. The bot sends the result automatically.
 
-> ⏰ Enter within the first 5–10 seconds of the signal minute.
+> Enter within the first 5–10 seconds of the signal minute.
 
 ---
 
 ## Timeframes & Entry Timing
 
-Signals are aligned to the **timeframe you choose**: M1, M2, M3, M5, M10 or M15 in Live Session, and M1, M2, M3 or M5 in Scanning Mode.
+Signals are aligned to the **timeframe you choose**: M1, M2, M3 or M5.
 
 ```
 M1 :  14:31  14:32  14:33  14:34 ...
@@ -125,13 +128,14 @@ M5 :  14:30        14:35        14:40 ...
 
 A signal always gives the **start time of the entry candle**. If no strong setup is found, the bot simply waits. It never forces a trade.
 
-## Strategy Mode vs Scanning Mode Signals
+## Where signals come from
 
-| | Strategy Mode | Scanning Mode |
+| | Strategies (REGULAR SIGNAL SYSTEM, sessions) | ONE MARKET SIGNAL |
 |---|---|---|
-| **Engine** | QUANTUM SCAN / SMART FOCUS / HYBRID ENGINE | Shared zone & trendline scanner |
-| **Setups** | Trend continuation (+ confirmed reversals in Hybrid) | Zone rejection, trendline rejection, break & retest |
-| **Extra** | AI confirmation, seven analyzers to choose from | Exact zone/trendline shown on the chart |
+| **Engine** | One of 10 strategies, many markets | EMA 7 / 21 / 50 on the one market you picked |
+| **Setups** | Depends on the strategy: trend following, reversal, ranging, candle pattern | With the market's primary trend: EMA cross, pullback to EMA 21, trend |
+| **Extra** | Chart, payout, support / resistance | CHANGE PAIR under every result |
+
 ---
 
 ## WIN / LOSS Results
@@ -153,7 +157,6 @@ Entry : 14:35 BUY
 Recovery Entry: 14:40 SELL
 Result: +profit recovered ✅
 ```
-
 
 ---
 
@@ -180,17 +183,11 @@ In Live Signal mode, each signal includes the **real-time broker payout %**.
 
 ## Signal Tools
 
-### Swap C/P *(coming soon)*
-Will flip all directions in a signal list — every CALL becomes PUT, every PUT becomes CALL. The button is in the menu but the tool is not active yet.
-
 ### TZ Converter
 Have signals in a different timezone? Paste them and select your target timezone — the bot converts all entry times automatically.
 
-### Signal Formatter
-Paste any signal list in any format — the Formatter normalizes and outputs a clean, standardized card. Useful for re-sharing or archiving.
-
-### Market Filters
-Shows which live market pairs are currently in **stable, tradeable conditions** — helps you avoid choppy pairs before starting a session.
+### AI Filter
+Paste a future signal list and QUANTEX AI keeps only the strongest entries, checked against the market's history.
 
 ---
 
@@ -217,16 +214,15 @@ Shows which live market pairs are currently in **stable, tradeable conditions** 
 
 ---
 
-## 🤖 Start Using QUANTEX-BOT
+## Start Using QUANTEX-BOT
 
 - **Bot**: [@QuantexBinaryTools_bot](https://t.me/QuantexBinaryTools_bot)
-- **Upgrade / Subscriptions**: [@X_Akash_Owner](https://t.me/X_Akash_Owner)
+- **Upgrade / Subscriptions**: **UPGRADE** inside the bot, or [Pricing](https://quantexbot.pro/pricing) on the website
 - **Main Channel (required)**: [t.me/bdtraderpro](https://t.me/bdtraderpro) — all updates are posted here first
-- **Channel**: [@Quantexbot1](https://t.me/Quantexbot1)
 - **Community Group**: [t.me/quantexlounge](https://t.me/quantexlounge)
 
 *QUANTEX-BOT — AI-Confirmed Signals. Smart Trading.*
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>

@@ -4,6 +4,9 @@
 
 [⬅ Back to the User Guide](../user-guide.md)
 
+> Timezones for each feature, template editing, Primary Broker and other places with settings.
+
+
 Tap **SETTINGS** on the main menu. Screen **⚙️ QUANTEX SETTINGS**:
 
 | Button | What it does | Who can use it |
@@ -12,13 +15,13 @@ Tap **SETTINGS** on the main menu. Screen **⚙️ QUANTEX SETTINGS**:
 | **EDIT LIVE SESSION TEMPLATE** | Words printed on your Live Session signals, results, charts and partials | View: everyone · **Change: PLUS / INFINITY** |
 | **EDIT LIVE SIGNAL TEMPLATE** | The same for Live Signal cards | View: everyone · **Change: PLUS / INFINITY** |
 | **EDIT CHECKER & FUTURE TITLES** | Headings of checker results and future-signal lists | View: everyone · **Change: PLUS / INFINITY** |
-| **SUPPORTED BROKERS** | Shows the supported brokers (QUOTEX, TRADOWIX, BINOLLA) | Everyone |
+| **SUPPORTED BROKERS** | Shows the supported brokers (QUOTEX, TRADOWIX, BINOLLA, OLYMP TRADE, POCKET OPTION) | Everyone |
 | **PRIMARY BROKER › (name)** | Choose your default broker | Everyone |
 | **Back** | Main menu | |
 
 ---
 
-## 10.1 CHANGE TIMEZONE
+## CHANGE TIMEZONE
 
 **🕐 TIMEZONE SETTINGS** lists 11 clocks, each with its active value. Tap one, then pick your UTC offset on **🌐 Select Your Timezone** (e.g. `UTC+6`, `UTC-3`, `UTC+5:30`).
 
@@ -26,7 +29,6 @@ Tap **SETTINGS** on the main menu. Screen **⚙️ QUANTEX SETTINGS**:
 |---|---|
 | **Checker TZ** | Live / OTC / Blackout / Whiteout checkers |
 | **AI Filter TZ** | AI Filter |
-| **Market Filter TZ** | Market Filters |
 | **OTC Future TZ** | OTC MARKET FS |
 | **Future Live TZ** | Future Live |
 | **Live Market FS TZ** | LIVE MARKET FS |
@@ -40,7 +42,7 @@ Tap **SETTINGS** on the main menu. Screen **⚙️ QUANTEX SETTINGS**:
 
 ---
 
-## 10.2 Editing templates (PLUS / INFINITY)
+## Editing templates (PLUS / INFINITY)
 
 Open one of the three template screens. Every field shows its **current text**. Changed fields are marked.
 
@@ -68,7 +70,7 @@ On FREE and STARTER you can open these screens and see everything, but changing 
 
 ### Live Signal template fields
 
-Same seven fields. Defaults: QUANTEX-BOT SIGNAL · QUANTEX-BOT RESULT · QUANTEX BOT · QUANTEX · @X_Akash_Owner · QUANTEX-BOT PARTIAL · QUANTEX-BOT.
+Same seven fields. Defaults: QUANTEX-BOT SIGNAL · QUANTEX-BOT RESULT · QUANTEX BOT · QUANTEX · the support username · QUANTEX-BOT PARTIAL · QUANTEX-BOT.
 
 ### Checker & Future titles
 
@@ -79,30 +81,30 @@ Same seven fields. Defaults: QUANTEX-BOT SIGNAL · QUANTEX-BOT RESULT · QUANTEX
 
 ---
 
-## 10.3 PRIMARY BROKER
+## PRIMARY BROKER
 
 **🏦 PRIMARY BROKER** shows the selected broker and whether it is used everywhere.
 
 | Button | What it does |
 |---|---|
-| **QUOTEX / TRADOWIX / BINOLLA** (✓ = current) | Makes it your primary broker (*"… is now your primary broker."*) |
+| **QUOTEX / TRADOWIX / BINOLLA** / OLYMP TRADE** (✓ = current) | Makes it your primary broker (*"… is now your primary broker."*) |
 | **USE THIS BROKER IN ALL FEATURES — ON/OFF** | **ON**: no feature asks you to choose a broker any more. **OFF**: every feature asks |
 | **Back** | Back to Settings |
 
 ---
 
-## 10.4 Other places with settings
+## Other places with settings
 
 | Where | Setting |
 |---|---|
-| **LIVE SIGNAL → Setting** | Owner Name printed on Live Signal cards ([Chapter 4](04-live-signal.md)) |
-| **AXTIRON FS → SETTINGS** | Timeframe, hours and timezone ([Chapter 6](06-future-signals.md)) |
+| **LIVE SIGNAL → Setting** | Owner Name printed on Live Signal cards ([Live Signal](04-live-signal.md)) |
+| **AXTIRON FS → SETTINGS** | Timeframe, hours and timezone ([Future Signals](06-future-signals.md)) |
 | **FUTURE LIVE → Customize Template** | Header and username (paid plans) |
-| **LIVE CHART → ☰ Menu** | Chart type, theme, timezone, colours ([Chapter 9](09-live-chart.md)) |
-| **WEB CONTROL** | Timezones and templates from a web page (PLUS / INFINITY) ([Chapter 11](11-account.md)) |
+| **LIVE CHART → ☰ Menu** | Chart type, theme, timezone, colours ([Live Chart](09-live-chart.md)) |
+| **WEB CONTROL** | Timezones and templates from a web page (PLUS / INFINITY) ([Account, Payments & Extras](11-account.md)) |
 
-[⬅ Live Chart](09-live-chart.md) · [Next: Account & Extras ➡](11-account.md)
+[⬅ Live Chart & indicators](09-live-chart.md) · [Next: Account, payments & extras ➡](11-account.md)
 
 ---
 
-<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
+<div align="center"><sub>QUANTEX · <a href="https://quantexbot.pro">quantexbot.pro</a> · <a href="https://t.me/QuantexBinaryTools_bot">@QuantexBinaryTools_bot</a> · <a href="https://t.me/quantexbot1">t.me/quantexbot1</a> · Trading involves risk — signals are analysis, not a guarantee.</sub></div>
